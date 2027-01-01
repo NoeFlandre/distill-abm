@@ -115,7 +115,8 @@ def _write(path: Path, text: str) -> Path:
 
 
 def _write_simulation(tmp_path: Path) -> tuple[Path, Path, Path]:
-    rows = [f"{tick};{tick * 1.5 + 1};{20 - tick}" for tick in range(12)]
+    # Curved on purpose: on a straight line, inflection detection reads rounding noise that varies by CPU.
+    rows = [f"{tick};{tick**2 * (19.5 - tick) / 40 + 1};{20 - tick**2 * (19.5 - tick) / 50}" for tick in range(12)]
     csv_path = _write(tmp_path / "simulation.csv", "\n".join(["[step];metric-a;metric-b", *rows]) + "\n")
     parameters_path = _write(tmp_path / "parameters.txt", "number-of-agents: 1000\n")
     documentation_path = _write(tmp_path / "documentation.txt", "Model documentation.\n")
