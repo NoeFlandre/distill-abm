@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Quantitative smoke runs analyze each reference family once instead of up to three times
 - Matplotlib is loaded only when a plot is drawn, which shortens CLI startup
 
+### Fixed
+- Factorial ANOVA tables no longer count main effects again inside their interactions. `statsmodels` was never declared as a dependency, so a fallback silently produced those numbers; it is now required and the fallback is gone. Factorial contributions generated before this fix need to be regenerated
+
 ### Removed
 - Unreferenced functions and models, and configuration fields that were never read (`base_url` and `api_key_env` in the model registry, `default_*` paths in ABM presets, `format` in `logging.yaml`)
 - 36 plots in `data/images/` that duplicated files under `data/abms/`
