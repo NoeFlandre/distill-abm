@@ -17,8 +17,6 @@ class ModelEntry(BaseModel):
 
     provider: ProviderName
     model: str
-    base_url: str | None = None
-    api_key_env: str | None = None
 
 
 class ModelsConfig(BaseModel):
@@ -87,9 +85,6 @@ class ABMConfig(BaseModel):
     metric_pattern: str
     metric_description: str
     plot_descriptions: list[str]
-    default_input_csv: str | None = None
-    default_parameters_txt: str | None = None
-    default_documentation_txt: str | None = None
     netlogo_viz: ABMNetLogoVizConfig | None = None
 
 
@@ -107,7 +102,6 @@ class LoggingConfig(BaseModel):
     """Provides centralized runtime logging settings."""
 
     level: str = "INFO"
-    format: str = "%(asctime)s %(levelname)s %(name)s %(message)s"
 
 
 class ExperimentGroundTruthConfig(BaseModel):

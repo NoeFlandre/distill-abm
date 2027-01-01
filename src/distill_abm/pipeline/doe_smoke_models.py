@@ -75,31 +75,6 @@ class DoESmokeSummarizationSpec(BaseModel):
     summarizers: tuple[SummarizerId, ...] = ()
 
 
-class DoESmokeArtifact(BaseModel):
-    """Stable artifact metadata for reports."""
-
-    path: Path
-    exists: bool
-    size_bytes: int = 0
-    sha256: str | None = None
-    preview: str = ""
-
-
-class DoESmokePlotPlan(BaseModel):
-    """One planned trend request for one plot."""
-
-    plot_index: int
-    reporter_pattern: str
-    plot_description: str
-    prompt_path: Path
-    plot_path: Path
-    table_csv_path: Path | None
-    evidence_mode: str
-    status: DoESmokeStatus
-    error_code: DoESmokeErrorCode | None = None
-    error: str | None = None
-
-
 class DoESmokeSharedAbmResult(BaseModel):
     """Shared ABM bundle reused by many DOE cases."""
 

@@ -285,10 +285,6 @@ def _write_stats_table_csv(output_dir: Path, stats_table_csv: str) -> Path:
     return path
 
 
-def _invoke_adapter(adapter: LLMAdapter, model: str, prompt: str, image_b64: str | None = None) -> str:
-    return helpers.invoke_adapter(adapter=adapter, model=model, prompt=prompt, image_b64=image_b64)
-
-
 def _invoke_adapter_with_trace(
     adapter: LLMAdapter,
     model: str,
@@ -302,10 +298,6 @@ def _enabled_style_features(values: tuple[str, ...] | None) -> set[str] | None:
     if values is None:
         return None
     return {value.strip() for value in values if value.strip()}
-
-
-def _encode_image(path: Path) -> str:
-    return helpers.encode_image(path)
 
 
 def _summarize_report_text(
@@ -405,10 +397,6 @@ def _encode_image_for_evidence(
         plot_path=plot_path,
         stats_image_path=stats_image_path,
     )
-
-
-def _append_plot_description(base_prompt: str, plot_description: str) -> str:
-    return helpers.append_plot_description(base_prompt=base_prompt, plot_description=plot_description)
 
 
 def _resolve_evidence_mode(evidence_mode: EvidenceMode) -> ResolvedEvidenceMode:
