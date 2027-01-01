@@ -1,7 +1,12 @@
 from __future__ import annotations
 
+import sys
+from types import SimpleNamespace
 from typing import Any, cast
 
+import pytest
+
+from distill_abm.summarize import models
 from distill_abm.summarize.models import (
     BartSummarizerRunner,
     BertSummarizerRunner,
@@ -114,3 +119,49 @@ def test_t5_and_longformer_ext_convenience_functions() -> None:
         )
         == "a b c"
     )
+
+
+def test_default_runners_load_each_model_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    loaded: list[str] = []
+
+    def fake_pipeline(task: str, model: str) -> FakeBartPipeline:
+        assert task == "summarization"
+        loaded.append(model)
+        return FakeBartPipeline()
+
+    default_runners = (
+        models._default_bart_runner,
+        models._default_t5_runner,
+        models._default_longformer_ext_runner,
+    )
+    monkeypatch.setitem(sys.modules, "transformers", cast(Any, SimpleNamespace(pipeline=fake_pipeline)))
+    for default_runner in default_runners:
+        default_runner.cache_clear()
+    try:
+        for _ in range(2):
+            models.summarize_with_bart("one two")
+            models.summarize_with_t5("one two")
+            models.summarize_with_longformer_ext("one two")
+    finally:
+        for default_runner in default_runners:
+            default_runner.cache_clear()
+
+    assert loaded == ["sshleifer/distilbart-cnn-12-6", "t5-small", "allenai/led-base-16384"]
+
+
+def test_default_bert_runner_loads_its_model_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    loads: list[str] = []
+
+    def fake_runtime(self: BertSummarizerRunner) -> tuple[FakeBertModel, FakeTokenizer]:
+        loads.append(self.model_name)
+        return FakeBertModel(), FakeTokenizer()
+
+    monkeypatch.setitem(sys.modules, "summarizer.bert", None)
+    monkeypatch.setattr(BertSummarizerRunner, "_build_transformers_runtime", fake_runtime)
+    models._default_bert_runner.cache_clear()
+    try:
+        assert models.summarize_with_bert("one two") == models.summarize_with_bert("one two")
+    finally:
+        models._default_bert_runner.cache_clear()
+
+    assert loads == ["bert-base-uncased"]

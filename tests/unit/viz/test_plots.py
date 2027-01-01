@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -79,3 +82,8 @@ def test_plot_metric_bundles_writes_multiple_images(tmp_path: Path) -> None:
     assert all(path.exists() for path in outputs)
     assert outputs[0].name == "mean-incum.png"
     assert outputs[1].name == "mean-alt.png"
+
+
+def test_importing_the_cli_does_not_load_pyplot() -> None:
+    script = "import sys, distill_abm.cli; sys.exit('matplotlib.pyplot' in sys.modules)"
+    subprocess.run([sys.executable, "-c", script], check=True, env={**os.environ, "PYTHONPATH": "src"})

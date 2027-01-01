@@ -367,9 +367,11 @@ def _run_quantitative_smoke_impl(
             reference_failed_record_ids.setdefault(record.reference_family, []).append(record.record_id)
         processed_records.append(record)
 
+    # The combined, per-family, and overview bundles analyze the same family inputs, so share the results.
+    analyze_factorial_anova_fn = _reuse_factorial_results(analyze_factorial_anova_fn)
     combined_root = run_root / "combined"
     combined_root.mkdir(parents=True, exist_ok=True)
-    combined_paths = _write_analysis_bundle(
+    combined_paths, _ = _write_analysis_bundle(
         bundle_root=combined_root,
         review_rows=review_rows,
         record_rows=record_rows,
@@ -377,9 +379,10 @@ def _run_quantitative_smoke_impl(
         build_factorial_input_frame_fn=factorial_input_builder,
     )
 
+    reference_anova_rows: dict[str, list[dict[str, float | str | None]]] = {}
     for reference_family, reference_root in reference_roots.items():
         reference_root.mkdir(parents=True, exist_ok=True)
-        _write_analysis_bundle(
+        _, reference_anova_rows[reference_family] = _write_analysis_bundle(
             bundle_root=reference_root,
             review_rows=reference_review_rows.get(reference_family, []),
             record_rows=reference_record_rows.get(reference_family, []),
@@ -398,6 +401,7 @@ def _run_quantitative_smoke_impl(
     overview_paths = _write_overview_tables(
         overview_root=overview_root,
         reference_record_rows=reference_record_rows,
+        reference_anova_rows=reference_anova_rows,
         records=processed_records,
         scratch_root=combined_root,
         analyze_factorial_anova_fn=analyze_factorial_anova_fn,
@@ -923,6 +927,27 @@ def _write_csv(path: Path, *, fieldnames: Iterable[str], rows: list[dict[str, st
         writer.writerows(rows)
 
 
+def _reuse_factorial_results(
+    analyze_fn: Callable[[Path, Path, int], pd.DataFrame | None],
+) -> Callable[[Path, Path, int], pd.DataFrame | None]:
+    """Analyze each distinct input file once, while still writing every requested output file."""
+    results: dict[tuple[bytes, int], tuple[pd.DataFrame | None, bytes | None]] = {}
+
+    def analyze(input_path: Path, output_path: Path, max_interaction_order: int) -> pd.DataFrame | None:
+        key = (input_path.read_bytes(), max_interaction_order)
+        if key not in results:
+            frame = analyze_fn(input_path, output_path, max_interaction_order)
+            wrote_output = frame is not None and output_path.exists()
+            results[key] = (frame, output_path.read_bytes() if wrote_output else None)
+            return None if frame is None else frame.copy()
+        frame, output_bytes = results[key]
+        if output_bytes is not None:
+            output_path.write_bytes(output_bytes)
+        return None if frame is None else frame.copy()
+
+    return analyze
+
+
 def _write_analysis_bundle(
     *,
     bundle_root: Path,
@@ -930,7 +955,8 @@ def _write_analysis_bundle(
     record_rows: list[dict[str, str]],
     analyze_factorial_anova_fn: Callable[[Path, Path, int], pd.DataFrame | None],
     build_factorial_input_frame_fn: Callable[[list[dict[str, str]]], pd.DataFrame],
-) -> dict[str, Path]:
+) -> tuple[dict[str, Path], list[dict[str, float | str | None]]]:
+    """Write one bundle's tables and return their paths with the one-way ANOVA rows."""
     bundle_root.mkdir(parents=True, exist_ok=True)
     quantitative_rows_path = bundle_root / "quantitative_rows.csv"
     structured_results_path = bundle_root / "structured_results.csv"
@@ -1003,7 +1029,7 @@ def _write_analysis_bundle(
     optimal_table_markdown_path.write_text(_render_optimal_markdown_table(optimal_rows), encoding="utf-8")
     optimal_table_latex_path.write_text(_render_optimal_latex_table(optimal_rows), encoding="utf-8")
 
-    return {
+    paths = {
         "review_csv_path": review_csv_path,
         "quantitative_rows_path": quantitative_rows_path,
         "structured_results_path": structured_results_path,
@@ -1017,6 +1043,7 @@ def _write_analysis_bundle(
         "optimal_table_markdown_path": optimal_table_markdown_path,
         "optimal_table_latex_path": optimal_table_latex_path,
     }
+    return paths, anova_rows
 
 
 def _write_bundle_readme(
@@ -1047,6 +1074,7 @@ def _write_overview_tables(
     *,
     overview_root: Path,
     reference_record_rows: dict[str, list[dict[str, str]]],
+    reference_anova_rows: dict[str, list[dict[str, float | str | None]]],
     records: list[QuantitativeRecord],
     scratch_root: Path,
     analyze_factorial_anova_fn: Callable[[Path, Path, int], pd.DataFrame | None],
@@ -1065,8 +1093,7 @@ def _write_overview_tables(
     optimal_rows: list[dict[str, str]] = []
     for reference_family, record_rows in sorted(reference_record_rows.items()):
         evaluation_record_rows = _filter_record_rows_for_quantitative_artifact(record_rows, artifact_kind="evaluation")
-        frame = pd.DataFrame(evaluation_record_rows)
-        for row in _compute_anova_rows(frame):
+        for row in reference_anova_rows[reference_family]:
             anova_rows.append({"Reference family": reference_family, **row})
         evidence_summary_rows.extend(_build_evidence_summary_rows(evaluation_record_rows))
         factorial_frame = _build_factorial_outputs_for_reference_rows(
@@ -1230,16 +1257,10 @@ def _compute_anova_rows(frame: pd.DataFrame) -> list[dict[str, float | str | Non
 
 
 def _one_way_anova_pvalue(frame: pd.DataFrame, *, factor_column: str, metric: str) -> float | None:
-    working = frame.copy()
-    series_name = factor_column
-    if factor_column in {"ABM", "LLM", "Summarizer", "Evidence"}:
-        series_name = factor_column.lower()
-    elif factor_column in {"Role", "Insights", "Example"}:
-        series_name = factor_column.lower()
-    if series_name not in working.columns or metric not in working.columns:
+    series_name = factor_column.lower()
+    if series_name not in frame.columns or metric not in frame.columns:
         return None
-    working = working[[series_name, metric]].copy()
-    working = working.replace("", pd.NA).dropna()
+    working = frame[[series_name, metric]].replace("", pd.NA).dropna()
     if working.empty or working[series_name].nunique() < 2:
         return None
     groups = [group[metric].astype(float).tolist() for _, group in working.groupby(series_name)]

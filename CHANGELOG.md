@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Golden snapshots of the CLI surface and of the quantitative, DOE, full-case, pipeline, and ingest outputs
+
+### Changed
+- Local summarization models are loaded once per process instead of once per text
+- Quantitative smoke runs analyze each reference family once instead of up to three times
+- Matplotlib is loaded only when a plot is drawn, which shortens CLI startup
+
+### Removed
+- Unreferenced functions and models, and configuration fields that were never read (`base_url` and `api_key_env` in the model registry, `default_*` paths in ABM presets, `format` in `logging.yaml`)
+- 36 plots in `data/images/` that duplicated files under `data/abms/`
+
 ## [1.0.0] - 2026-04-21
 
 ### Added
