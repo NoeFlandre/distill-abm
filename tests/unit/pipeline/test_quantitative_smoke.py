@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 import distill_abm.pipeline.quantitative_smoke as quantitative_smoke_module
+from distill_abm.eval.doe_full import analyze_factorial_anova
 from distill_abm.eval.metrics import SummaryScores
 from distill_abm.pipeline.quantitative_smoke import (
     _build_evidence_summary_rows,
@@ -1511,3 +1512,24 @@ def test_run_quantitative_smoke_multi_llm_rejects_quantitative_sources_with_miss
             output_root=tmp_path / "quant_multi",
             score_summary_fn=_fake_score_summary,
         )
+
+
+def test_run_quantitative_smoke_analyzes_each_reference_family_once(tmp_path: Path) -> None:
+    summarizer_root, _ = _build_source_roots(tmp_path)
+    analyzed: list[bytes] = []
+
+    def counting_analysis(input_path: Path, output_path: Path, max_interaction_order: int) -> pd.DataFrame | None:
+        analyzed.append(input_path.read_bytes())
+        return analyze_factorial_anova(input_path, output_path, max_interaction_order)
+
+    result = run_quantitative_smoke(
+        source_root=summarizer_root,
+        output_root=tmp_path / "quant",
+        score_summary_fn=_fake_score_summary,
+        analyze_factorial_anova_fn=counting_analysis,
+    )
+
+    assert len(analyzed) == len(set(analyzed)) <= len(result.reference_roots)
+    for family, root in result.reference_roots.items():
+        name = f"{family}_factorial_contributions.csv"
+        assert (root / name).read_bytes() == (result.run_root / "combined" / name).read_bytes()

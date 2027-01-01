@@ -4,16 +4,22 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
-import matplotlib
 import pandas as pd
 
 from distill_abm.ingest.csv_ingest import matching_columns
 
-# Force a non-interactive backend so tests/CLI runs are stable in headless environments.
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+
+def _load_pyplot() -> Any:
+    """Import pyplot on first use, because it accounts for much of the CLI startup time."""
+    import matplotlib
+
+    # Force a non-interactive backend so tests/CLI runs are stable in headless environments.
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    return plt
 
 
 class PlotError(RuntimeError):
@@ -167,6 +173,7 @@ def render_stats_table_image(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     rows = len(stats_table)
     figure_height = max(2.0, min(20.0, 1.2 + rows * 0.28))
+    plt = _load_pyplot()
     figure, axis = plt.subplots(figsize=(11.5, figure_height))
     axis.axis("off")
     axis.set_title(title, fontsize=12, pad=10)
@@ -227,6 +234,7 @@ def _draw_plot(
     x_label: str,
     show_mean_line: bool,
 ) -> None:
+    plt = _load_pyplot()
     figure, axis = plt.subplots(figsize=(10, 6))
     for column in data.columns:
         axis.plot(data.index, data[column], alpha=0.25, linewidth=1.0, label=str(column))

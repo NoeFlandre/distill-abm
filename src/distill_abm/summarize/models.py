@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cache
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from distill_abm.summarize.reference_text import chunk_text
@@ -337,9 +338,31 @@ class LongformerExtSummarizerRunner:
         return self._summarizer
 
 
+# One default runner per process: runners keep the model they load, so reusing them avoids reloading it per text.
+@cache
+def _default_bart_runner() -> BartSummarizerRunner:
+    return BartSummarizerRunner()
+
+
+@cache
+def _default_bert_runner() -> BertSummarizerRunner:
+    return BertSummarizerRunner()
+
+
+@cache
+def _default_t5_runner() -> T5SummarizerRunner:
+    return T5SummarizerRunner()
+
+
+@cache
+def _default_longformer_ext_runner() -> LongformerExtSummarizerRunner:
+    return LongformerExtSummarizerRunner()
+
+
 def summarize_with_bart(text: str, summarizer: BartPipelineLike | None = None) -> str:
     """Convenience wrapper for BART summaries."""
-    return BartSummarizerRunner(summarizer=summarizer).summarize(text)
+    runner = _default_bart_runner() if summarizer is None else BartSummarizerRunner(summarizer=summarizer)
+    return runner.summarize(text)
 
 
 def summarize_with_bert(
@@ -348,7 +371,9 @@ def summarize_with_bert(
     tokenizer: TokenizerLike | None = None,
 ) -> str:
     """Convenience wrapper for BERT summaries."""
-    return BertSummarizerRunner(model=model, tokenizer=tokenizer).summarize(text)
+    use_default = model is None and tokenizer is None
+    runner = _default_bert_runner() if use_default else BertSummarizerRunner(model=model, tokenizer=tokenizer)
+    return runner.summarize(text)
 
 
 def summarize_with_t5(
@@ -359,7 +384,8 @@ def summarize_with_t5(
     max_input_length: int = 1024,
 ) -> str:
     """Convenience wrapper for T5 summaries."""
-    return T5SummarizerRunner(summarizer=summarizer).summarize(
+    runner = _default_t5_runner() if summarizer is None else T5SummarizerRunner(summarizer=summarizer)
+    return runner.summarize(
         text,
         min_summary_length=min_summary_length,
         max_summary_length=max_summary_length,
@@ -375,7 +401,12 @@ def summarize_with_longformer_ext(
     max_input_length: int = 2048,
 ) -> str:
     """Convenience wrapper for Longformer-like summaries."""
-    return LongformerExtSummarizerRunner(summarizer=summarizer).summarize(
+    runner = (
+        _default_longformer_ext_runner()
+        if summarizer is None
+        else LongformerExtSummarizerRunner(summarizer=summarizer)
+    )
+    return runner.summarize(
         text,
         min_summary_length=min_summary_length,
         max_summary_length=max_summary_length,
