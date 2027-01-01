@@ -1,0 +1,2413 @@
+{
+"latest_run.txt": [
+"<TMP>/out/runs/<RUN>"
+],
+"runs/<RUN>/author/README.md": [
+"# author quantitative results\n",
+"\n",
+"- reviewed_records: `48`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/author/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.47,0.74,0.62,0.58,0.50,0.70\r\n",
+"Simulation evidence,0.23,0.25,0.20,0.32,0.66,0.76\r\n",
+"LLM,0.52,0.26,0.31,0.22,0.78,0.12\r\n",
+"Use of roles,0.19,0.55,0.34,0.09,0.87,0.73\r\n",
+"Generating insights,0.64,0.55,0.22,0.27,0.93,0.47\r\n",
+"Providing examples,0.42,0.28,0.43,0.20,0.96,0.80\r\n"
+],
+"runs/<RUN>/author/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.47 | 0.74 | 0.62 | 0.58 | 0.50 | 0.70 |\n",
+"| Simulation evidence | 0.23 | 0.25 | 0.20 | 0.32 | 0.66 | 0.76 |\n",
+"| LLM | 0.52 | 0.26 | 0.31 | 0.22 | 0.78 | 0.12 |\n",
+"| Use of roles | 0.19 | 0.55 | 0.34 | 0.09 | 0.87 | 0.73 |\n",
+"| Generating insights | 0.64 | 0.55 | 0.22 | 0.27 | 0.93 | 0.47 |\n",
+"| Providing examples | 0.42 | 0.28 | 0.43 | 0.20 | 0.96 | 0.80 |\n"
+],
+"runs/<RUN>/author/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.47 & 0.74 & 0.62 & 0.58 & 0.50 & 0.70 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.23 & 0.25 & 0.20 & 0.32 & 0.66 & 0.76 \\\\\n",
+" \\hline\n",
+" LLM & 0.52 & 0.26 & 0.31 & 0.22 & 0.78 & 0.12 \\\\\n",
+" \\hline\n",
+" Use of roles & 0.19 & 0.55 & 0.34 & 0.09 & 0.87 & 0.73 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.64 & 0.55 & 0.22 & 0.27 & 0.93 & 0.47 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.42 & 0.28 & 0.43 & 0.20 & 0.96 & 0.80 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/author_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,5.40409722,3.84923258,4.66592487,2.62391220,2.44534483,1.20728343\n",
+"Evidence_AND_Example,6.46002084,10.00661624,6.14215670,7.83066520,3.89313959,1.44116420\n",
+"Evidence_AND_Insights,5.49520211,8.43691082,4.72148642,4.61325243,2.57760381,1.33356414\n",
+"Evidence_AND_LLM,11.99120052,7.67726124,6.52780529,8.24351739,5.84982265,7.69129024\n",
+"Evidence_AND_Role,5.41917231,4.17957437,5.38751468,5.05725205,3.51671207,1.27330701\n",
+"Evidence_AND_Summarizer,8.75227620,8.24218782,14.52934649,5.93004134,10.41566984,23.28227539\n",
+"Example,1.20687533,1.65459780,0.91557462,1.89164975,0.00834804,0.13235178\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_LLM,2.17554795,4.64382187,4.27707506,3.62645789,0.42478764,5.69887264\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,5.49561418,9.90954493,3.88201884,3.99397079,6.49563785,2.59610623\n",
+"Insights,0.41841757,0.50610901,2.21798196,1.41202165,0.02608656,1.13820222\n",
+"Insights_AND_Example,2.75986625,9.38288035,5.62305426,7.47317762,3.89313959,1.39334277\n",
+"Insights_AND_LLM,4.96413297,3.42966866,4.41650454,6.86027672,5.94419387,6.22028375\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,3.25808455,2.44131357,5.41609674,6.75538677,12.72392979,8.06152869\n",
+"LLM,0.77995141,1.80004735,1.53178181,1.73351302,0.24267108,4.99404866\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,6.65726358,4.57015508,6.03124872,4.80676280,12.02567563,14.29787757\n",
+"Role,3.08856519,0.51292422,1.35898160,3.28443402,0.07539010,0.24871461\n",
+"Role_AND_Example,4.37376512,9.37156344,5.53831749,5.18245146,2.82607203,0.94680636\n",
+"Role_AND_Insights,3.58815427,1.36463821,4.79506811,6.90837733,0.49335817,1.38512143\n",
+"Role_AND_LLM,8.15556182,4.37837073,3.14405015,5.25279331,0.88211789,6.88501124\n",
+"Role_AND_Summarizer,6.74530057,2.78196527,7.45381184,5.24522103,10.47789683,8.25998036\n",
+"Summarizer,2.81093005,0.86061642,1.42419981,1.27486520,4.14475833,1.51286727\n"
+],
+"runs/<RUN>/author/author_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,LLM,Summarizer\n",
+"plot,off,off,off,0.556863,0.447059,0.705882,0.694118,0.439216,27.451,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,off,0.803922,0.933333,0.933333,0.015686,0.901961,21.5686,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,off,0.070588,0.831373,0.286275,0.894118,0.411765,96.0784,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,off,off,0.372549,0.815686,0.247059,0.47451,0.145098,70.1961,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,off,off,0.976471,0.262745,0.635294,0.992157,0.47451,94.902,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,off,off,0.384314,0.235294,0.070588,0.901961,0.729412,14.902,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,off,on,off,0.682353,0.670588,0.843137,0.615686,0.886275,88.6275,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,off,on,off,0.301961,0.407843,0.443137,0.094118,0.745098,30.1961,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,off,on,off,0.423529,0.388235,0.047059,0.968627,0.584314,12.9412,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,on,0.588235,0.066667,0.709804,0.396078,0.188235,59.2157,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,on,0.321569,0.980392,0.67451,0.658824,0.603922,31.7647,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,on,1.0,0.098039,0.870588,0.078431,0.968627,63.9216,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,on,on,off,0.615686,0.223529,0.494118,0.654902,0.419608,91.7647,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,on,on,off,0.431373,0.027451,0.101961,0.6,0.843137,3.5294,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,on,on,off,0.094118,0.717647,0.862745,0.898039,0.843137,67.451,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,on,on,0.87451,0.176471,0.972549,0.647059,0.52549,83.5294,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,on,on,0.717647,0.968627,0.670588,0.533333,0.886275,50.9804,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,on,on,0.07451,0.803922,0.184314,0.74902,0.364706,3.1373,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,off,0.423529,0.290196,0.745098,0.647059,0.866667,63.9216,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,off,0.019608,0.035294,0.333333,0.94902,0.462745,16.4706,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,off,0.141176,0.564706,0.172549,0.792157,0.25098,51.7647,qwen/qwen3.5-27b,t5\n",
+"table,on,off,off,0.992157,0.870588,0.105882,0.968627,0.956863,28.2353,qwen/qwen3.5-27b,bart\n",
+"table,on,off,off,0.145098,0.113725,0.937255,0.843137,0.086275,40.7843,qwen/qwen3.5-27b,bert\n",
+"table,on,off,off,0.619608,0.054902,0.545098,0.423529,0.941176,12.549,qwen/qwen3.5-27b,t5\n",
+"plot+table,off,on,off,0.12549,0.427451,0.152941,0.039216,0.352941,1.1765,qwen/qwen3.5-27b,bart\n",
+"plot+table,off,on,off,0.760784,0.403922,0.388235,0.223529,0.917647,70.9804,qwen/qwen3.5-27b,bert\n",
+"plot+table,off,on,off,0.458824,0.05098,0.419608,0.003922,0.058824,22.3529,qwen/qwen3.5-27b,t5\n",
+"plot,off,off,on,0.223529,0.215686,0.984314,0.341176,0.560784,0.3922,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,on,0.568627,0.498039,0.47451,0.533333,0.776471,74.5098,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,on,0.066667,0.054902,0.513725,0.14902,0.878431,70.9804,qwen/qwen3.5-27b,t5\n",
+"plot+table,on,on,off,0.729412,0.141176,0.160784,0.196078,0.454902,27.8431,qwen/qwen3.5-27b,bart\n",
+"plot+table,on,on,off,0.2,0.568627,0.52549,0.431373,0.611765,4.7059,qwen/qwen3.5-27b,bert\n",
+"plot+table,on,on,off,0.588235,0.12549,0.898039,0.760784,0.952941,49.4118,qwen/qwen3.5-27b,t5\n",
+"table,on,on,on,0.368627,0.784314,0.035294,0.231373,0.478431,45.098,qwen/qwen3.5-27b,bart\n",
+"table,on,on,on,0.815686,0.792157,0.313725,0.215686,0.556863,35.2941,qwen/qwen3.5-27b,bert\n",
+"table,on,on,on,0.870588,0.858824,0.156863,0.784314,0.317647,18.0392,qwen/qwen3.5-27b,t5\n"
+],
+"runs/<RUN>/author/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"author,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.87,0.82,0.97,0.69,0.89,91.76\r\n",
+"author,grazing,bart,qwen/qwen3.5-27b,0.99,0.87,0.98,0.97,0.96,63.92\r\n",
+"author,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.98,0.98,0.93,0.99,0.90,94.90\r\n",
+"author,grazing,bert,qwen/qwen3.5-27b,0.82,0.79,0.94,0.95,0.92,74.51\r\n",
+"author,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,1.00,0.83,0.87,0.97,0.97,96.08\r\n",
+"author,grazing,t5,qwen/qwen3.5-27b,0.87,0.86,0.90,0.79,0.95,70.98\r\n"
+],
+"runs/<RUN>/author/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.87 | 0.82 | 0.97 | 0.69 | 0.89 | 91.76 |\n",
+"| author | grazing | bart | qwen/qwen3.5-27b | 0.99 | 0.87 | 0.98 | 0.97 | 0.96 | 63.92 |\n",
+"| author | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.98 | 0.98 | 0.93 | 0.99 | 0.90 | 94.90 |\n",
+"| author | grazing | bert | qwen/qwen3.5-27b | 0.82 | 0.79 | 0.94 | 0.95 | 0.92 | 74.51 |\n",
+"| author | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 1.00 | 0.83 | 0.87 | 0.97 | 0.97 | 96.08 |\n",
+"| author | grazing | t5 | qwen/qwen3.5-27b | 0.87 | 0.86 | 0.90 | 0.79 | 0.95 | 70.98 |\n"
+],
+"runs/<RUN>/author/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" author & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.87 & 0.82 & 0.97 & 0.69 & 0.89 & 91.76 \\\\\n",
+" \\hline\n",
+" author & grazing & bart & qwen/qwen3.5-27b & 0.99 & 0.87 & 0.98 & 0.97 & 0.96 & 63.92 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.98 & 0.98 & 0.93 & 0.99 & 0.90 & 94.90 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & qwen/qwen3.5-27b & 0.82 & 0.79 & 0.94 & 0.95 & 0.92 & 74.51 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 1.00 & 0.83 & 0.87 & 0.97 & 0.97 & 96.08 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & qwen/qwen3.5-27b & 0.87 & 0.86 & 0.90 & 0.79 & 0.95 & 70.98 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,1.20687533,1.65459780,0.91557462,1.89164975,0.00933970,0.13235178\n",
+"Evidence,5.40409722,3.84923258,4.66592487,2.62391220,2.73582498,1.20728343\n",
+"Evidence_AND_Example,6.46002084,10.00661624,6.14215670,7.83066520,4.35560189,1.44116420\n",
+"Evidence_AND_Insights,5.49520211,8.43691082,4.72148642,4.61325243,2.88379488,1.33356414\n",
+"Evidence_AND_Role,5.41917231,4.17957437,5.38751468,5.05725205,3.93445890,1.27330701\n",
+"Insights,0.41841757,0.50610901,2.21798196,1.41202165,0.02918536,1.13820222\n",
+"Insights_AND_Example,2.75986625,9.38288035,5.62305426,7.47317762,4.35560189,1.39334277\n",
+"Role,3.08856519,0.51292422,1.35898160,3.28443402,0.08434562,0.24871461\n",
+"Role_AND_Example,4.37376512,9.37156344,5.53831749,5.18245146,3.16177840,0.94680636\n",
+"Role_AND_Insights,3.58815427,1.36463821,4.79506811,6.90837733,0.55196371,1.38512143\n",
+"Summarizer,2.81093005,0.86061642,1.42419981,1.27486520,4.63711017,1.51286727\n",
+"Summarizer_AND_Example,5.49561418,9.90954493,3.88201884,3.99397079,7.26724839,2.59610623\n",
+"Summarizer_AND_Evidence,8.75227620,8.24218782,14.52934649,5.93004134,11.65293721,23.28227539\n",
+"Summarizer_AND_Insights,3.25808455,2.44131357,5.41609674,6.75538677,14.23539312,8.06152869\n",
+"Summarizer_AND_Role,6.74530057,2.78196527,7.45381184,5.24522103,11.72255608,8.25998036\n",
+"Evidence_AND_LLM,11.99120052,7.67726124,6.52780529,8.24351739,6.54471744,7.69129024\n",
+"Example_AND_LLM,2.17554795,4.64382187,4.27707506,3.62645789,0.47524776,5.69887264\n",
+"Insights_AND_LLM,4.96413297,3.42966866,4.41650454,6.86027672,6.65029892,6.22028375\n",
+"LLM,0.77995141,1.80004735,1.53178181,1.73351302,0.27149774,4.99404866\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,6.65726358,4.57015508,6.03124872,4.80676280,13.45419403,14.29787757\n",
+"Role_AND_LLM,8.15556182,4.37837073,3.14405015,5.25279331,0.98690382,6.88501124\n"
+],
+"runs/<RUN>/author/factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/author/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 1.21 | 1.65 | 0.92 | 1.89 | <0.01 | 0.13 |\n",
+"| Evidence | **5.40** | 3.85 | 4.67 | 2.62 | 2.74 | 1.21 |\n",
+"| Evidence_AND_Example | **6.46** | **10.01** | **6.14** | **7.83** | 4.36 | 1.44 |\n",
+"| Evidence_AND_Insights | **5.50** | **8.44** | 4.72 | 4.61 | 2.88 | 1.33 |\n",
+"| Evidence_AND_Role | **5.42** | 4.18 | **5.39** | **5.06** | 3.93 | 1.27 |\n",
+"| Insights | 0.42 | 0.51 | 2.22 | 1.41 | 0.03 | 1.14 |\n",
+"| Insights_AND_Example | 2.76 | **9.38** | **5.62** | **7.47** | 4.36 | 1.39 |\n",
+"| Role | 3.09 | 0.51 | 1.36 | 3.28 | 0.08 | 0.25 |\n",
+"| Role_AND_Example | 4.37 | **9.37** | **5.54** | **5.18** | 3.16 | 0.95 |\n",
+"| Role_AND_Insights | 3.59 | 1.36 | 4.80 | **6.91** | 0.55 | 1.39 |\n",
+"| Summarizer | 2.81 | 0.86 | 1.42 | 1.27 | 4.64 | 1.51 |\n",
+"| Summarizer_AND_Example | **5.50** | **9.91** | 3.88 | 3.99 | **7.27** | 2.60 |\n",
+"| Summarizer_AND_Evidence | **8.75** | **8.24** | **14.53** | **5.93** | **11.65** | **23.28** |\n",
+"| Summarizer_AND_Insights | 3.26 | 2.44 | **5.42** | **6.76** | **14.24** | **8.06** |\n",
+"| Summarizer_AND_Role | **6.75** | 2.78 | **7.45** | **5.25** | **11.72** | **8.26** |\n",
+"| Evidence_AND_LLM | **11.99** | **7.68** | **6.53** | **8.24** | **6.54** | **7.69** |\n",
+"| Example_AND_LLM | 2.18 | 4.64 | 4.28 | 3.63 | 0.48 | **5.70** |\n",
+"| Insights_AND_LLM | 4.96 | 3.43 | 4.42 | **6.86** | **6.65** | **6.22** |\n",
+"| LLM | 0.78 | 1.80 | 1.53 | 1.73 | 0.27 | 4.99 |\n",
+"| LLM_AND_Role | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |\n",
+"| LLM_AND_Summarizer | **6.66** | 4.57 | **6.03** | 4.81 | **13.45** | **14.30** |\n",
+"| Role_AND_LLM | **8.16** | 4.38 | 3.14 | **5.25** | 0.99 | **6.89** |\n"
+],
+"runs/<RUN>/author/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 1.21 & 1.65 & 0.92 & 1.89 & \\textless{}0.01 & 0.13 \\\\\n",
+" \\hline\n",
+" Evidence & \\textbf{5.40} & 3.85 & 4.67 & 2.62 & 2.74 & 1.21 \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{6.46} & \\textbf{10.01} & \\textbf{6.14} & \\textbf{7.83} & 4.36 & 1.44 \\\\\n",
+" \\hline\n",
+" Evidence and Insights & \\textbf{5.50} & \\textbf{8.44} & 4.72 & 4.61 & 2.88 & 1.33 \\\\\n",
+" \\hline\n",
+" Evidence and Role & \\textbf{5.42} & 4.18 & \\textbf{5.39} & \\textbf{5.06} & 3.93 & 1.27 \\\\\n",
+" \\hline\n",
+" Insights & 0.42 & 0.51 & 2.22 & 1.41 & 0.03 & 1.14 \\\\\n",
+" \\hline\n",
+" Insights and Example & 2.76 & \\textbf{9.38} & \\textbf{5.62} & \\textbf{7.47} & 4.36 & 1.39 \\\\\n",
+" \\hline\n",
+" Role & 3.09 & 0.51 & 1.36 & 3.28 & 0.08 & 0.25 \\\\\n",
+" \\hline\n",
+" Role and Example & 4.37 & \\textbf{9.37} & \\textbf{5.54} & \\textbf{5.18} & 3.16 & 0.95 \\\\\n",
+" \\hline\n",
+" Role and Insights & 3.59 & 1.36 & 4.80 & \\textbf{6.91} & 0.55 & 1.39 \\\\\n",
+" \\hline\n",
+" Summarizer & 2.81 & 0.86 & 1.42 & 1.27 & 4.64 & 1.51 \\\\\n",
+" \\hline\n",
+" Summarizer and Example & \\textbf{5.50} & \\textbf{9.91} & 3.88 & 3.99 & \\textbf{7.27} & 2.60 \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{8.75} & \\textbf{8.24} & \\textbf{14.53} & \\textbf{5.93} & \\textbf{11.65} & \\textbf{23.28} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & 3.26 & 2.44 & \\textbf{5.42} & \\textbf{6.76} & \\textbf{14.24} & \\textbf{8.06} \\\\\n",
+" \\hline\n",
+" Summarizer and Role & \\textbf{6.75} & 2.78 & \\textbf{7.45} & \\textbf{5.25} & \\textbf{11.72} & \\textbf{8.26} \\\\\n",
+" \\hline\n",
+" Evidence and LLM & \\textbf{11.99} & \\textbf{7.68} & \\textbf{6.53} & \\textbf{8.24} & \\textbf{6.54} & \\textbf{7.69} \\\\\n",
+" \\hline\n",
+" Example and LLM & 2.18 & 4.64 & 4.28 & 3.63 & 0.48 & \\textbf{5.70} \\\\\n",
+" \\hline\n",
+" Insights and LLM & 4.96 & 3.43 & 4.42 & \\textbf{6.86} & \\textbf{6.65} & \\textbf{6.22} \\\\\n",
+" \\hline\n",
+" LLM & 0.78 & 1.80 & 1.53 & 1.73 & 0.27 & 4.99 \\\\\n",
+" \\hline\n",
+" LLM and Role & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\\n",
+" \\hline\n",
+" LLM and Summarizer & \\textbf{6.66} & 4.57 & \\textbf{6.03} & 4.81 & \\textbf{13.45} & \\textbf{14.30} \\\\\n",
+" \\hline\n",
+" Role and LLM & \\textbf{8.16} & 4.38 & 3.14 & \\textbf{5.25} & 0.99 & \\textbf{6.89} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,author,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 6e03cf7cb7629b4456401369fd4fcae45f28f830e3d38ece541256e8853169c7>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 c83b59f22be5bd9969a17ebd6ac9b99d6b58785e7ca7c3bc93a0291118165d4e>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 a8d5cdd347438c8b9ea7b53908c28a36b24fe1d8c773030a631e29ef66bb555c>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 a1cc557e4265b81f136971bbbc3666d7819887fc749f9b27368346ca81f5c13d>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 dac11e842069499880c46047592f1f69e7067dd52448f2fe75c020bbfdc6354a>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 f2b74e44beb6eb47fe3c78a3a0dd2a02cc7abf9af9f851e7cf0412e8bf77ffdb>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 fb93a5518c9ea8a03d20129469b086c2d8c1122c994f4a907ca687dc1eeeeab8>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 d9acf2e0cffe0f490bdadc42a16f622efb590f2f8ebeeabdb2e5937e48ed5edf>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 ab1c83c0edec455af599bca5be7a569cb636d6ecf74cbb6eb60e36bb01501d30>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 aa5017058f6a05427b4345250e581480fdce07cb57d4b853928ad50670ddeb7c>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 eaa283d40e89b0262a45afe530111a068db71a0fd0a4d578c2ddb15083ab1e4a>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 2ec0bb591cc2be0e9a7be5adaa3c95d6c69a883c2207fadda75a7611befa06b1>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 46a801bce2fd4de0f7b3e419270f4c38b0b4f157fd6d68f09b75ebd0bcd6d62d>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 9482c8f83a773bc62031f033f5f5514352f8740b4e827423ae7d31978f4568eb>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 ec14d6f81f9f61115008ba05853c17697a299a1f7999d86a77f0e12fa2700f60>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 5d5519b6dc78e7c1bbf4fc125ff9f2e8f672b0c9ac21134af383173669551663>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 a8627a2a678346447549981f7b19069f03a2902170c66a7c2b79edcf5d2d581c>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 4a56586f0e5330fb65c321641ac48b684cc7d9650e8e0e63a110c43be35361c4>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 583cff899a092123407ac287471582a6807bd83b0da020c86d5409b5e0a3c4fc>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 79d22e0a2a4aa6115f724a7ea5015a795e6d1109576f1f62403ac40b7fb18bb9>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 e81a35bde7a77eecf95337bea8d95315823d606e50e448a6cb9e29ac4add0bbd>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 3d74e02c71a907c97cb926e65da2c894b00c6f7f6740dd2b3cd3be1a14f4bd4b>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 9129352f756f0aefba88b71d7d7322eb666c1f0e04463c8504a5af3918b20c29>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 e87c72e971ab5ff0190de1f3f9359d03e9c67efcb923218eb6e53b2c75fcb6db>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 777af2b0ca4e86b933f8f8fd7eefc357b1c5439220f8c149bd74e53d21b0f7f2>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 e9b666b8c59f36d6418e668fadb1b6b1499aa3a33a6b72ebcc6d5946f71c3f6c>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 21b1bd0e613f8233ad1b5ad64ccaa584be4f4aae2593d2c179e77f924432d9d9>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 e0b82e5ad7a38b43d684e685ba057c163cd072c77521671c6607aea5d0cf5c92>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 a820c57d81caec5e16b71a28edfd3047619ee23a81ffcc95719ddff52fb0943d>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 d024fee49d1bd06b4aa404247374504a26b9f090cdba9ce080421362078be9ab>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 5b439401331b735cb95eb2901c66e59d2871600fb3e3a113c5bbe0e66465a211>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 8a1287a3fbc831af44bf31e41c6c152ecec8ee4085860765d593195066ee2933>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 f779f16dcd559af853b4b59e51d4bbcdd2c2d5513d5ad6d6770f55ce7e33a569>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 92f5730de9c220103c93ee4d9831d466900d7e81e32eeefba2297ef4028eca0d>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 fc88ba8ad314fce6628b8cfa4b196f2dea8de03d9475e15798877fd19a456470>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 805374511bcdd59b4c6d0a0390fc6b52913858b5011d542b1d9d80b82355fe38>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 089728b33699d9d2db949776ffc3a7b359331105044eb11653eafd9ad7ad44bd>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 a4f378229c93ed8a3c8c4801c57228bb797465e39b678f7ff4fb49af9595a195>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 f860b2f38bb3df45216316c6635a987f5b91e1bbf0ccae63355fedf510f98e62>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 f127eeb84fc05259ffca196544b79097aeb52150e98342ecb84da8ccd094cea3>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 334eed9105f11cde4a4bf4f8d10596c6e8dbc8b2b25d74e00a97d0a59b9c7105>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 0194976b85eb419807806442031c0e1044fe516f00317e1546872ee3bc39a535>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 0b356beaff1c1471f7c3d056a44c06af807368ebd60b8fa6e7348f6027aa89f1>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 993971a3a657095cf7054711526381ecafc4d2282cd18122184833ab38b12dc4>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 db4869c83acacb420766929f08dec9d0672e7d427cb319466d4215bcfeb03527>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 3cbb1316cb47e8798a35c064592cac1ab38e5bd6bf7671cdf02269b11ecee49b>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 c0ddeb379f0a3fafa40494b127e424c1b29cc611f8472610dfa82421ffa6abf6>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\",\n",
+"<sha256 51faff1e270be53838ff3cb230f6ca032ee726be575beff51f9c85a0e92864bb>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__author\",\n",
+"<sha256 49d6cdc7c0fad9458b76dbeaa12034a7562d77abcdf34e87b7385a2e53f91ddf>"
+],
+"runs/<RUN>/author/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,author,\r\n",
+"<sha256 eee3a5a09f486a5366df8fbf7a294aea450377407dacbeb37a08ed42340b827a>"
+],
+"runs/<RUN>/author/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,author,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 e1186c289f19f4bf42376e756ca4ccd01daecd0a4dab669cf546063366065b31>"
+],
+"runs/<RUN>/combined/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.20,0.67,0.27,0.83,0.57,0.93\r\n",
+"Simulation evidence,0.55,0.08,0.27,0.43,0.29,0.65\r\n",
+"LLM,0.83,0.20,0.77,0.44,0.06,0.78\r\n",
+"Use of roles,0.52,0.06,0.27,0.61,0.97,0.34\r\n",
+"Generating insights,0.86,0.15,0.69,0.13,0.72,0.62\r\n",
+"Providing examples,0.04,0.08,0.50,0.80,0.39,0.83\r\n"
+],
+"runs/<RUN>/combined/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.20 | 0.67 | 0.27 | 0.83 | 0.57 | 0.93 |\n",
+"| Simulation evidence | 0.55 | 0.08 | 0.27 | 0.43 | 0.29 | 0.65 |\n",
+"| LLM | 0.83 | 0.20 | 0.77 | 0.44 | 0.06 | 0.78 |\n",
+"| Use of roles | 0.52 | 0.06 | 0.27 | 0.61 | 0.97 | 0.34 |\n",
+"| Generating insights | 0.86 | 0.15 | 0.69 | 0.13 | 0.72 | 0.62 |\n",
+"| Providing examples | 0.04 | 0.08 | 0.50 | 0.80 | 0.39 | 0.83 |\n"
+],
+"runs/<RUN>/combined/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.20 & 0.67 & 0.27 & 0.83 & 0.57 & 0.93 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.55 & 0.08 & 0.27 & 0.43 & 0.29 & 0.65 \\\\\n",
+" \\hline\n",
+" LLM & 0.83 & 0.20 & 0.77 & 0.44 & 0.06 & 0.78 \\\\\n",
+" \\hline\n",
+" Use of roles & 0.52 & 0.06 & 0.27 & 0.61 & 0.97 & 0.34 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.86 & 0.15 & 0.69 & 0.13 & 0.72 & 0.62 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.04 & 0.08 & 0.50 & 0.80 & 0.39 & 0.83 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/combined/author_factorial_contributions.csv": [
+"<same as runs/<RUN>/author/author_factorial_contributions.csv>"
+],
+"runs/<RUN>/combined/author_factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/combined/author_overview_factorial_contributions.csv": [
+"<same as runs/<RUN>/author/factorial_contributions.csv>"
+],
+"runs/<RUN>/combined/author_overview_factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/combined/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"author,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.87,0.82,0.97,0.69,0.89,91.76\r\n",
+"author,grazing,bart,qwen/qwen3.5-27b,0.99,0.87,0.98,0.97,0.96,63.92\r\n",
+"author,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.98,0.98,0.93,0.99,0.90,94.90\r\n",
+"author,grazing,bert,qwen/qwen3.5-27b,0.82,0.79,0.94,0.95,0.92,74.51\r\n",
+"author,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,1.00,0.83,0.87,0.97,0.97,96.08\r\n",
+"author,grazing,t5,qwen/qwen3.5-27b,0.87,0.86,0.90,0.79,0.95,70.98\r\n",
+"gpt5.2_long,grazing,none,nvidia/nemotron-nano-12b-v2-vl:free,0.81,0.96,0.88,0.85,0.98,85.10\r\n",
+"gpt5.2_long,grazing,none,qwen/qwen3.5-27b,0.99,0.69,0.93,0.84,0.86,94.90\r\n",
+"gpt5.2_short,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.76,0.89,0.59,0.65,0.87,98.82\r\n",
+"gpt5.2_short,grazing,bart,qwen/qwen3.5-27b,0.96,0.98,0.82,0.69,0.94,99.22\r\n",
+"gpt5.2_short,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.96,0.70,0.98,0.78,0.99,96.08\r\n",
+"gpt5.2_short,grazing,bert,qwen/qwen3.5-27b,0.82,0.84,0.97,0.91,0.65,92.55\r\n",
+"gpt5.2_short,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.92,0.98,0.87,0.94,0.94,92.16\r\n",
+"gpt5.2_short,grazing,t5,qwen/qwen3.5-27b,0.85,0.97,0.98,0.99,0.99,99.22\r\n",
+"modeler,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.65,0.74,0.98,0.85,0.84,71.76\r\n",
+"modeler,grazing,bart,qwen/qwen3.5-27b,0.92,0.80,0.83,0.94,0.87,64.31\r\n",
+"modeler,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.72,0.96,0.82,0.80,0.96,96.47\r\n",
+"modeler,grazing,bert,qwen/qwen3.5-27b,0.77,0.62,0.98,0.95,0.80,93.33\r\n",
+"modeler,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.82,0.85,0.89,1.00,0.93,80.39\r\n",
+"modeler,grazing,t5,qwen/qwen3.5-27b,0.69,0.98,0.86,0.95,0.74,65.10\r\n"
+],
+"runs/<RUN>/combined/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.87 | 0.82 | 0.97 | 0.69 | 0.89 | 91.76 |\n",
+"| author | grazing | bart | qwen/qwen3.5-27b | 0.99 | 0.87 | 0.98 | 0.97 | 0.96 | 63.92 |\n",
+"| author | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.98 | 0.98 | 0.93 | 0.99 | 0.90 | 94.90 |\n",
+"| author | grazing | bert | qwen/qwen3.5-27b | 0.82 | 0.79 | 0.94 | 0.95 | 0.92 | 74.51 |\n",
+"| author | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 1.00 | 0.83 | 0.87 | 0.97 | 0.97 | 96.08 |\n",
+"| author | grazing | t5 | qwen/qwen3.5-27b | 0.87 | 0.86 | 0.90 | 0.79 | 0.95 | 70.98 |\n",
+"| gpt5.2_long | grazing | none | nvidia/nemotron-nano-12b-v2-vl:free | 0.81 | 0.96 | 0.88 | 0.85 | 0.98 | 85.10 |\n",
+"| gpt5.2_long | grazing | none | qwen/qwen3.5-27b | 0.99 | 0.69 | 0.93 | 0.84 | 0.86 | 94.90 |\n",
+"| gpt5.2_short | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.76 | 0.89 | 0.59 | 0.65 | 0.87 | 98.82 |\n",
+"| gpt5.2_short | grazing | bart | qwen/qwen3.5-27b | 0.96 | 0.98 | 0.82 | 0.69 | 0.94 | 99.22 |\n",
+"| gpt5.2_short | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.96 | 0.70 | 0.98 | 0.78 | 0.99 | 96.08 |\n",
+"| gpt5.2_short | grazing | bert | qwen/qwen3.5-27b | 0.82 | 0.84 | 0.97 | 0.91 | 0.65 | 92.55 |\n",
+"| gpt5.2_short | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.92 | 0.98 | 0.87 | 0.94 | 0.94 | 92.16 |\n",
+"| gpt5.2_short | grazing | t5 | qwen/qwen3.5-27b | 0.85 | 0.97 | 0.98 | 0.99 | 0.99 | 99.22 |\n",
+"| modeler | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.65 | 0.74 | 0.98 | 0.85 | 0.84 | 71.76 |\n",
+"| modeler | grazing | bart | qwen/qwen3.5-27b | 0.92 | 0.80 | 0.83 | 0.94 | 0.87 | 64.31 |\n",
+"| modeler | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.72 | 0.96 | 0.82 | 0.80 | 0.96 | 96.47 |\n",
+"| modeler | grazing | bert | qwen/qwen3.5-27b | 0.77 | 0.62 | 0.98 | 0.95 | 0.80 | 93.33 |\n",
+"| modeler | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.82 | 0.85 | 0.89 | 1.00 | 0.93 | 80.39 |\n",
+"| modeler | grazing | t5 | qwen/qwen3.5-27b | 0.69 | 0.98 | 0.86 | 0.95 | 0.74 | 65.10 |\n"
+],
+"runs/<RUN>/combined/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" author & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.87 & 0.82 & 0.97 & 0.69 & 0.89 & 91.76 \\\\\n",
+" \\hline\n",
+" author & grazing & bart & qwen/qwen3.5-27b & 0.99 & 0.87 & 0.98 & 0.97 & 0.96 & 63.92 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.98 & 0.98 & 0.93 & 0.99 & 0.90 & 94.90 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & qwen/qwen3.5-27b & 0.82 & 0.79 & 0.94 & 0.95 & 0.92 & 74.51 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 1.00 & 0.83 & 0.87 & 0.97 & 0.97 & 96.08 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & qwen/qwen3.5-27b & 0.87 & 0.86 & 0.90 & 0.79 & 0.95 & 70.98 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & nvidia/nemotron-nano-12b-v2-vl:free & 0.81 & 0.96 & 0.88 & 0.85 & 0.98 & 85.10 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & qwen/qwen3.5-27b & 0.99 & 0.69 & 0.93 & 0.84 & 0.86 & 94.90 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.76 & 0.89 & 0.59 & 0.65 & 0.87 & 98.82 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & qwen/qwen3.5-27b & 0.96 & 0.98 & 0.82 & 0.69 & 0.94 & 99.22 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.96 & 0.70 & 0.98 & 0.78 & 0.99 & 96.08 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & qwen/qwen3.5-27b & 0.82 & 0.84 & 0.97 & 0.91 & 0.65 & 92.55 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.92 & 0.98 & 0.87 & 0.94 & 0.94 & 92.16 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & qwen/qwen3.5-27b & 0.85 & 0.97 & 0.98 & 0.99 & 0.99 & 99.22 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.65 & 0.74 & 0.98 & 0.85 & 0.84 & 71.76 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & qwen/qwen3.5-27b & 0.92 & 0.80 & 0.83 & 0.94 & 0.87 & 64.31 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.72 & 0.96 & 0.82 & 0.80 & 0.96 & 96.47 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & qwen/qwen3.5-27b & 0.77 & 0.62 & 0.98 & 0.95 & 0.80 & 93.33 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.82 & 0.85 & 0.89 & 1.00 & 0.93 & 80.39 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & qwen/qwen3.5-27b & 0.69 & 0.98 & 0.86 & 0.95 & 0.74 & 65.10 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/combined/factorial_contributions.csv": [
+"Reference family,Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"author,Example,1.20687533,1.65459780,0.91557462,1.89164975,0.00933970,0.13235178\n",
+"<sha256 aa1ea800769329b59b7d5036595c1b341bebcd1a01067a8889dcc1bd40c48063>"
+],
+"runs/<RUN>/combined/factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,LLM,Summarizer\n",
+"plot,off,off,off,0.556863,0.447059,0.705882,0.694118,0.439216,27.451,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"<sha256 22ae4871e66a49afb6f10e7aa7dba049ecab28b7b1badbef2780bc272e6c7378>"
+],
+"runs/<RUN>/combined/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"<sha256 d7798bdecd97600b3c64974b44d39c278cc55f010dc4fcc6b1afd5f13d8881a0>"
+],
+"runs/<RUN>/combined/factorial_table.tex": [
+"\\begin{tabular}{llrrrrrr}\n",
+"\\toprule\n",
+"<sha256 cad471571df1411e51a4a74b4c17ca15b6d57643b3127d9e9164003c69100e1a>"
+],
+"runs/<RUN>/combined/gpt5.2_long_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,6.90304068,5.34207581,5.75001281,10.96909403,0.74949950,5.68616367\n",
+"Evidence_AND_Example,8.75478798,5.91012779,13.12956103,12.63283349,7.20224160,6.97016729\n",
+"Evidence_AND_Insights,8.08220305,5.38847747,9.54086024,10.99281086,2.58611905,6.72636723\n",
+"Evidence_AND_LLM,10.87956702,13.51045005,11.18904973,16.95849086,12.05327585,12.79186336\n",
+"Evidence_AND_Role,11.88723538,6.97992218,8.88858690,12.65089826,11.67523763,6.81056171\n",
+"Example,6.15076623,0.01180044,4.19440284,3.28810957,4.51711315,0.05350724\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_LLM,9.38458874,6.99613570,7.74002986,6.30333763,14.29824066,4.92351484\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights,1.60536816,0.59004783,0.36921139,0.01368622,1.35515266,4.99011775\n",
+"Insights_AND_Example,8.71580658,4.60961105,10.35280484,6.40069950,6.18588135,6.42759197\n",
+"Insights_AND_LLM,4.77735587,12.98307648,4.57406358,4.26887658,13.12473995,9.70698203\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM,3.09077898,3.87270752,1.24094228,0.29976906,4.73304077,4.70210028\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Role,1.85909173,6.74475649,0.75851904,2.20056012,1.44548206,5.46003826\n",
+"Role_AND_Example,9.10780944,7.25880862,6.80408770,5.88393954,7.20198344,6.73174299\n",
+"Role_AND_Insights,2.60187210,6.75642391,11.45827509,4.62690808,6.69310533,7.84840642\n",
+"Role_AND_LLM,6.19972805,13.04557867,4.00959267,2.50998620,6.17888701,10.17087495\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,LLM\n",
+"plot,off,off,off,0.321569,0.72549,0.294118,0.854902,0.980392,58.4314,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"table,on,off,off,0.588235,0.588235,0.403922,0.231373,0.737255,13.3333,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"plot+table,off,on,off,0.423529,0.52549,0.576471,0.129412,0.764706,10.5882,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"plot,off,off,on,0.764706,0.011765,0.882353,0.784314,0.282353,0.0,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"plot+table,on,on,off,0.003922,0.823529,0.807843,0.788235,0.811765,85.098,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"table,on,on,on,0.807843,0.964706,0.647059,0.168627,0.729412,64.7059,nvidia/nemotron-nano-12b-v2-vl:free\n",
+"plot,off,off,off,0.992157,0.2,0.92549,0.647059,0.635294,14.1176,qwen/qwen3.5-27b\n",
+"table,on,off,off,0.623529,0.690196,0.443137,0.062745,0.639216,94.902,qwen/qwen3.5-27b\n",
+"plot+table,off,on,off,0.831373,0.262745,0.556863,0.835294,0.12549,93.3333,qwen/qwen3.5-27b\n",
+"plot,off,off,on,0.972549,0.690196,0.760784,0.098039,0.823529,48.6275,qwen/qwen3.5-27b\n",
+"plot+table,on,on,off,0.098039,0.360784,0.721569,0.803922,0.862745,70.1961,qwen/qwen3.5-27b\n",
+"table,on,on,on,0.964706,0.380392,0.635294,0.05098,0.32549,92.9412,qwen/qwen3.5-27b\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,6.15076623,0.01180044,4.19440284,3.28810957,4.51711315,0.05350724\n",
+"Evidence,6.90304068,5.34207581,5.75001281,10.96909403,0.74949950,5.68616367\n",
+"Evidence_AND_Example,8.75478798,5.91012779,13.12956103,12.63283349,7.20224160,6.97016729\n",
+"Evidence_AND_Insights,8.08220305,5.38847747,9.54086024,10.99281086,2.58611905,6.72636723\n",
+"Evidence_AND_Role,11.88723538,6.97992218,8.88858690,12.65089826,11.67523763,6.81056171\n",
+"Insights,1.60536816,0.59004783,0.36921139,0.01368622,1.35515266,4.99011775\n",
+"Insights_AND_Example,8.71580658,4.60961105,10.35280484,6.40069950,6.18588135,6.42759197\n",
+"Role,1.85909173,6.74475649,0.75851904,2.20056012,1.44548206,5.46003826\n",
+"Role_AND_Example,9.10780944,7.25880862,6.80408770,5.88393954,7.20198344,6.73174299\n",
+"Role_AND_Insights,2.60187210,6.75642391,11.45827509,4.62690808,6.69310533,7.84840642\n",
+"Summarizer,,,,,,\n",
+"Summarizer_AND_Example,,,,,,\n",
+"Summarizer_AND_Evidence,,,,,,\n",
+"Summarizer_AND_Insights,,,,,,\n",
+"Summarizer_AND_Role,,,,,,\n",
+"Evidence_AND_LLM,10.87956702,13.51045005,11.18904973,16.95849086,12.05327585,12.79186336\n",
+"Example_AND_LLM,9.38458874,6.99613570,7.74002986,6.30333763,14.29824066,4.92351484\n",
+"Insights_AND_LLM,4.77735587,12.98307648,4.57406358,4.26887658,13.12473995,9.70698203\n",
+"LLM,3.09077898,3.87270752,1.24094228,0.29976906,4.73304077,4.70210028\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Role_AND_LLM,6.19972805,13.04557867,4.00959267,2.50998620,6.17888701,10.17087495\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/combined/gpt5.2_short_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,0.88872387,3.29006418,6.54867840,4.13016225,1.53580400,0.08375739\n",
+"Evidence_AND_Example,1.76500518,4.67629274,7.59028285,7.79722525,2.77285699,13.25273571\n",
+"Evidence_AND_Insights,1.74545105,3.33479773,7.18334607,5.05841342,2.36190170,0.09075879\n",
+"Evidence_AND_LLM,7.78342225,5.74657250,7.37181573,8.41385533,3.84819763,7.69963691\n",
+"Evidence_AND_Role,0.89408912,4.21842337,6.66496346,5.62249193,9.26079889,0.37957410\n",
+"Evidence_AND_Summarizer,16.44624895,11.49092790,13.27471549,14.09421634,18.99940598,7.74870655\n",
+"Example,0.06530071,0.50014972,0.01618333,1.78541010,1.99522489,4.15112601\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_LLM,4.86141118,0.93297972,0.74018056,2.80172562,5.41968484,8.41245676\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,26.49774059,7.60546708,1.62483400,6.73028826,4.63464667,10.50351834\n",
+"Insights,0.78870237,1.08337498,3.26114322,2.19766360,0.21757433,0.03472255\n",
+"Insights_AND_Example,1.19880228,1.64039793,6.45781700,4.03073127,2.26062417,9.50271781\n",
+"Insights_AND_LLM,4.26308918,3.32159444,3.55853728,3.17622924,2.49293946,3.58380462\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,6.34392242,8.90380658,4.68785719,7.28084511,3.71400360,6.58665555\n",
+"LLM,3.39124697,0.06251859,0.00609559,0.79495302,2.25222984,0.40314289\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,9.80662483,7.66078828,2.19588932,4.42051057,6.37716258,4.90768332\n",
+"Role,0.20930848,4.08695470,3.46025165,0.00057376,0.87029129,0.04877284\n",
+"Role_AND_Example,0.40730977,4.79415416,6.52142110,2.50319512,4.32520026,8.27185974\n",
+"Role_AND_Insights,1.72310302,4.25367799,5.89611347,4.10859688,9.65311363,0.37500143\n",
+"Role_AND_LLM,4.12852977,5.94332216,3.57927878,4.89776527,3.12622255,5.08843588\n",
+"Role_AND_Summarizer,4.03035509,10.29119919,8.51136914,7.13363112,11.88493263,5.76231185\n",
+"Summarizer,2.76161292,6.16253605,0.84922638,3.02151657,1.99718407,3.11262096\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,LLM,Summarizer\n",
+"plot,off,off,off,0.521569,0.847059,0.517647,0.133333,0.870588,40.7843,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,off,0.886275,0.32549,0.341176,0.227451,0.992157,70.1961,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,off,0.917647,0.011765,0.337255,0.643137,0.458824,10.1961,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,off,off,0.65098,0.784314,0.552941,0.34902,0.192157,7.8431,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,off,off,0.913725,0.698039,0.847059,0.047059,0.572549,10.9804,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,off,off,0.141176,0.321569,0.32549,0.941176,0.878431,88.2353,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,off,on,off,0.760784,0.87451,0.592157,0.411765,0.396078,81.5686,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,off,on,off,0.929412,0.023529,0.117647,0.776471,0.286275,72.1569,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,off,on,off,0.470588,0.341176,0.866667,0.498039,0.454902,76.4706,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,on,0.4,0.823529,0.494118,0.152941,0.835294,98.8235,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,on,0.729412,0.341176,0.078431,0.686275,0.776471,96.0784,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,on,0.866667,0.537255,0.047059,0.85098,0.164706,92.1569,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,on,on,off,0.721569,0.47451,0.164706,0.05098,0.588235,88.6275,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,on,on,off,0.313725,0.231373,0.792157,0.286275,0.756863,48.6275,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,on,on,off,0.666667,0.980392,0.772549,0.192157,0.92549,58.4314,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,on,on,0.67451,0.890196,0.231373,0.65098,0.737255,47.0588,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,on,on,0.964706,0.203922,0.976471,0.27451,0.415686,88.6275,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,on,on,0.831373,0.231373,0.490196,0.113725,0.937255,65.098,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,off,0.658824,0.117647,0.333333,0.654902,0.603922,48.6275,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,off,0.529412,0.078431,0.2,0.227451,0.419608,18.4314,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,off,0.262745,0.203922,0.203922,0.105882,0.156863,79.2157,qwen/qwen3.5-27b,t5\n",
+"table,on,off,off,0.8,0.984314,0.007843,0.407843,0.270588,99.2157,qwen/qwen3.5-27b,bart\n",
+"table,on,off,off,0.815686,0.576471,0.635294,0.909804,0.086275,89.0196,qwen/qwen3.5-27b,bert\n",
+"table,on,off,off,0.011765,0.254902,0.984314,0.988235,0.862745,99.2157,qwen/qwen3.5-27b,t5\n",
+"plot+table,off,on,off,0.862745,0.129412,0.713725,0.027451,0.305882,35.2941,qwen/qwen3.5-27b,bart\n",
+"plot+table,off,on,off,0.647059,0.843137,0.039216,0.8,0.023529,65.098,qwen/qwen3.5-27b,bert\n",
+"plot+table,off,on,off,0.34902,0.415686,0.960784,0.019608,0.313725,87.0588,qwen/qwen3.5-27b,t5\n",
+"plot,off,off,on,0.517647,0.760784,0.113725,0.670588,0.937255,89.8039,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,on,0.494118,0.129412,0.027451,0.521569,0.427451,68.2353,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,on,0.85098,0.345098,0.321569,0.517647,0.933333,60.3922,qwen/qwen3.5-27b,t5\n",
+"plot+table,on,on,off,0.956863,0.905882,0.639216,0.105882,0.862745,13.7255,qwen/qwen3.5-27b,bart\n",
+"plot+table,on,on,off,0.647059,0.537255,0.070588,0.227451,0.647059,92.549,qwen/qwen3.5-27b,bert\n",
+"plot+table,on,on,off,0.670588,0.623529,0.396078,0.631373,0.482353,80.0,qwen/qwen3.5-27b,t5\n",
+"table,on,on,on,0.207843,0.882353,0.815686,0.694118,0.219608,44.7059,qwen/qwen3.5-27b,bart\n",
+"table,on,on,on,0.368627,0.686275,0.968627,0.2,0.376471,83.1373,qwen/qwen3.5-27b,bert\n",
+"table,on,on,on,0.831373,0.972549,0.933333,0.890196,0.988235,60.3922,qwen/qwen3.5-27b,t5\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,0.06530071,0.50014972,0.01618333,1.78541010,1.99522489,4.15112601\n",
+"Evidence,0.88872387,3.29006418,6.54867840,4.13016225,1.53580400,0.08375739\n",
+"Evidence_AND_Example,1.76500518,4.67629274,7.59028285,7.79722525,2.77285699,13.25273571\n",
+"Evidence_AND_Insights,1.74545105,3.33479773,7.18334607,5.05841342,2.36190170,0.09075879\n",
+"Evidence_AND_Role,0.89408912,4.21842337,6.66496346,5.62249193,9.26079889,0.37957410\n",
+"Insights,0.78870237,1.08337498,3.26114322,2.19766360,0.21757433,0.03472255\n",
+"Insights_AND_Example,1.19880228,1.64039793,6.45781700,4.03073127,2.26062417,9.50271781\n",
+"Role,0.20930848,4.08695470,3.46025165,0.00057376,0.87029129,0.04877284\n",
+"Role_AND_Example,0.40730977,4.79415416,6.52142110,2.50319512,4.32520026,8.27185974\n",
+"Role_AND_Insights,1.72310302,4.25367799,5.89611347,4.10859688,9.65311363,0.37500143\n",
+"Summarizer,2.76161292,6.16253605,0.84922638,3.02151657,1.99718407,3.11262096\n",
+"Summarizer_AND_Example,26.49774059,7.60546708,1.62483400,6.73028826,4.63464667,10.50351834\n",
+"Summarizer_AND_Evidence,16.44624895,11.49092790,13.27471549,14.09421634,18.99940598,7.74870655\n",
+"Summarizer_AND_Insights,6.34392242,8.90380658,4.68785719,7.28084511,3.71400360,6.58665555\n",
+"Summarizer_AND_Role,4.03035509,10.29119919,8.51136914,7.13363112,11.88493263,5.76231185\n",
+"Evidence_AND_LLM,7.78342225,5.74657250,7.37181573,8.41385533,3.84819763,7.69963691\n",
+"Example_AND_LLM,4.86141118,0.93297972,0.74018056,2.80172562,5.41968484,8.41245676\n",
+"Insights_AND_LLM,4.26308918,3.32159444,3.55853728,3.17622924,2.49293946,3.58380462\n",
+"LLM,3.39124697,0.06251859,0.00609559,0.79495302,2.25222984,0.40314289\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,9.80662483,7.66078828,2.19588932,4.42051057,6.37716258,4.90768332\n",
+"Role_AND_LLM,4.12852977,5.94332216,3.57927878,4.89776527,3.12622255,5.08843588\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/combined/modeler_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,2.60680917,0.48238512,6.10721146,0.61865038,1.78242040,3.99930853\n",
+"Evidence_AND_Example,5.61371841,6.62814152,9.27727122,2.33046245,5.81658416,6.47113650\n",
+"Evidence_AND_Insights,3.00000899,6.62365573,9.22447857,0.89962246,4.64542684,6.13019584\n",
+"Evidence_AND_LLM,6.71923888,2.65847893,6.92820714,14.56178452,5.52313532,8.08776073\n",
+"Evidence_AND_Role,3.60315183,0.67680758,6.23019943,1.16103606,1.81474131,9.12498795\n",
+"Evidence_AND_Summarizer,6.35811429,9.37696606,11.35548355,5.94288565,17.50015406,8.92747943\n",
+"Example,3.11819449,3.28978334,0.01605638,0.58678899,0.64716066,2.29058783\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_LLM,5.15659627,11.55293507,0.98224349,12.26078213,2.28500481,3.01197096\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,8.15183320,7.93464640,3.64493316,6.48360261,7.28691844,7.71017771\n",
+"Insights,0.59042625,0.78530048,4.08078177,0.46209937,0.00238560,0.50750586\n",
+"Insights_AND_Example,5.36035620,4.69665367,5.74871015,1.13586362,1.37291975,4.72333731\n",
+"Insights_AND_LLM,2.86557240,3.24046641,4.45985755,12.01866999,1.57190073,1.23175058\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,2.88386199,6.55639235,7.06358848,3.73031243,12.84068370,3.50379646\n",
+"LLM,1.90210212,1.53919220,0.17940983,8.19482000,1.48122273,0.32771467\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,10.78896763,17.60256790,4.41357872,12.09544245,7.96101189,3.84389193\n",
+"Role,2.98903450,0.15203633,0.66350073,0.02553195,0.87646189,2.73497938\n",
+"Role_AND_Example,6.47450050,6.30038431,1.19673173,1.05136681,3.70800865,9.24115508\n",
+"Role_AND_Insights,3.36684113,3.52760615,8.26587290,1.01071855,3.46036176,2.79655662\n",
+"Role_AND_LLM,10.18229167,1.84832901,0.91832864,8.28379015,3.13786893,3.45922409\n",
+"Role_AND_Summarizer,6.72360362,2.89286853,6.34876385,4.44977206,9.95247762,9.23656721\n",
+"Summarizer,1.54477646,1.63440292,2.89479126,2.69599739,6.33315075,2.63991532\n"
+],
+"runs/<RUN>/combined/modeler_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,LLM,Summarizer\n",
+"plot,off,off,off,0.254902,0.211765,0.129412,0.780392,0.768627,8.2353,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,off,0.070588,0.956863,0.705882,0.568627,0.792157,46.2745,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,off,0.517647,0.847059,0.101961,0.031373,0.92549,20.3922,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,off,off,0.372549,0.172549,0.984314,0.2,0.188235,46.6667,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,off,off,0.070588,0.333333,0.466667,0.662745,0.305882,34.902,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,off,off,0.105882,0.796078,0.643137,0.262745,0.086275,65.8824,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,off,on,off,0.341176,0.737255,0.062745,0.341176,0.74902,18.8235,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,off,on,off,0.490196,0.494118,0.592157,0.8,0.403922,96.4706,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,off,on,off,0.772549,0.047059,0.54902,0.368627,0.137255,41.9608,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,on,0.65098,0.254902,0.203922,0.854902,0.619608,65.4902,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot,off,off,on,0.721569,0.631373,0.823529,0.121569,0.784314,63.5294,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot,off,off,on,0.823529,0.364706,0.894118,0.121569,0.513725,14.1176,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot+table,on,on,off,0.054902,0.298039,0.305882,0.717647,0.807843,71.7647,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"plot+table,on,on,off,0.003922,0.647059,0.67451,0.007843,0.384314,72.9412,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"plot+table,on,on,off,0.196078,0.745098,0.101961,0.996078,0.329412,80.3922,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"table,on,on,on,0.066667,0.188235,0.196078,0.447059,0.839216,37.2549,nvidia/nemotron-nano-12b-v2-vl:free,bart\n",
+"table,on,on,on,0.368627,0.811765,0.45098,0.67451,0.960784,25.098,nvidia/nemotron-nano-12b-v2-vl:free,bert\n",
+"table,on,on,on,0.196078,0.556863,0.694118,0.086275,0.039216,3.5294,nvidia/nemotron-nano-12b-v2-vl:free,t5\n",
+"plot,off,off,off,0.917647,0.498039,0.396078,0.372549,0.6,55.2941,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,off,0.415686,0.117647,0.670588,0.623529,0.596078,16.0784,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,off,0.078431,0.309804,0.858824,0.521569,0.337255,53.3333,qwen/qwen3.5-27b,t5\n",
+"table,on,off,off,0.478431,0.392157,0.827451,0.941176,0.278431,9.8039,qwen/qwen3.5-27b,bart\n",
+"table,on,off,off,0.466667,0.05098,0.976471,0.796078,0.8,93.3333,qwen/qwen3.5-27b,bert\n",
+"table,on,off,off,0.298039,0.219608,0.792157,0.94902,0.015686,43.1373,qwen/qwen3.5-27b,t5\n",
+"plot+table,off,on,off,0.643137,0.8,0.235294,0.529412,0.819608,18.0392,qwen/qwen3.5-27b,bart\n",
+"plot+table,off,on,off,0.192157,0.101961,0.65098,0.933333,0.298039,51.3725,qwen/qwen3.5-27b,bert\n",
+"plot+table,off,on,off,0.117647,0.560784,0.211765,0.462745,0.121569,9.0196,qwen/qwen3.5-27b,t5\n",
+"plot,off,off,on,0.121569,0.411765,0.568627,0.933333,0.129412,18.0392,qwen/qwen3.5-27b,bart\n",
+"plot,off,off,on,0.737255,0.247059,0.423529,0.952941,0.027451,53.7255,qwen/qwen3.5-27b,bert\n",
+"plot,off,off,on,0.686275,0.984314,0.172549,0.913725,0.741176,26.2745,qwen/qwen3.5-27b,t5\n",
+"plot+table,on,on,off,0.803922,0.392157,0.458824,0.294118,0.662745,64.3137,qwen/qwen3.5-27b,bart\n",
+"plot+table,on,on,off,0.490196,0.317647,0.215686,0.729412,0.105882,50.5882,qwen/qwen3.5-27b,bert\n",
+"plot+table,on,on,off,0.090196,0.031373,0.203922,0.07451,0.039216,56.8627,qwen/qwen3.5-27b,t5\n",
+"table,on,on,on,0.878431,0.717647,0.552941,0.921569,0.866667,50.1961,qwen/qwen3.5-27b,bart\n",
+"table,on,on,on,0.772549,0.615686,0.576471,0.403922,0.67451,8.6275,qwen/qwen3.5-27b,bert\n",
+"table,on,on,on,0.086275,0.815686,0.501961,0.835294,0.176471,65.098,qwen/qwen3.5-27b,t5\n"
+],
+"runs/<RUN>/combined/modeler_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,3.11819449,3.28978334,0.01605638,0.58678899,0.64716066,2.29058783\n",
+"Evidence,2.60680917,0.48238512,6.10721146,0.61865038,1.78242040,3.99930853\n",
+"Evidence_AND_Example,5.61371841,6.62814152,9.27727122,2.33046245,5.81658416,6.47113650\n",
+"Evidence_AND_Insights,3.00000899,6.62365573,9.22447857,0.89962246,4.64542684,6.13019584\n",
+"Evidence_AND_Role,3.60315183,0.67680758,6.23019943,1.16103606,1.81474131,9.12498795\n",
+"Insights,0.59042625,0.78530048,4.08078177,0.46209937,0.00238560,0.50750586\n",
+"Insights_AND_Example,5.36035620,4.69665367,5.74871015,1.13586362,1.37291975,4.72333731\n",
+"Role,2.98903450,0.15203633,0.66350073,0.02553195,0.87646189,2.73497938\n",
+"Role_AND_Example,6.47450050,6.30038431,1.19673173,1.05136681,3.70800865,9.24115508\n",
+"Role_AND_Insights,3.36684113,3.52760615,8.26587290,1.01071855,3.46036176,2.79655662\n",
+"Summarizer,1.54477646,1.63440292,2.89479126,2.69599739,6.33315075,2.63991532\n",
+"Summarizer_AND_Example,8.15183320,7.93464640,3.64493316,6.48360261,7.28691844,7.71017771\n",
+"Summarizer_AND_Evidence,6.35811429,9.37696606,11.35548355,5.94288565,17.50015406,8.92747943\n",
+"Summarizer_AND_Insights,2.88386199,6.55639235,7.06358848,3.73031243,12.84068370,3.50379646\n",
+"Summarizer_AND_Role,6.72360362,2.89286853,6.34876385,4.44977206,9.95247762,9.23656721\n",
+"Evidence_AND_LLM,6.71923888,2.65847893,6.92820714,14.56178452,5.52313532,8.08776073\n",
+"Example_AND_LLM,5.15659627,11.55293507,0.98224349,12.26078213,2.28500481,3.01197096\n",
+"Insights_AND_LLM,2.86557240,3.24046641,4.45985755,12.01866999,1.57190073,1.23175058\n",
+"LLM,1.90210212,1.53919220,0.17940983,8.19482000,1.48122273,0.32771467\n",
+"LLM_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"LLM_AND_Summarizer,10.78896763,17.60256790,4.41357872,12.09544245,7.96101189,3.84389193\n",
+"Role_AND_LLM,10.18229167,1.84832901,0.91832864,8.28379015,3.13786893,3.45922409\n"
+],
+"runs/<RUN>/combined/modeler_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/combined/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,author,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 59eeac82bb2ee05be5110c66edf07ac8d53c459f1411ad9e5ecb26301981b293>"
+],
+"runs/<RUN>/combined/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,author,\r\n",
+"<sha256 1c241aa0cf16fdb27dab28b04a742b3d04f6bdc62418d9d0c6cca54993a882c3>"
+],
+"runs/<RUN>/combined/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,author,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 4d6b21cc84023d949b8805e053411ae80804b6660bab313a2870f3e1cf86172d>"
+],
+"runs/<RUN>/gpt5.2_long/README.md": [
+"# gpt5.2_long quantitative results\n",
+"\n",
+"- reviewed_records: `48`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,—,—,—,—,—,—\r\n",
+"Simulation evidence,0.13,0.49,0.42,0.06,0.94,0.30\r\n",
+"LLM,0.19,0.30,0.55,0.73,0.35,0.15\r\n",
+"Use of roles,0.32,0.16,0.64,0.33,0.61,0.12\r\n",
+"Generating insights,0.36,0.69,0.74,0.94,0.62,0.14\r\n",
+"Providing examples,0.05,0.96,0.26,0.23,0.36,0.88\r\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | — | — | — | — | — | — |\n",
+"| Simulation evidence | 0.13 | 0.49 | 0.42 | 0.06 | 0.94 | 0.30 |\n",
+"| LLM | 0.19 | 0.30 | 0.55 | 0.73 | 0.35 | 0.15 |\n",
+"| Use of roles | 0.32 | 0.16 | 0.64 | 0.33 | 0.61 | 0.12 |\n",
+"| Generating insights | 0.36 | 0.69 | 0.74 | 0.94 | 0.62 | 0.14 |\n",
+"| Providing examples | 0.05 | 0.96 | 0.26 | 0.23 | 0.36 | 0.88 |\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.13 & 0.49 & 0.42 & 0.06 & 0.94 & 0.30 \\\\\n",
+" \\hline\n",
+" LLM & 0.19 & 0.30 & 0.55 & 0.73 & 0.35 & 0.15 \\\\\n",
+" \\hline\n",
+" Use of roles & 0.32 & 0.16 & 0.64 & 0.33 & 0.61 & 0.12 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.36 & 0.69 & 0.74 & 0.94 & 0.62 & 0.14 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.05 & 0.96 & 0.26 & 0.23 & 0.36 & 0.88 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"gpt5.2_long,grazing,none,nvidia/nemotron-nano-12b-v2-vl:free,0.81,0.96,0.88,0.85,0.98,85.10\r\n",
+"gpt5.2_long,grazing,none,qwen/qwen3.5-27b,0.99,0.69,0.93,0.84,0.86,94.90\r\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| gpt5.2_long | grazing | none | nvidia/nemotron-nano-12b-v2-vl:free | 0.81 | 0.96 | 0.88 | 0.85 | 0.98 | 85.10 |\n",
+"| gpt5.2_long | grazing | none | qwen/qwen3.5-27b | 0.99 | 0.69 | 0.93 | 0.84 | 0.86 | 94.90 |\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & nvidia/nemotron-nano-12b-v2-vl:free & 0.81 & 0.96 & 0.88 & 0.85 & 0.98 & 85.10 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & qwen/qwen3.5-27b & 0.99 & 0.69 & 0.93 & 0.84 & 0.86 & 94.90 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_long/factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_long/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | **6.15** | 0.01 | 4.19 | 3.29 | 4.52 | 0.05 |\n",
+"| Evidence | **6.90** | **5.34** | **5.75** | **10.97** | 0.75 | **5.69** |\n",
+"| Evidence_AND_Example | **8.75** | **5.91** | **13.13** | **12.63** | **7.20** | **6.97** |\n",
+"| Evidence_AND_Insights | **8.08** | **5.39** | **9.54** | **10.99** | 2.59 | **6.73** |\n",
+"| Evidence_AND_Role | **11.89** | **6.98** | **8.89** | **12.65** | **11.68** | **6.81** |\n",
+"| Insights | 1.61 | 0.59 | 0.37 | 0.01 | 1.36 | 4.99 |\n",
+"| Insights_AND_Example | **8.72** | 4.61 | **10.35** | **6.40** | **6.19** | **6.43** |\n",
+"| Role | 1.86 | **6.74** | 0.76 | 2.20 | 1.45 | **5.46** |\n",
+"| Role_AND_Example | **9.11** | **7.26** | **6.80** | **5.88** | **7.20** | **6.73** |\n",
+"| Role_AND_Insights | 2.60 | **6.76** | **11.46** | 4.63 | **6.69** | **7.85** |\n",
+"| Summarizer | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Example | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Evidence | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Insights | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Role | — | — | — | — | — | — |\n",
+"| Evidence_AND_LLM | **10.88** | **13.51** | **11.19** | **16.96** | **12.05** | **12.79** |\n",
+"| Example_AND_LLM | **9.38** | **7.00** | **7.74** | **6.30** | **14.30** | 4.92 |\n",
+"| Insights_AND_LLM | 4.78 | **12.98** | 4.57 | 4.27 | **13.12** | **9.71** |\n",
+"| LLM | 3.09 | 3.87 | 1.24 | 0.30 | 4.73 | 4.70 |\n",
+"| LLM_AND_Role | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |\n",
+"| Role_AND_LLM | **6.20** | **13.05** | 4.01 | 2.51 | **6.18** | **10.17** |\n"
+],
+"runs/<RUN>/gpt5.2_long/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & \\textbf{6.15} & 0.01 & 4.19 & 3.29 & 4.52 & 0.05 \\\\\n",
+" \\hline\n",
+" Evidence & \\textbf{6.90} & \\textbf{5.34} & \\textbf{5.75} & \\textbf{10.97} & 0.75 & \\textbf{5.69} \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{8.75} & \\textbf{5.91} & \\textbf{13.13} & \\textbf{12.63} & \\textbf{7.20} & \\textbf{6.97} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & \\textbf{8.08} & \\textbf{5.39} & \\textbf{9.54} & \\textbf{10.99} & 2.59 & \\textbf{6.73} \\\\\n",
+" \\hline\n",
+" Evidence and Role & \\textbf{11.89} & \\textbf{6.98} & \\textbf{8.89} & \\textbf{12.65} & \\textbf{11.68} & \\textbf{6.81} \\\\\n",
+" \\hline\n",
+" Insights & 1.61 & 0.59 & 0.37 & 0.01 & 1.36 & 4.99 \\\\\n",
+" \\hline\n",
+" Insights and Example & \\textbf{8.72} & 4.61 & \\textbf{10.35} & \\textbf{6.40} & \\textbf{6.19} & \\textbf{6.43} \\\\\n",
+" \\hline\n",
+" Role & 1.86 & \\textbf{6.74} & 0.76 & 2.20 & 1.45 & \\textbf{5.46} \\\\\n",
+" \\hline\n",
+" Role and Example & \\textbf{9.11} & \\textbf{7.26} & \\textbf{6.80} & \\textbf{5.88} & \\textbf{7.20} & \\textbf{6.73} \\\\\n",
+" \\hline\n",
+" Role and Insights & 2.60 & \\textbf{6.76} & \\textbf{11.46} & 4.63 & \\textbf{6.69} & \\textbf{7.85} \\\\\n",
+" \\hline\n",
+" Summarizer & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Example & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Role & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Evidence and LLM & \\textbf{10.88} & \\textbf{13.51} & \\textbf{11.19} & \\textbf{16.96} & \\textbf{12.05} & \\textbf{12.79} \\\\\n",
+" \\hline\n",
+" Example and LLM & \\textbf{9.38} & \\textbf{7.00} & \\textbf{7.74} & \\textbf{6.30} & \\textbf{14.30} & 4.92 \\\\\n",
+" \\hline\n",
+" Insights and LLM & 4.78 & \\textbf{12.98} & 4.57 & 4.27 & \\textbf{13.12} & \\textbf{9.71} \\\\\n",
+" \\hline\n",
+" LLM & 3.09 & 3.87 & 1.24 & 0.30 & 4.73 & 4.70 \\\\\n",
+" \\hline\n",
+" LLM and Role & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\\n",
+" \\hline\n",
+" Role and LLM & \\textbf{6.20} & \\textbf{13.05} & 4.01 & 2.51 & \\textbf{6.18} & \\textbf{10.17} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/gpt5.2_long_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_long/gpt5.2_long_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_long/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,gpt5.2_long,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.321569,0.725490,0.294118,0.854902,0.980392,58.431400\r\n",
+"<sha256 87ada2f46959014f8411a887828cae841d734ae21f17a98ce5f2c80e50737429>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 36e574c79b63c5f303c5ceb2d71c2c37c6d63c766d9cb9b554f1167b06f46820>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 be1543ad2dea335eb45b284652a86529a2e220821941945827075b28a7dfbb62>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 edcb9606dae26d4a9b12fb7563f0b68a308190896e25e296cb0946cfe0bb3116>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 147a7ec00a51ce66087c827ae09a0659c559c13d3d92115f27f00b9532b88752>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 fd5def6cb7f5bf3f558b5941a419df0f479818288725aaa6ffef2bbc0dae1da0>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 53d8b41199c0512acf8c2100f59c9574acdf4a4efd1f6896aaae012d7751ff05>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 ae024af634871b5e3c5c170c04dba629092f529dfe828a96ba15e26b51b4ef47>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 786070e4f1643f27309e426d85c62adf00c30459db87881b74e199a47889ce42>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 baf7fedfb3ef04a7a64fba602687fc614c8397d506ae5e59e83bd770ddaeba44>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 4b634c5dc00e174459d338fcafe5647aa7e4ecada61dbca00a74545869e8b2dd>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 f33962c752f609cff73e4fce854af9a8cfb02c06c9026837427293d265f338dc>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 cc77ad886361342cf97985daa2a18bc4b2e2595f87af1d5b112eb77aa7c104ab>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 5314feb566b3bd6400bc765bc37517afb58770e0eed48f739d35efd587a893ff>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 0d20208a0bcb58f5c6bf1cead278fc2b44974abec06ccf8a367db3af0342a025>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 9dea8c3289e9512dd04c40bbfb205a50dd5290e41019ac50b6469a2b82584c46>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 4172035f82c8343b2da3caf19d8c0b3186a863e0c5d2ff29b9c876582c10561a>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 9875338419ec09374d5c5eaaf4e4a1500e7eef9d498930f456a5471a9751c658>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 060dbfbf0c89b9b3a294f3c7dde828f039339c23a90795977681950683df76d6>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 2a66a2717f031b9c4222bba6d1476bece9c0e4c92eea533e93c000f21228d658>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 e73dd4332bfa1ea05a98c707f3c68652609dd5341ecb09f70c912b3ad900bbc2>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 e26a7c78439ab284b2ea4cd31d9cf2df059bdabf2865350514160d0bde5048da>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 6c876bff7a7b8a69f57d77ee9d0c1544e7771c1c0e369c2025e7d77327434c5b>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 698e26121aa18fbb1ed8d3a0ae2a39215912feb96ba7dc59a6764f5be1ea53fc>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 e8212db959476deb05ab1211c4c7c50cec5761ec1758eee07de579447386783b>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 f3cfd5f70224c38dead20062055e950c88a07e7183583e351736612671241bbe>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 6060a6dbc9d20686a8141e5eca9b607a982ede4d9b88b1f3b9d2366e492cd934>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 04508c53930c6d8a98043f27aad55bd698c90f069c134d23b59f8d2d50af5b2c>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 4dad175009549e8da75922d91cdd223a10a1a1dbf3fc4030a62ff90e6ff4bd05>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 037e2d45cfd1ae4f8637de019c4ce02e7761468ddb9f383c65e507a9b6ada9af>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 5d96f955c380545c56164b1304d34abcb0fbeacb8a9b1390b78c490675fa17e9>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 550366da07fd2ed0f5a494ad5223825696e39b722e22a81cf4f5ecdb3b07b5d9>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 9c53462ba9c1e374c769de0b47123a91a624283832559f8d4cf64554f68ec5cd>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 b478628f89868069d74b9ae1ce2aa6189820448b35835e43cb1ab4fc7f9f489b>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 a716ad8dfebac0340fd8bc83dc8d1549e8a6854ac547f590c050347b9d3bf6a2>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 f3ed874d1b0b829702a2ed4af7b7440c29befb3678eaf6e26fa4b3e8b82df43a>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 33f3f248eb1086e4761097777032dbf8d5e55b3278891dfde00d1704eaaef7ca>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 97e6fe6921ad127f08802cd50ca2d6c0a37fcffdb6919eea5ccb23ac7b509c18>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 da569b1701e4eb538adb1c70fa8f0e9554d7833edfa67ca2fea09cc93b5dada1>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 6f9ccedb4cb4b5350d07df4a845bebf76cf3daadfc50074bedba36885fd45757>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 515ac03c799943388c488276ab883a6badc91618dc9fe3f36c98e9b6041074cc>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 089acd0cb974b8b8813c18be95c609ab706b4b86547bf75a9b2cc29ed9980ae6>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 00bc3f4567a2dd214d37731a7b6b0fc001aefd2fbf6e9221993f38b64a6dedb6>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 b2cbe9b4bb0f43179232e32e924987aeb9f90c144e12b8be5c4d1bd098ec780d>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 3e60fb015ebc0c6c83f439f55e06994f8fefbf44e34b878e33cd239bea7e516f>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 f2ea6a96709dfc74959305c6ef542ea6b100c486b7e937ebed6a729d5aa8df1c>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 689deb1bb4bd0159c56e682d319b0a9d45dc73387a5e26dc95c5764358c65ef5>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long\",\n",
+"<sha256 36682162394c39974cc0ef659bf970e696a1a469dc1369d8b3e2b1132d6cd463>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_long\",\n",
+"<sha256 c19233ffc9cad1c4f7d999b1bedde2ddc3a86521de0f37775bc983c591b34193>"
+],
+"runs/<RUN>/gpt5.2_long/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_long,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,gpt5.2_long,\r\n",
+"<sha256 b98e9d657cf4883433edc690a569b3002125159623c89cadb78b18ce110aad2a>"
+],
+"runs/<RUN>/gpt5.2_long/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,gpt5.2_long,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.321569,0.725490,0.294118,0.854902,0.980392,58.431400\r\n",
+"<sha256 352c62bd7f31c0774ec3b59d5e4a7a7f28b544cacc2de81bbbfa4babd40ad0e9>"
+],
+"runs/<RUN>/gpt5.2_short/README.md": [
+"# gpt5.2_short quantitative results\n",
+"\n",
+"- reviewed_records: `48`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.54,0.02,0.57,0.38,0.48,0.50\r\n",
+"Simulation evidence,0.82,0.15,<0.01,0.27,0.57,0.98\r\n",
+"LLM,0.22,0.79,0.93,0.48,0.19,0.67\r\n",
+"Use of roles,0.76,0.03,0.03,0.98,0.42,0.88\r\n",
+"Generating insights,0.55,0.27,0.03,0.24,0.69,0.90\r\n",
+"Providing examples,0.87,0.46,0.88,0.29,0.22,0.17\r\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.54 | 0.02 | 0.57 | 0.38 | 0.48 | 0.50 |\n",
+"| Simulation evidence | 0.82 | 0.15 | <0.01 | 0.27 | 0.57 | 0.98 |\n",
+"| LLM | 0.22 | 0.79 | 0.93 | 0.48 | 0.19 | 0.67 |\n",
+"| Use of roles | 0.76 | 0.03 | 0.03 | 0.98 | 0.42 | 0.88 |\n",
+"| Generating insights | 0.55 | 0.27 | 0.03 | 0.24 | 0.69 | 0.90 |\n",
+"| Providing examples | 0.87 | 0.46 | 0.88 | 0.29 | 0.22 | 0.17 |\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.54 & 0.02 & 0.57 & 0.38 & 0.48 & 0.50 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.82 & 0.15 & \\textless{}0.01 & 0.27 & 0.57 & 0.98 \\\\\n",
+" \\hline\n",
+" LLM & 0.22 & 0.79 & 0.93 & 0.48 & 0.19 & 0.67 \\\\\n",
+" \\hline\n",
+" Use of roles & 0.76 & 0.03 & 0.03 & 0.98 & 0.42 & 0.88 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.55 & 0.27 & 0.03 & 0.24 & 0.69 & 0.90 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.87 & 0.46 & 0.88 & 0.29 & 0.22 & 0.17 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"gpt5.2_short,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.76,0.89,0.59,0.65,0.87,98.82\r\n",
+"gpt5.2_short,grazing,bart,qwen/qwen3.5-27b,0.96,0.98,0.82,0.69,0.94,99.22\r\n",
+"gpt5.2_short,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.96,0.70,0.98,0.78,0.99,96.08\r\n",
+"gpt5.2_short,grazing,bert,qwen/qwen3.5-27b,0.82,0.84,0.97,0.91,0.65,92.55\r\n",
+"gpt5.2_short,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.92,0.98,0.87,0.94,0.94,92.16\r\n",
+"gpt5.2_short,grazing,t5,qwen/qwen3.5-27b,0.85,0.97,0.98,0.99,0.99,99.22\r\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| gpt5.2_short | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.76 | 0.89 | 0.59 | 0.65 | 0.87 | 98.82 |\n",
+"| gpt5.2_short | grazing | bart | qwen/qwen3.5-27b | 0.96 | 0.98 | 0.82 | 0.69 | 0.94 | 99.22 |\n",
+"| gpt5.2_short | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.96 | 0.70 | 0.98 | 0.78 | 0.99 | 96.08 |\n",
+"| gpt5.2_short | grazing | bert | qwen/qwen3.5-27b | 0.82 | 0.84 | 0.97 | 0.91 | 0.65 | 92.55 |\n",
+"| gpt5.2_short | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.92 | 0.98 | 0.87 | 0.94 | 0.94 | 92.16 |\n",
+"| gpt5.2_short | grazing | t5 | qwen/qwen3.5-27b | 0.85 | 0.97 | 0.98 | 0.99 | 0.99 | 99.22 |\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.76 & 0.89 & 0.59 & 0.65 & 0.87 & 98.82 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & qwen/qwen3.5-27b & 0.96 & 0.98 & 0.82 & 0.69 & 0.94 & 99.22 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.96 & 0.70 & 0.98 & 0.78 & 0.99 & 96.08 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & qwen/qwen3.5-27b & 0.82 & 0.84 & 0.97 & 0.91 & 0.65 & 92.55 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.92 & 0.98 & 0.87 & 0.94 & 0.94 & 92.16 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & qwen/qwen3.5-27b & 0.85 & 0.97 & 0.98 & 0.99 & 0.99 & 99.22 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_short/factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_short/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 0.07 | 0.50 | 0.02 | 1.79 | 2.00 | 4.15 |\n",
+"| Evidence | 0.89 | 3.29 | **6.55** | 4.13 | 1.54 | 0.08 |\n",
+"| Evidence_AND_Example | 1.77 | 4.68 | **7.59** | **7.80** | 2.77 | **13.25** |\n",
+"| Evidence_AND_Insights | 1.75 | 3.33 | **7.18** | **5.06** | 2.36 | 0.09 |\n",
+"| Evidence_AND_Role | 0.89 | 4.22 | **6.66** | **5.62** | **9.26** | 0.38 |\n",
+"| Insights | 0.79 | 1.08 | 3.26 | 2.20 | 0.22 | 0.03 |\n",
+"| Insights_AND_Example | 1.20 | 1.64 | **6.46** | 4.03 | 2.26 | **9.50** |\n",
+"| Role | 0.21 | 4.09 | 3.46 | <0.01 | 0.87 | 0.05 |\n",
+"| Role_AND_Example | 0.41 | 4.79 | **6.52** | 2.50 | 4.33 | **8.27** |\n",
+"| Role_AND_Insights | 1.72 | 4.25 | **5.90** | 4.11 | **9.65** | 0.38 |\n",
+"| Summarizer | 2.76 | **6.16** | 0.85 | 3.02 | 2.00 | 3.11 |\n",
+"| Summarizer_AND_Example | **26.50** | **7.61** | 1.62 | **6.73** | 4.63 | **10.50** |\n",
+"| Summarizer_AND_Evidence | **16.45** | **11.49** | **13.27** | **14.09** | **19.00** | **7.75** |\n",
+"| Summarizer_AND_Insights | **6.34** | **8.90** | 4.69 | **7.28** | 3.71 | **6.59** |\n",
+"| Summarizer_AND_Role | 4.03 | **10.29** | **8.51** | **7.13** | **11.88** | **5.76** |\n",
+"| Evidence_AND_LLM | **7.78** | **5.75** | **7.37** | **8.41** | 3.85 | **7.70** |\n",
+"| Example_AND_LLM | 4.86 | 0.93 | 0.74 | 2.80 | **5.42** | **8.41** |\n",
+"| Insights_AND_LLM | 4.26 | 3.32 | 3.56 | 3.18 | 2.49 | 3.58 |\n",
+"| LLM | 3.39 | 0.06 | <0.01 | 0.79 | 2.25 | 0.40 |\n",
+"| LLM_AND_Role | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |\n",
+"| LLM_AND_Summarizer | **9.81** | **7.66** | 2.20 | 4.42 | **6.38** | 4.91 |\n",
+"| Role_AND_LLM | 4.13 | **5.94** | 3.58 | 4.90 | 3.13 | **5.09** |\n"
+],
+"runs/<RUN>/gpt5.2_short/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 0.07 & 0.50 & 0.02 & 1.79 & 2.00 & 4.15 \\\\\n",
+" \\hline\n",
+" Evidence & 0.89 & 3.29 & \\textbf{6.55} & 4.13 & 1.54 & 0.08 \\\\\n",
+" \\hline\n",
+" Evidence and Example & 1.77 & 4.68 & \\textbf{7.59} & \\textbf{7.80} & 2.77 & \\textbf{13.25} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & 1.75 & 3.33 & \\textbf{7.18} & \\textbf{5.06} & 2.36 & 0.09 \\\\\n",
+" \\hline\n",
+" Evidence and Role & 0.89 & 4.22 & \\textbf{6.66} & \\textbf{5.62} & \\textbf{9.26} & 0.38 \\\\\n",
+" \\hline\n",
+" Insights & 0.79 & 1.08 & 3.26 & 2.20 & 0.22 & 0.03 \\\\\n",
+" \\hline\n",
+" Insights and Example & 1.20 & 1.64 & \\textbf{6.46} & 4.03 & 2.26 & \\textbf{9.50} \\\\\n",
+" \\hline\n",
+" Role & 0.21 & 4.09 & 3.46 & \\textless{}0.01 & 0.87 & 0.05 \\\\\n",
+" \\hline\n",
+" Role and Example & 0.41 & 4.79 & \\textbf{6.52} & 2.50 & 4.33 & \\textbf{8.27} \\\\\n",
+" \\hline\n",
+" Role and Insights & 1.72 & 4.25 & \\textbf{5.90} & 4.11 & \\textbf{9.65} & 0.38 \\\\\n",
+" \\hline\n",
+" Summarizer & 2.76 & \\textbf{6.16} & 0.85 & 3.02 & 2.00 & 3.11 \\\\\n",
+" \\hline\n",
+" Summarizer and Example & \\textbf{26.50} & \\textbf{7.61} & 1.62 & \\textbf{6.73} & 4.63 & \\textbf{10.50} \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{16.45} & \\textbf{11.49} & \\textbf{13.27} & \\textbf{14.09} & \\textbf{19.00} & \\textbf{7.75} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & \\textbf{6.34} & \\textbf{8.90} & 4.69 & \\textbf{7.28} & 3.71 & \\textbf{6.59} \\\\\n",
+" \\hline\n",
+" Summarizer and Role & 4.03 & \\textbf{10.29} & \\textbf{8.51} & \\textbf{7.13} & \\textbf{11.88} & \\textbf{5.76} \\\\\n",
+" \\hline\n",
+" Evidence and LLM & \\textbf{7.78} & \\textbf{5.75} & \\textbf{7.37} & \\textbf{8.41} & 3.85 & \\textbf{7.70} \\\\\n",
+" \\hline\n",
+" Example and LLM & 4.86 & 0.93 & 0.74 & 2.80 & \\textbf{5.42} & \\textbf{8.41} \\\\\n",
+" \\hline\n",
+" Insights and LLM & 4.26 & 3.32 & 3.56 & 3.18 & 2.49 & 3.58 \\\\\n",
+" \\hline\n",
+" LLM & 3.39 & 0.06 & \\textless{}0.01 & 0.79 & 2.25 & 0.40 \\\\\n",
+" \\hline\n",
+" LLM and Role & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\\n",
+" \\hline\n",
+" LLM and Summarizer & \\textbf{9.81} & \\textbf{7.66} & 2.20 & 4.42 & \\textbf{6.38} & 4.91 \\\\\n",
+" \\hline\n",
+" Role and LLM & 4.13 & \\textbf{5.94} & 3.58 & 4.90 & 3.13 & \\textbf{5.09} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/gpt5.2_short_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_short/gpt5.2_short_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_short/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,gpt5.2_short,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.364706,0.568627,0.964706,0.133333,0.800000,31.372500\r\n",
+"<sha256 1fa8255f40785c2386aa2f491107213c828d71a1228dbdc1caa3d97a48597e0f>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 b1d167ae1079d072ff895f2b038a2fa749def2c0c066b54dba335228fcd5d708>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 d468930750d4ff29bd57b70a0bd0955584cfd8927e9eddafa95a289bec90dda2>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 8d33119c5123417b6b19bd89a837bc968f001f75c46ac6e9e5821907e7d20529>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 dc4d041f2e53eabc4177ca788dc6d2019ee055e6327544fe6b0d18d909368618>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 bbd461ee13d6da868c7f8b76ef4b8d6e8c4d9ce11c463e69109aa5684efe69ab>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 9aabda23f080cf31d5576ce6b9f7fb28c2f98631aaa284e2f18beee925c020a4>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 cf33c79ec75a1bdd32b7d57e7d39e159c29c98478ccf3ddf9f51633ac55e4d91>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 cf2a3358fb73426fa93c9e564b139f5299a353f88246df061580c5f3bfa920ac>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 60807eca687c78b09817b61fee2d36be34a66229d8c58b200653247c629164f0>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 a62be2ddef5ce3b30316f9d3dd8c15081c1af456c4c1b8ec252f3b6477349c1f>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 4d3ea85d1fae12f668f09544ab8f67a5718173be14ce6bdf5a8f6c4f898c8857>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 364be0f42c568330ebde0d2878637207fe3c67480ed4b3ba9159d0a7e17e6861>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 a499a7e0b9eaf46f9f3ad61b5192dee99488f2b969a2766d085f4da2325edb6e>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 904f3d36350084f226868da6bb4787aeb73a44ad95349da322569e8a50c8b293>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 86a91279fa49c02d6b0a50ef4710fdd5aac8807e2adfc83ffe2d6715fd62ebef>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 d21087a84d86319e150927c36fe99bb793553f392424e8a74bfc440626db5edf>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 b33400da75903834049e3038cfc8d56e5a8fb9e2193b672c79926abad65f35dc>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 cbd57d4bb927c3bba3ede2bdb4e2394603e2dc999ea163080427d61a916aa85b>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 eea94dd6616d2d2d5d311cb7c400ee9ce804b5a98e399cb98af50ff96c354c5a>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 2617bf164f5f79c0564c251e68cd02a79f93d31b2e6d4b197f01d508a1239e67>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 6a1d826c9ff4feff29cf7042089da6cd2be800204a14b05dd60d1119f0aef36e>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 b7d9fabaddad9646c92702c780e9b91b807e6f2ddb42cb6f74e45873bfcfb925>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 1a09346dee20a63bd3d4ce507f83caedd12d13f62f7f084107c494a204e97115>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 ee660ccb5dbd343a9368fb57c789b8ff9457fea84e7f94b872146abfe5aaaa0a>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 a3054891314ae2b96db254998400fcd83f941352a3ff090201bd3a5bd99fb516>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 75f87b1df92b9ba52455d6880c52fbf5b4387d1fb83262d3553ed817cf1c024d>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 b11370f43461cb9785a7c51f6aa063867b85ccb0c0971535ebdf023a91a54ac6>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 b124f20f3b4fd5d3f25f7634e4af8ec4225ade5f5904daec3ebb22e8f5ac3d53>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 b1bd80d565e8177f2c402143d3f715b3bfc730d8212667a49f7a62d5329e5f80>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 db842a375aea346fad4b29ea6cfeafb58149fbf4c1cdc4beccd8ccbd2a2a4eab>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 cf3e1011015dff8de528405d7ceabe6497d9a4b87c5645c065f5089e59cf8cf9>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 f6c6912057a2d4e9ca7a47a5e225288247559a8cc335db8b8cf4e616fbbc43dc>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 4ec71698eaa75da8bd5a288b718945bd49bd1881d19a4cc103908590b19e5a01>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 5b1eb2ed17b095c78871a3bad0350e85256b5dcd66a378b224413c63c168e2a6>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 4001d0faf6e4f5e8a42149901b04cc3c1dfaf4080b5925309559cea903bdc94f>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 ea02a0ba55b0464ec7e17c22e15f77f0e457859c16f5775db693d93aa1cf1acc>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 e273532d07c01a1901e9d419f702d71754e84d08feea177fc57a49f5c43174e0>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 d0e91a003b4961a8de0ee9fd948995540b5ad8399db86022c218efa7f54ecbba>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 1372336d0a5546019b3a45af538da0e4d827f8726ce81a386862c344ca29a6eb>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 74230ef246e0cdd8f75321ce7da3a0d184c89de78f0e3111d4ad0b9d9a9627f8>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 670b9a5c9b0d13cc649ee7f2927624b09177bc84d4d79a27fcf8bc1353f31303>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 4f8e4f179123a624586c80a1e3adabf3936f9ac14d5b6eb51df5898bcd07ee6c>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 947e83aa2b45a78913724611aa5a95a9a253b33b0f54f30cfd9486a4f3fff20c>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 4d48c1514601e3fcdf1a0b362f7d85bce1de50ca1ab07fd5190fbd6c30817008>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 bd8b3d3b1179b4f75a47e011a90871e0b236ac2897c319407e8aa023aca73323>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 646c0c4a1682d0d9a7d16596e95aef5c859af034657a3d1844baefa43916d8f5>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short\",\n",
+"<sha256 6da1e1e7648be123e8a9e4e44b075d94da5efae21f947bf2de29d0e51a1e7917>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__gpt5_2_short\",\n",
+"<sha256 63924857266f6bc62d4aa336dff472c770cf1104f3eb9f29516ab0112eeaf53b>"
+],
+"runs/<RUN>/gpt5.2_short/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__gpt5_2_short,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,gpt5.2_short,\r\n",
+"<sha256 82c9b48bffe7f36a182c50441bbdb0e48452a2761bc0aff06dcca4c77af51cf6>"
+],
+"runs/<RUN>/gpt5.2_short/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,gpt5.2_short,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.364706,0.568627,0.964706,0.133333,0.800000,31.372500\r\n",
+"<sha256 6ed489798f0f44b32932abe5ab7534060dfada9bf17226684adacb0b7ea68c84>"
+],
+"runs/<RUN>/modeler/README.md": [
+"# modeler quantitative results\n",
+"\n",
+"- reviewed_records: `48`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/modeler/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.53,0.66,0.21,0.47,0.03,0.43\r\n",
+"Simulation evidence,0.34,0.89,0.03,0.84,0.40,0.28\r\n",
+"LLM,0.21,0.37,0.67,0.03,0.21,0.65\r\n",
+"Use of roles,0.11,0.78,0.41,0.90,0.34,0.18\r\n",
+"Generating insights,0.49,0.53,0.03,0.61,0.96,0.57\r\n",
+"Providing examples,0.10,0.19,0.90,0.56,0.41,0.22\r\n"
+],
+"runs/<RUN>/modeler/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.53 | 0.66 | 0.21 | 0.47 | 0.03 | 0.43 |\n",
+"| Simulation evidence | 0.34 | 0.89 | 0.03 | 0.84 | 0.40 | 0.28 |\n",
+"| LLM | 0.21 | 0.37 | 0.67 | 0.03 | 0.21 | 0.65 |\n",
+"| Use of roles | 0.11 | 0.78 | 0.41 | 0.90 | 0.34 | 0.18 |\n",
+"| Generating insights | 0.49 | 0.53 | 0.03 | 0.61 | 0.96 | 0.57 |\n",
+"| Providing examples | 0.10 | 0.19 | 0.90 | 0.56 | 0.41 | 0.22 |\n"
+],
+"runs/<RUN>/modeler/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.53 & 0.66 & 0.21 & 0.47 & 0.03 & 0.43 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.34 & 0.89 & 0.03 & 0.84 & 0.40 & 0.28 \\\\\n",
+" \\hline\n",
+" LLM & 0.21 & 0.37 & 0.67 & 0.03 & 0.21 & 0.65 \\\\\n",
+" \\hline\n",
+" Use of roles & 0.11 & 0.78 & 0.41 & 0.90 & 0.34 & 0.18 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.49 & 0.53 & 0.03 & 0.61 & 0.96 & 0.57 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.10 & 0.19 & 0.90 & 0.56 & 0.41 & 0.22 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"modeler,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.65,0.74,0.98,0.85,0.84,71.76\r\n",
+"modeler,grazing,bart,qwen/qwen3.5-27b,0.92,0.80,0.83,0.94,0.87,64.31\r\n",
+"modeler,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.72,0.96,0.82,0.80,0.96,96.47\r\n",
+"modeler,grazing,bert,qwen/qwen3.5-27b,0.77,0.62,0.98,0.95,0.80,93.33\r\n",
+"modeler,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.82,0.85,0.89,1.00,0.93,80.39\r\n",
+"modeler,grazing,t5,qwen/qwen3.5-27b,0.69,0.98,0.86,0.95,0.74,65.10\r\n"
+],
+"runs/<RUN>/modeler/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| modeler | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.65 | 0.74 | 0.98 | 0.85 | 0.84 | 71.76 |\n",
+"| modeler | grazing | bart | qwen/qwen3.5-27b | 0.92 | 0.80 | 0.83 | 0.94 | 0.87 | 64.31 |\n",
+"| modeler | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.72 | 0.96 | 0.82 | 0.80 | 0.96 | 96.47 |\n",
+"| modeler | grazing | bert | qwen/qwen3.5-27b | 0.77 | 0.62 | 0.98 | 0.95 | 0.80 | 93.33 |\n",
+"| modeler | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.82 | 0.85 | 0.89 | 1.00 | 0.93 | 80.39 |\n",
+"| modeler | grazing | t5 | qwen/qwen3.5-27b | 0.69 | 0.98 | 0.86 | 0.95 | 0.74 | 65.10 |\n"
+],
+"runs/<RUN>/modeler/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.65 & 0.74 & 0.98 & 0.85 & 0.84 & 71.76 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & qwen/qwen3.5-27b & 0.92 & 0.80 & 0.83 & 0.94 & 0.87 & 64.31 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.72 & 0.96 & 0.82 & 0.80 & 0.96 & 96.47 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & qwen/qwen3.5-27b & 0.77 & 0.62 & 0.98 & 0.95 & 0.80 & 93.33 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.82 & 0.85 & 0.89 & 1.00 & 0.93 & 80.39 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & qwen/qwen3.5-27b & 0.69 & 0.98 & 0.86 & 0.95 & 0.74 & 65.10 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/modeler_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/modeler/factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/modeler/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 3.12 | 3.29 | 0.02 | 0.59 | 0.65 | 2.29 |\n",
+"| Evidence | 2.61 | 0.48 | **6.11** | 0.62 | 1.78 | 4.00 |\n",
+"| Evidence_AND_Example | **5.61** | **6.63** | **9.28** | 2.33 | **5.82** | **6.47** |\n",
+"| Evidence_AND_Insights | 3.00 | **6.62** | **9.22** | 0.90 | 4.65 | **6.13** |\n",
+"| Evidence_AND_Role | 3.60 | 0.68 | **6.23** | 1.16 | 1.81 | **9.12** |\n",
+"| Insights | 0.59 | 0.79 | 4.08 | 0.46 | <0.01 | 0.51 |\n",
+"| Insights_AND_Example | **5.36** | 4.70 | **5.75** | 1.14 | 1.37 | 4.72 |\n",
+"| Role | 2.99 | 0.15 | 0.66 | 0.03 | 0.88 | 2.73 |\n",
+"| Role_AND_Example | **6.47** | **6.30** | 1.20 | 1.05 | 3.71 | **9.24** |\n",
+"| Role_AND_Insights | 3.37 | 3.53 | **8.27** | 1.01 | 3.46 | 2.80 |\n",
+"| Summarizer | 1.54 | 1.63 | 2.89 | 2.70 | **6.33** | 2.64 |\n",
+"| Summarizer_AND_Example | **8.15** | **7.93** | 3.64 | **6.48** | **7.29** | **7.71** |\n",
+"| Summarizer_AND_Evidence | **6.36** | **9.38** | **11.36** | **5.94** | **17.50** | **8.93** |\n",
+"| Summarizer_AND_Insights | 2.88 | **6.56** | **7.06** | 3.73 | **12.84** | 3.50 |\n",
+"| Summarizer_AND_Role | **6.72** | 2.89 | **6.35** | 4.45 | **9.95** | **9.24** |\n",
+"| Evidence_AND_LLM | **6.72** | 2.66 | **6.93** | **14.56** | **5.52** | **8.09** |\n",
+"| Example_AND_LLM | **5.16** | **11.55** | 0.98 | **12.26** | 2.29 | 3.01 |\n",
+"| Insights_AND_LLM | 2.87 | 3.24 | 4.46 | **12.02** | 1.57 | 1.23 |\n",
+"| LLM | 1.90 | 1.54 | 0.18 | **8.19** | 1.48 | 0.33 |\n",
+"| LLM_AND_Role | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |\n",
+"| LLM_AND_Summarizer | **10.79** | **17.60** | 4.41 | **12.10** | **7.96** | 3.84 |\n",
+"| Role_AND_LLM | **10.18** | 1.85 | 0.92 | **8.28** | 3.14 | 3.46 |\n"
+],
+"runs/<RUN>/modeler/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 3.12 & 3.29 & 0.02 & 0.59 & 0.65 & 2.29 \\\\\n",
+" \\hline\n",
+" Evidence & 2.61 & 0.48 & \\textbf{6.11} & 0.62 & 1.78 & 4.00 \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{5.61} & \\textbf{6.63} & \\textbf{9.28} & 2.33 & \\textbf{5.82} & \\textbf{6.47} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & 3.00 & \\textbf{6.62} & \\textbf{9.22} & 0.90 & 4.65 & \\textbf{6.13} \\\\\n",
+" \\hline\n",
+" Evidence and Role & 3.60 & 0.68 & \\textbf{6.23} & 1.16 & 1.81 & \\textbf{9.12} \\\\\n",
+" \\hline\n",
+" Insights & 0.59 & 0.79 & 4.08 & 0.46 & \\textless{}0.01 & 0.51 \\\\\n",
+" \\hline\n",
+" Insights and Example & \\textbf{5.36} & 4.70 & \\textbf{5.75} & 1.14 & 1.37 & 4.72 \\\\\n",
+" \\hline\n",
+" Role & 2.99 & 0.15 & 0.66 & 0.03 & 0.88 & 2.73 \\\\\n",
+" \\hline\n",
+" Role and Example & \\textbf{6.47} & \\textbf{6.30} & 1.20 & 1.05 & 3.71 & \\textbf{9.24} \\\\\n",
+" \\hline\n",
+" Role and Insights & 3.37 & 3.53 & \\textbf{8.27} & 1.01 & 3.46 & 2.80 \\\\\n",
+" \\hline\n",
+" Summarizer & 1.54 & 1.63 & 2.89 & 2.70 & \\textbf{6.33} & 2.64 \\\\\n",
+" \\hline\n",
+" Summarizer and Example & \\textbf{8.15} & \\textbf{7.93} & 3.64 & \\textbf{6.48} & \\textbf{7.29} & \\textbf{7.71} \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{6.36} & \\textbf{9.38} & \\textbf{11.36} & \\textbf{5.94} & \\textbf{17.50} & \\textbf{8.93} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & 2.88 & \\textbf{6.56} & \\textbf{7.06} & 3.73 & \\textbf{12.84} & 3.50 \\\\\n",
+" \\hline\n",
+" Summarizer and Role & \\textbf{6.72} & 2.89 & \\textbf{6.35} & 4.45 & \\textbf{9.95} & \\textbf{9.24} \\\\\n",
+" \\hline\n",
+" Evidence and LLM & \\textbf{6.72} & 2.66 & \\textbf{6.93} & \\textbf{14.56} & \\textbf{5.52} & \\textbf{8.09} \\\\\n",
+" \\hline\n",
+" Example and LLM & \\textbf{5.16} & \\textbf{11.55} & 0.98 & \\textbf{12.26} & 2.29 & 3.01 \\\\\n",
+" \\hline\n",
+" Insights and LLM & 2.87 & 3.24 & 4.46 & \\textbf{12.02} & 1.57 & 1.23 \\\\\n",
+" \\hline\n",
+" LLM & 1.90 & 1.54 & 0.18 & \\textbf{8.19} & 1.48 & 0.33 \\\\\n",
+" \\hline\n",
+" LLM and Role & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\\n",
+" \\hline\n",
+" LLM and Summarizer & \\textbf{10.79} & \\textbf{17.60} & 4.41 & \\textbf{12.10} & \\textbf{7.96} & 3.84 \\\\\n",
+" \\hline\n",
+" Role and LLM & \\textbf{10.18} & 1.85 & 0.92 & \\textbf{8.28} & 3.14 & 3.46 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/modeler_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_contributions.csv>"
+],
+"runs/<RUN>/modeler/modeler_factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/modeler/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,modeler,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.701961,0.584314,0.294118,0.090196,0.839216,59.607800\r\n",
+"<sha256 6a38838c260857ab98c08996eaee3a3bf25787959faa4ccb6b3c8e025a942251>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 5e987d4662f6caa3ebd3d449dce7efd9436e04e202e37690b91be62fd3378c67>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 e42cf656402daf012d0323db625638a12d808452f580f31f8b20587d0c12f6c2>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 90792069d12022cf3549fd10664a4fa20c4fad8233bda18a11ea02cb1220c4c2>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 436f420adb777fa4abc1075eb3c0a0cf8ab7c7ca62afd8a1c98e742551215cf4>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 3aab8c525cd3ef4e7086fd5dcd30d1225b9dcb643b5999e37c81d4b6d35deb04>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 498414cc33089a8ee57c5d22f9e12b8f3ab3d9d34bb6aa6f51d7c42a2357ef86>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 5aa077e1a89b9b48af57100df0765c923b5077d7504b7861f6fe0f8d12207a55>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 6eb1c61886a360fcf65fa88faa6cae464464ac9efe676466b223383ce0003ea2>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 e71ace5657a3c4e928ba49c4a3c62923c3160d10d9e72beae558d164b77293ab>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 88de672f7bde49b082cbfda4543388905d00af4a3eecc4fd057ac89d58faeef3>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 572667cc99048023d65f257c4339c9aeb3a9bf4a5594f4174de1a805cb3cf7b0>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 7957d9c73c6caefe06d9340a52a48059b3a6c41b13fbeaf067b59dab4664a970>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 81a80806dcea1612d46e5b7042cb954f8be9a90d2dd730f10d994b77a480f802>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 e58c5c25192a16aded787d135d6c8a89a9215f0be95af27cf342fe69274a0195>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 7c65aa1b86223255c180f74e6c8ec2181eb21710b833f1b9233a64b47e3e297b>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 c2057767faabe441081b47b3525957389392811536c499081039874b8d2e50d0>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 4d8f26750440c34ceee561a571752ee6041ddccfae8396b70baabb846efc0688>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 c31e34eb9f459c68ccd3f73e94fb083c0a58750d15fd2d1886b0891a01273b3c>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 1e10d0a7b86c1b809bd2517f36c0b57d9962a202bdd10e02813129913412bad7>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 921716e861270d8b06f232e10b323fa402280fa67dc663e3fff5aff734daecda>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 f73438b560f028edd7c859fe0bd03afcc92b20459b1eecfdc8f3572b63b6a815>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 86ea8f592a7d0bd45b8bd4c17e854de7d57a798f978c9a589edec16b67e4a04d>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 a63e9755e5b36b74262e81a8c911ba4737f14d0203978f26fad247b0c48a245d>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 6087a7848385e6fc73743db955426215c19d44e6f5d40b720ef01bde9dbef09c>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 8e74c69537332e21e3fa1319b0dcc931383253d423192f5b9e19f4ec5a128d51>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 95b644907ba18c8abcf98d647ab799f0a8a40453e7938645cd6bedb253c7c26e>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 1dc24e1bd03415ae874b19374166de22bac2d7c53f537e405dcbd13beba256ef>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 d43dd59571085fbcf20c6eb46d8e9d39a3babd18b7b042227b27875fceaeb5b5>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 d961dd6046e92a659c8276230ddf6d103b33e1acbf71c059436cfe37f4e6a47b>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 bb5e03e411c7829051b684160e6d46a2d03fec473aa2a8e29d79399dff334491>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 cd1a1292064be0e797840a8cc668d8ebdc5d3efe511c32e317ac4c63d5e2cbd0>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 52e5b9d547a68e6faca2b2a243161fa7034c7de44d56f3a93a91eba051da6362>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 abe7dff2b7b0ecf5af8871807bfc8c43025d8a14accce3d8a8a09e6613590274>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 3a5e96830f4e252cd60b6aed149d135c4b9b1447b5a8b0792058ffa273776dbf>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 86103adaf8b556065abe0516fa1ad98355e15fac217f4d69f22071c396d38810>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 11d607136d01bafad6795c2e24790527d1e0a0b3cc50351d017492057d398971>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 02a18297a6785bbce6a5ca230c8c72cd959bb187ab1a92820753dcff449dd2cf>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 926dfb65d5aede2e2db74a173d0db01be78654b4579f1a3f8d8d6c72b2bebabf>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 d4fba07984057012c44f3786a8655b345e5b48e3eff02f11a044ba3ab7d545c3>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 b3cc0ce247cb9a1d484c9f8e9c6c633c787a7a5c5cbc102b26aa4f52b468cf3c>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 4a747ce9095502187d5d8196d7b67e9ec1c80bc1e3430361734655f857efc9b2>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 95442c3c4b78b2c8b59a321bfef88fab3d5f9ce6d13ca24fb99a49875945190d>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 99ab6d3dc60d484db744a1833b3f74669484ecac0c42a37389561c99d74dc80b>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 dd0795b4ce429efc21284da8dbe3347aff09ccc960834c316ba4d66608622a89>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 960861da6e7a8c2625dc4ca8d66954c6fedff565e3cc0cd8303ebf83507a42c7>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 a525ae7aeae853e82439c54b117086c6b4134215300caa349052040407853ecc>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\",\n",
+"<sha256 f02682a3ed9282573e125bd6eb0a6e4b5fddbe31a696c06a20859dffcf7058fa>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__llm_qwen_qwen3_5_27b_307f48584a53__modeler\",\n",
+"<sha256 e8f7d81fe1f3051fbed80d66e4d16b8f08c424d886d05c4ca87862b668cbd07e>"
+],
+"runs/<RUN>/modeler/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,modeler,\r\n",
+"<sha256 ac362773147b73c49d96be8f51fc41d31bb7db137e6c47d3807b7ce2b21d0443>"
+],
+"runs/<RUN>/modeler/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,modeler,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.701961,0.584314,0.294118,0.090196,0.839216,59.607800\r\n",
+"<sha256 65fb2b44f673b33e379b1531198991678af5f15fe0f94f4e2d99e244e2a5dd00>"
+],
+"runs/<RUN>/overview/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Reference family | Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | Agent-Based Model | — | — | — | — | — | — |\n",
+"| author | Summarization algorithm | 0.47 | 0.74 | 0.62 | 0.58 | 0.50 | 0.70 |\n",
+"| author | Simulation evidence | 0.23 | 0.25 | 0.20 | 0.32 | 0.66 | 0.76 |\n",
+"| author | LLM | 0.52 | 0.26 | 0.31 | 0.22 | 0.78 | 0.12 |\n",
+"| author | Use of roles | 0.19 | 0.55 | 0.34 | 0.09 | 0.87 | 0.73 |\n",
+"| author | Generating insights | 0.64 | 0.55 | 0.22 | 0.27 | 0.93 | 0.47 |\n",
+"| author | Providing examples | 0.42 | 0.28 | 0.43 | 0.20 | 0.96 | 0.80 |\n",
+"| gpt5.2_long | Agent-Based Model | — | — | — | — | — | — |\n",
+"| gpt5.2_long | Summarization algorithm | — | — | — | — | — | — |\n",
+"| gpt5.2_long | Simulation evidence | 0.13 | 0.49 | 0.42 | 0.06 | 0.94 | 0.30 |\n",
+"| gpt5.2_long | LLM | 0.19 | 0.30 | 0.55 | 0.73 | 0.35 | 0.15 |\n",
+"| gpt5.2_long | Use of roles | 0.32 | 0.16 | 0.64 | 0.33 | 0.61 | 0.12 |\n",
+"| gpt5.2_long | Generating insights | 0.36 | 0.69 | 0.74 | 0.94 | 0.62 | 0.14 |\n",
+"| gpt5.2_long | Providing examples | 0.05 | 0.96 | 0.26 | 0.23 | 0.36 | 0.88 |\n",
+"| gpt5.2_short | Agent-Based Model | — | — | — | — | — | — |\n",
+"| gpt5.2_short | Summarization algorithm | 0.54 | 0.02 | 0.57 | 0.38 | 0.48 | 0.50 |\n",
+"| gpt5.2_short | Simulation evidence | 0.82 | 0.15 | <0.01 | 0.27 | 0.57 | 0.98 |\n",
+"| gpt5.2_short | LLM | 0.22 | 0.79 | 0.93 | 0.48 | 0.19 | 0.67 |\n",
+"| gpt5.2_short | Use of roles | 0.76 | 0.03 | 0.03 | 0.98 | 0.42 | 0.88 |\n",
+"| gpt5.2_short | Generating insights | 0.55 | 0.27 | 0.03 | 0.24 | 0.69 | 0.90 |\n",
+"| gpt5.2_short | Providing examples | 0.87 | 0.46 | 0.88 | 0.29 | 0.22 | 0.17 |\n",
+"| modeler | Agent-Based Model | — | — | — | — | — | — |\n",
+"| modeler | Summarization algorithm | 0.53 | 0.66 | 0.21 | 0.47 | 0.03 | 0.43 |\n",
+"| modeler | Simulation evidence | 0.34 | 0.89 | 0.03 | 0.84 | 0.40 | 0.28 |\n",
+"| modeler | LLM | 0.21 | 0.37 | 0.67 | 0.03 | 0.21 | 0.65 |\n",
+"| modeler | Use of roles | 0.11 | 0.78 | 0.41 | 0.90 | 0.34 | 0.18 |\n",
+"| modeler | Generating insights | 0.49 | 0.53 | 0.03 | 0.61 | 0.96 | 0.57 |\n",
+"| modeler | Providing examples | 0.10 | 0.19 | 0.90 | 0.56 | 0.41 | 0.22 |\n"
+],
+"runs/<RUN>/overview/best_scores_table.md": [
+"<same as runs/<RUN>/combined/best_scores_table.md>"
+],
+"runs/<RUN>/overview/evidence_summary_table.md": [
+"# Evidence Mode Summary\n",
+"\n",
+"## author\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.40 | 0.42 | 0.62 | 0.51 | 0.61 | 48.17 | 1.00 | 0.98 | 0.98 | 0.95 | 0.97 | 96.08 |\n",
+"| table | grazing | 0.60 | 0.56 | 0.41 | 0.65 | 0.54 | 41.47 | 0.99 | 0.97 | 0.97 | 0.99 | 0.96 | 94.90 |\n",
+"| plot+table | grazing | 0.45 | 0.35 | 0.44 | 0.46 | 0.64 | 39.25 | 0.76 | 0.72 | 0.90 | 0.97 | 0.95 | 91.76 |\n",
+"\n",
+"## gpt5.2_long\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.76 | 0.41 | 0.72 | 0.60 | 0.68 | 30.29 | 0.99 | 0.73 | 0.93 | 0.85 | 0.98 | 58.43 |\n",
+"| table | grazing | 0.75 | 0.66 | 0.53 | 0.13 | 0.61 | 66.47 | 0.96 | 0.96 | 0.65 | 0.23 | 0.74 | 94.90 |\n",
+"| plot+table | grazing | 0.34 | 0.49 | 0.67 | 0.64 | 0.64 | 64.80 | 0.83 | 0.82 | 0.81 | 0.84 | 0.86 | 93.33 |\n",
+"\n",
+"## gpt5.2_short\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.64 | 0.38 | 0.25 | 0.45 | 0.63 | 64.41 | 0.92 | 0.85 | 0.52 | 0.85 | 0.99 | 98.82 |\n",
+"| table | grazing | 0.60 | 0.62 | 0.65 | 0.54 | 0.54 | 65.29 | 0.96 | 0.98 | 0.98 | 0.99 | 0.99 | 99.22 |\n",
+"| plot+table | grazing | 0.67 | 0.53 | 0.51 | 0.34 | 0.50 | 66.63 | 0.96 | 0.98 | 0.96 | 0.80 | 0.93 | 92.55 |\n",
+"\n",
+"## modeler\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.50 | 0.49 | 0.50 | 0.57 | 0.57 | 36.73 | 0.92 | 0.98 | 0.89 | 0.95 | 0.93 | 65.49 |\n",
+"| table | grazing | 0.35 | 0.47 | 0.64 | 0.60 | 0.44 | 40.29 | 0.88 | 0.82 | 0.98 | 0.95 | 0.96 | 93.33 |\n",
+"| plot+table | grazing | 0.35 | 0.43 | 0.36 | 0.52 | 0.40 | 52.71 | 0.80 | 0.80 | 0.67 | 1.00 | 0.82 | 96.47 |\n"
+],
+"runs/<RUN>/overview/factorial_table.md": [
+"<same as runs/<RUN>/combined/factorial_table.md>"
+],
+"runs/<RUN>/run.log.jsonl": [
+"{\"case_id\": \"01_grazing_none_plot_rep1\", \"event\": \"quantitative_record_success\", \"level\": \"INFO\", \"logger\": \"distill_abm.pipeline.quantitative_smoke\", \"message\": \"quantitative_record_success\", \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__author\", \"reference_family\": \"author\"}\n",
+"{\"case_id\": \"01_grazing_none_plot_rep1\", \"event\": \"quantitative_record_success\", \"level\": \"INFO\", \"logger\": \"distill_abm.pipeline.quantitative_smoke\", \"message\": \"quantitative_record_success\", \"record_id\": \"01_grazing_none_plot_rep1__none__llm_nvidia_nemotron_nano_12b_v2_vl_free_5bfcc79d1ca3__modeler\", \"reference_family\": \"modeler\"}\n",
+"<sha256 9a51e5e381476670cf2c97698bfee95f584d8d382d8ba18f6d32a1353fcec059>"
+],
+"runs/<RUN>/smoke_quantitative_report.json": [
+"{\n",
+"  \"started_at_utc\": \"<TIME>\",\n",
+"  \"finished_at_utc\": \"<TIME>\",\n",
+"  \"output_root\": \"<TMP>/out\",\n",
+"  \"run_id\": \"<RUN>\",\n",
+"  \"run_root\": \"<TMP>/out/runs/<RUN>\",\n",
+"  \"overview_root\": \"<TMP>/out/runs/<RUN>/overview\",\n",
+"  \"report_json_path\": \"<TMP>/out/runs/<RUN>/smoke_quantitative_report.json\",\n",
+"  \"report_markdown_path\": \"<TMP>/out/runs/<RUN>/smoke_quantitative_report.md\",\n",
+"  \"review_csv_path\": \"<TMP>/out/runs/<RUN>/combined/review.csv\",\n",
+"  \"quantitative_rows_path\": \"<TMP>/out/runs/<RUN>/combined/quantitative_rows.csv\",\n",
+"  \"structured_results_path\": \"<TMP>/out/runs/<RUN>/combined/structured_results.csv\",\n",
+"  \"anova_csv_path\": \"<TMP>/out/runs/<RUN>/combined/anova_pvalues.csv\",\n",
+"  \"factorial_csv_path\": \"<TMP>/out/runs/<RUN>/combined/factorial_contributions.csv\",\n",
+"  \"optimal_csv_path\": \"<TMP>/out/runs/<RUN>/combined/best_scores.csv\",\n",
+"  \"anova_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/anova_table.md\",\n",
+"  \"anova_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/anova_table.tex\",\n",
+"  \"evidence_summary_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/evidence_summary_table.md\",\n",
+"  \"prompt_compression_summary_markdown_path\": null,\n",
+"  \"factorial_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/factorial_table.md\",\n",
+"  \"factorial_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/factorial_table.tex\",\n",
+"  \"optimal_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/best_scores_table.md\",\n",
+"  \"optimal_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/best_scores_table.tex\",\n",
+"  \"run_log_path\": \"<TMP>/out/runs/<RUN>/run.log.jsonl\",\n",
+"  \"success\": true,\n",
+"  \"failed_record_ids\": [],\n",
+"  \"record_count\": 192,\n",
+"  \"reference_roots\": {\n",
+"    \"author\": \"<TMP>/out/runs/<RUN>/author\",\n",
+"    \"gpt5.2_long\": \"<TMP>/out/runs/<RUN>/gpt5.2_long\",\n",
+"    \"gpt5.2_short\": \"<TMP>/out/runs/<RUN>/gpt5.2_short\",\n",
+"    \"modeler\": \"<TMP>/out/runs/<RUN>/modeler\"\n",
+"  }\n",
+"}"
+],
+"runs/<RUN>/smoke_quantitative_report.md": [
+"# Quantitative Smoke Report\n",
+"\n",
+"- success: `true`\n",
+"- record_count: `192`\n",
+"- failed_record_count: `0`\n",
+"- overview_root: `<TMP>/out/runs/<RUN>/overview`\n",
+"- reference_families: `author, gpt5.2_long, gpt5.2_short, modeler`\n",
+"- quantitative_rows_path: `<TMP>/out/runs/<RUN>/combined/quantitative_rows.csv`\n",
+"- structured_results_path: `<TMP>/out/runs/<RUN>/combined/structured_results.csv`\n",
+"- anova_csv_path: `<TMP>/out/runs/<RUN>/combined/anova_pvalues.csv`\n",
+"- evidence_summary_table_markdown_path: `<TMP>/out/runs/<RUN>/overview/evidence_summary_table.md`\n",
+"- factorial_csv_path: `<TMP>/out/runs/<RUN>/combined/factorial_contributions.csv`\n",
+"- optimal_csv_path: `<TMP>/out/runs/<RUN>/combined/best_scores.csv`\n"
+]
+}

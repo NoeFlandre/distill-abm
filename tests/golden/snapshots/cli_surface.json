@@ -1,0 +1,3088 @@
+{
+ "help": "Run ABM distillation workflows.",
+ "commands": [
+  {
+   "name": "run",
+   "help": "Run one end-to-end pipeline execution from CSV to scored report.",
+   "parameters": [
+    {
+     "name": "csv_path",
+     "kind": "option",
+     "flags": [
+      "--csv-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "parameters_path",
+     "kind": "option",
+     "flags": [
+      "--parameters-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "documentation_path",
+     "kind": "option",
+     "flags": [
+      "--documentation-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "prompts_path",
+     "kind": "option",
+     "flags": [
+      "--prompts-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/prompts.yaml",
+     "help": null
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "output_dir",
+     "kind": "option",
+     "flags": [
+      "--output-dir"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/pipeline",
+     "help": null
+    },
+    {
+     "name": "provider",
+     "kind": "option",
+     "flags": [
+      "--provider"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "openrouter",
+     "help": null
+    },
+    {
+     "name": "model",
+     "kind": "option",
+     "flags": [
+      "--model"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "moonshotai/kimi-k2.5",
+     "help": null
+    },
+    {
+     "name": "model_id",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional model alias from configs/models.yaml (recommended)."
+    },
+    {
+     "name": "allow_debug_model",
+     "kind": "option",
+     "flags": [
+      "--allow-debug-model",
+      "--no-allow-debug-model"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Allow debug model in this run (disabled by default for benchmark integrity)."
+    },
+    {
+     "name": "metric_pattern",
+     "kind": "option",
+     "flags": [
+      "--metric-pattern"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "mean",
+     "help": null
+    },
+    {
+     "name": "metric_description",
+     "kind": "option",
+     "flags": [
+      "--metric-description"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "simulation trend",
+     "help": null
+    },
+    {
+     "name": "plot_description",
+     "kind": "option",
+     "flags": [
+      "--plot-description"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional evidence description for the plotted metric."
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "choice",
+     "choices": [
+      "plot",
+      "table",
+      "plot+table"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "plot+table",
+     "help": "Evidence ablation mode: plot, table, or plot+table."
+    },
+    {
+     "name": "text_source_mode",
+     "kind": "option",
+     "flags": [
+      "--text-source-mode"
+     ],
+     "type": "choice",
+     "choices": [
+      "summary_only",
+      "full_text_only"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "summary_only",
+     "help": "Text source mode: summary_only or full_text_only."
+    },
+    {
+     "name": "summarizer",
+     "kind": "option",
+     "flags": [
+      "--summarizer"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Summary backend roster. Repeatable: bart, bert, t5, longformer_ext."
+    },
+    {
+     "name": "allow_summary_fallback",
+     "kind": "option",
+     "flags": [
+      "--allow-summary-fallback",
+      "--no-allow-summary-fallback"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Allow summary-only mode to fall back to full-text when summarizers fail."
+    },
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "ABM config name in configs/abms/<name>.yaml"
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "ingest-netlogo",
+   "help": "Run NetLogo preprocessing workflow and persist extracted artifacts.",
+   "parameters": [
+    {
+     "name": "model_path",
+     "kind": "option",
+     "flags": [
+      "--model-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "experiment_parameters_path",
+     "kind": "option",
+     "flags": [
+      "--experiment-parameters-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional JSON file with experiment parameters."
+    },
+    {
+     "name": "output_dir",
+     "kind": "option",
+     "flags": [
+      "--output-dir"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Directory for artifacts. Defaults to results/ingest/<model-stem>."
+    },
+    {
+     "name": "suffix",
+     "kind": "option",
+     "flags": [
+      "--suffix"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "",
+     "help": "Suffix used in workflow artifact names."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "ingest-netlogo-suite",
+   "help": "Run NetLogo ingestion for multiple ABMs into dedicated output folders.",
+   "parameters": [
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to process. Repeat for multiple. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models. Supports per-ABM folders and root-level model files."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/ingest",
+     "help": "Root directory for generated artifacts."
+    },
+    {
+     "name": "suffix",
+     "kind": "option",
+     "flags": [
+      "--suffix"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "",
+     "help": "Suffix used in workflow artifact names."
+    },
+    {
+     "name": "continue_on_missing",
+     "kind": "option",
+     "flags": [
+      "--continue-on-missing",
+      "--no-continue-on-missing"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Continue processing remaining ABMs if one ABM cannot be ingested."
+    },
+    {
+     "name": "default_experiment_parameters_path",
+     "kind": "option",
+     "flags": [
+      "--default-experiment-parameters-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional shared experiment-parameters JSON path for all ABMs."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "analyze-doe",
+   "help": "Run full factorial ANOVA contribution analysis.",
+   "parameters": [
+    {
+     "name": "input_csv",
+     "kind": "option",
+     "flags": [
+      "--input-csv"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "output_csv",
+     "kind": "option",
+     "flags": [
+      "--output-csv"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/doe/anova_factorial_contributions.csv",
+     "help": null
+    },
+    {
+     "name": "max_interaction_order",
+     "kind": "option",
+     "flags": [
+      "--max-interaction-order"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "2",
+     "help": null
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "evaluate-qualitative",
+   "help": "Evaluate coverage or faithfulness with an LLM and return JSON output.",
+   "parameters": [
+    {
+     "name": "summary_text",
+     "kind": "option",
+     "flags": [
+      "--summary-text"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "Generated summary text to evaluate."
+    },
+    {
+     "name": "source_text",
+     "kind": "option",
+     "flags": [
+      "--source-text"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "Source context text used as qualitative reference."
+    },
+    {
+     "name": "metric",
+     "kind": "option",
+     "flags": [
+      "--metric"
+     ],
+     "type": "choice",
+     "choices": [
+      "coverage",
+      "faithfulness"
+     ],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "Which qualitative metric to score."
+    },
+    {
+     "name": "source_image_path",
+     "kind": "option",
+     "flags": [
+      "--source-image-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional plot or evidence image for vision-capable models."
+    },
+    {
+     "name": "prompts_path",
+     "kind": "option",
+     "flags": [
+      "--prompts-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/prompts.yaml",
+     "help": null
+    },
+    {
+     "name": "provider",
+     "kind": "option",
+     "flags": [
+      "--provider"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "openrouter",
+     "help": null
+    },
+    {
+     "name": "model",
+     "kind": "option",
+     "flags": [
+      "--model"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "google/gemini-3.1-pro-preview",
+     "help": null
+    },
+    {
+     "name": "allow_debug_model",
+     "kind": "option",
+     "flags": [
+      "--allow-debug-model",
+      "--no-allow-debug-model"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Allow debug model in qualitative scoring command."
+    }
+   ]
+  },
+  {
+   "name": "smoke-qwen",
+   "help": "Run full debug smoke validation across evidence/text modes plus DoE and sweep artifacts.",
+   "parameters": [
+    {
+     "name": "csv_path",
+     "kind": "option",
+     "flags": [
+      "--csv-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "parameters_path",
+     "kind": "option",
+     "flags": [
+      "--parameters-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "documentation_path",
+     "kind": "option",
+     "flags": [
+      "--documentation-path"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "doe_input_csv",
+     "kind": "option",
+     "flags": [
+      "--doe-input-csv"
+     ],
+     "type": "file",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "prompts_path",
+     "kind": "option",
+     "flags": [
+      "--prompts-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/prompts.yaml",
+     "help": null
+    },
+    {
+     "name": "output_dir",
+     "kind": "option",
+     "flags": [
+      "--output-dir"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/smoke_debug",
+     "help": null
+    },
+    {
+     "name": "provider",
+     "kind": "option",
+     "flags": [
+      "--provider"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "openrouter",
+     "help": null
+    },
+    {
+     "name": "model",
+     "kind": "option",
+     "flags": [
+      "--model"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "google/gemini-3.1-pro-preview",
+     "help": null
+    },
+    {
+     "name": "allow_debug_model",
+     "kind": "option",
+     "flags": [
+      "--allow-debug-model",
+      "--no-allow-debug-model"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Allow debug model in smoke runs."
+    },
+    {
+     "name": "metric_pattern",
+     "kind": "option",
+     "flags": [
+      "--metric-pattern"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "mean",
+     "help": null
+    },
+    {
+     "name": "metric_description",
+     "kind": "option",
+     "flags": [
+      "--metric-description"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "simulation trend",
+     "help": null
+    },
+    {
+     "name": "plot_description",
+     "kind": "option",
+     "flags": [
+      "--plot-description"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "choice",
+     "choices": [
+      "plot",
+      "table",
+      "plot+table"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "plot+table",
+     "help": null
+    },
+    {
+     "name": "text_source_mode",
+     "kind": "option",
+     "flags": [
+      "--text-source-mode"
+     ],
+     "type": "choice",
+     "choices": [
+      "summary_only",
+      "full_text_only"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "summary_only",
+     "help": null
+    },
+    {
+     "name": "allow_summary_fallback",
+     "kind": "option",
+     "flags": [
+      "--allow-summary-fallback",
+      "--no-allow-summary-fallback"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Allow smoke summary-only mode to fall back to full-text when summarizers fail."
+    },
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "ABM config name in configs/abms/<name>.yaml"
+    },
+    {
+     "name": "summarizer",
+     "kind": "option",
+     "flags": [
+      "--summarizer"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Summary backend roster. Repeatable: bart, bert, t5, longformer_ext."
+    },
+    {
+     "name": "skip_qualitative",
+     "kind": "option",
+     "flags": [
+      "--skip-qualitative",
+      "--no-skip-qualitative"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Skip qualitative coverage/faithfulness checks in the smoke suite."
+    },
+    {
+     "name": "skip_sweep",
+     "kind": "option",
+     "flags": [
+      "--skip-sweep",
+      "--no-skip-sweep"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Skip prompt-combination sweep execution in the smoke suite."
+    },
+    {
+     "name": "profile",
+     "kind": "option",
+     "flags": [
+      "--profile"
+     ],
+     "type": "choice",
+     "choices": [
+      "matrix",
+      "three-branches"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "matrix",
+     "help": "Smoke profile: full matrix or compact three-branch debug profile."
+    },
+    {
+     "name": "case_id",
+     "kind": "option",
+     "flags": [
+      "--case-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional smoke case id filter. Repeat this option to run a subset of the matrix."
+    },
+    {
+     "name": "max_cases",
+     "kind": "option",
+     "flags": [
+      "--max-cases"
+     ],
+     "type": "integer range",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional cap on number of smoke cases after filtering."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse existing smoke artifacts and skip already completed work."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-doe",
+   "help": "Inspect the full pre-LLM DOE design and materialize shared artifacts plus compact case indexes.",
+   "parameters": [
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to inspect. Repeat for multiple. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Root directory containing ingest smoke outputs."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory containing visualization smoke outputs."
+    },
+    {
+     "name": "prompts_path",
+     "kind": "option",
+     "flags": [
+      "--prompts-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/prompts.yaml",
+     "help": null
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "model_ids",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Candidate model aliases from configs/models.yaml. Repeat to filter. Defaults to the canonical DOE trio."
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Evidence modes to include. Repeat for multiple. Defaults to plot, table, plot+table."
+    },
+    {
+     "name": "prompt_variant",
+     "kind": "option",
+     "flags": [
+      "--prompt-variant"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Prompt variants to include. Repeat for multiple. Defaults to none, role, insights, example, role+example, role+insights, insights+example, all_three."
+    },
+    {
+     "name": "repetition",
+     "kind": "option",
+     "flags": [
+      "--repetition"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Repetitions to include. Repeat for multiple. Defaults to 1, 2, 3."
+    },
+    {
+     "name": "summarization_mode",
+     "kind": "option",
+     "flags": [
+      "--summarization-mode"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Summarization conditions to include. Repeatable: none, bart, bert, t5, longformer_ext."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/doe_smoke_latest",
+     "help": "Directory for DOE smoke reports, shared artifacts, and compact case indexes."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-local-qwen",
+   "help": "Run a small real sampled smoke to inspect exact prompts, evidence, hyperparameters, and outputs.",
+   "parameters": [
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to inspect. Repeat for multiple. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Root directory containing ingest smoke outputs."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory containing visualization smoke outputs."
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "model_id",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "nemotron_nano_12b_v2_vl_free",
+     "help": "Model alias from configs/models.yaml."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/local_qwen_smoke_latest",
+     "help": "Directory for the sampled local-Qwen smoke artifacts."
+    },
+    {
+     "name": "max_tokens",
+     "kind": "option",
+     "flags": [
+      "--max-tokens"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "10000",
+     "help": "Override max output tokens for the sampled LLM smoke."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse successful local-Qwen smoke cases and rerun failed ones."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "render-run-viewer",
+   "help": "Render a minimalist static HTML reviewer for a case-based run directory.",
+   "parameters": [
+    {
+     "name": "run_root",
+     "kind": "option",
+     "flags": [
+      "--run-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "Concrete run directory, or a root containing latest_run.txt."
+    },
+    {
+     "name": "output_path",
+     "kind": "option",
+     "flags": [
+      "--output-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional explicit output HTML path. Defaults to <run-root>/review.html."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-summarizers",
+   "help": "Run the summarization stack over one hand-vetted full-case LLM bundle.",
+   "parameters": [
+    {
+     "name": "source_root",
+     "kind": "option",
+     "flags": [
+      "--source-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/full_case_smoke_latest",
+     "help": "Root directory containing the vetted full-case LLM smoke outputs."
+    },
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional ABM filter when the source root is a multi-ABM suite run. Repeat for multiple."
+    },
+    {
+     "name": "summarizer",
+     "kind": "option",
+     "flags": [
+      "--summarizer"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Summarizer backends to include in addition to the implicit none/full-text path."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/summarizer_smoke_latest",
+     "help": "Directory for summarizer smoke artifacts."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse successful summarizer outputs and rerun only failed or missing modes."
+    },
+    {
+     "name": "watch",
+     "kind": "option",
+     "flags": [
+      "--watch",
+      "--no-watch"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Keep polling the source root and summarize accepted bundles as soon as they appear."
+    },
+    {
+     "name": "poll_interval_seconds",
+     "kind": "option",
+     "flags": [
+      "--poll-interval-seconds"
+     ],
+     "type": "float",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "5.0",
+     "help": "Polling interval used with --watch while waiting for new accepted bundles."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-quantitative",
+   "help": "Score completed summarizer outputs or reuse quantitative rows and build DOE analysis tables.",
+   "parameters": [
+    {
+     "name": "source_root",
+     "kind": "option",
+     "flags": [
+      "--source-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/summarizer_smoke_latest",
+     "help": "Root directory containing a completed summarizer smoke run or single-LLM quantitative run."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/quantitative_smoke_latest",
+     "help": "Directory for quantitative smoke artifacts."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse valid scored records and rerun only failed or missing quantitative rows."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-quantitative-multi-llm",
+   "help": "Score completed single-LLM quantitative or summarizer smokes jointly and add LLM as a factor.",
+   "parameters": [
+    {
+     "name": "source_root",
+     "kind": "option",
+     "flags": [
+      "--source-root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": true,
+     "default": null,
+     "help": "Completed single-LLM quantitative smoke roots or summarizer smoke roots to merge. Repeat for one root per LLM."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/quantitative_smoke_multi_llm_latest",
+     "help": "Directory for multi-LLM quantitative smoke artifacts."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Reuse valid quantitative rows from the latest run."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-optimization-gemini-chain",
+   "help": "Run the fixed-factor Gemini optimization chain across the standard six smoke stages.",
+   "parameters": [
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "netlogo_home",
+     "kind": "option",
+     "flags": [
+      "--netlogo-home"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "",
+     "help": "NetLogo installation directory used by pynetlogo. Can also be provided via DISTILL_ABM_NETLOGO_HOME."
+    },
+    {
+     "name": "prompts_path",
+     "kind": "option",
+     "flags": [
+      "--prompts-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/prompts.yaml",
+     "help": null
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/optimisation/gemini-3.1-pro-preview_optimization_all_abms_chain",
+     "help": "Root directory for the Gemini optimization chain."
+    },
+    {
+     "name": "max_tokens",
+     "kind": "option",
+     "flags": [
+      "--max-tokens"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "32768",
+     "help": "Maximum output token budget for each call in the full-case suite smoke."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse successful stage outputs and rerun only failed or missing work."
+    }
+   ]
+  },
+  {
+   "name": "sync-results-bucket",
+   "help": "Mirror the local results tree to the Hugging Face results bucket with one command.",
+   "parameters": [
+    {
+     "name": "source_root",
+     "kind": "option",
+     "flags": [
+      "--source-root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results",
+     "help": "Local results directory to mirror to the bucket."
+    },
+    {
+     "name": "bucket_uri",
+     "kind": "option",
+     "flags": [
+      "--bucket-uri"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "hf://buckets/NoeFlandre/distill-abms-results",
+     "help": "Destination Hugging Face bucket URI."
+    },
+    {
+     "name": "dry_run",
+     "kind": "option",
+     "flags": [
+      "--dry-run",
+      "--apply"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Preview the sync instead of executing it."
+    },
+    {
+     "name": "delete",
+     "kind": "option",
+     "flags": [
+      "--delete",
+      "--no-delete"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Delete remote files missing from the local results tree."
+    },
+    {
+     "name": "allow_empty_source",
+     "kind": "option",
+     "flags": [
+      "--allow-empty-source",
+      "--no-allow-empty-source"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Allow an apply sync even when the local results tree has no syncable result files after exclusions."
+    },
+    {
+     "name": "plan_path",
+     "kind": "option",
+     "flags": [
+      "--plan-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional JSONL path for saving a dry-run sync plan."
+    },
+    {
+     "name": "token_env_var",
+     "kind": "option",
+     "flags": [
+      "--token-env-var"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "HF_TOKEN",
+     "help": "Environment variable to read a Hugging Face token from, if needed."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "study-exploitation-factors",
+   "help": "Run a side-study over existing quantitative artifacts to clarify factor behavior for exploitation.",
+   "parameters": [
+    {
+     "name": "source_root",
+     "kind": "option",
+     "flags": [
+      "--source-root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "One completed quantitative smoke root or concrete run directory to analyze."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/side_studies/exploitation_factor_followup",
+     "help": "Directory for the side-study artifacts."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "study-llm-same-settings",
+   "help": "Compare optimization-phase LLM runs on one shared same-settings slice.",
+   "parameters": [
+    {
+     "name": "anchor_source_root",
+     "kind": "option",
+     "flags": [
+      "--anchor-source-root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "Completed anchor quantitative smoke root or concrete run directory to use as the settings anchor."
+    },
+    {
+     "name": "comparison_source_roots",
+     "kind": "option",
+     "flags": [
+      "--comparison-source-root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": true,
+     "default": null,
+     "help": "Completed comparison quantitative smoke roots or concrete run directories."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/side_studies/optimization_same_settings_llm_comparison",
+     "help": "Directory for the same-settings LLM comparison artifacts."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-full-case",
+   "help": "Run one real Nemotron case through one context prompt and all trend prompts for that ABM.",
+   "parameters": [
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "grazing",
+     "help": "ABM config name in configs/abms/<name>.yaml"
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Root directory containing ingest smoke outputs."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory containing visualization smoke outputs."
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "model_id",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "nemotron_nano_12b_v2_vl_free",
+     "help": "OpenRouter model alias from configs/models.yaml."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/full_case_smoke_latest",
+     "help": "Directory for full-case smoke artifacts."
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "choice",
+     "choices": [
+      "plot",
+      "table",
+      "plot+table"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "table",
+     "help": null
+    },
+    {
+     "name": "prompt_variant",
+     "kind": "option",
+     "flags": [
+      "--prompt-variant"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "role",
+     "help": "Prompt variant: none, role, insights, example, role+example, role+insights, insights+example, all_three."
+    },
+    {
+     "name": "max_tokens",
+     "kind": "option",
+     "flags": [
+      "--max-tokens"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "32768",
+     "help": "Maximum output token budget for each call in the full-case smoke."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse accepted context/trend artifacts and rerun only failed ones."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-full-case-matrix",
+   "help": "Run one ABM across evidence, prompt, and repetition combinations with one context plus all trends per case.",
+   "parameters": [
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "grazing",
+     "help": "ABM config name in configs/abms/<name>.yaml"
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Root directory containing ingest smoke outputs."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory containing visualization smoke outputs."
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "model_id",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "nemotron_nano_12b_v2_vl_free",
+     "help": "OpenRouter model alias from configs/models.yaml."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/nemotron_abm_smoke_latest",
+     "help": "Directory for full-case matrix smoke artifacts."
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Evidence modes to include. Repeat for multiple. Defaults to plot, table, plot+table."
+    },
+    {
+     "name": "prompt_variant",
+     "kind": "option",
+     "flags": [
+      "--prompt-variant"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Prompt variants to include. Repeat for multiple. Defaults to none, role, insights, example, role+example, role+insights, insights+example, all_three."
+    },
+    {
+     "name": "repetition",
+     "kind": "option",
+     "flags": [
+      "--repetition"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Repetitions to include. Repeat for multiple. Defaults to 1, 2, 3."
+    },
+    {
+     "name": "max_tokens",
+     "kind": "option",
+     "flags": [
+      "--max-tokens"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "32768",
+     "help": "Maximum output token budget for each call in the full-case matrix smoke."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse accepted cases and rerun only failed or missing ones."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-full-case-suite",
+   "help": "Run the full inference smoke across all ABMs with one context plus all trends per case.",
+   "parameters": [
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Root directory containing ingest smoke outputs."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory containing visualization smoke outputs."
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "model_id",
+     "kind": "option",
+     "flags": [
+      "--model-id"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "mistral_medium_debug",
+     "help": "Model registry alias to use for the real-inference suite."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/full_case_suite_smoke_latest",
+     "help": "Directory for full-case suite smoke artifacts."
+    },
+    {
+     "name": "evidence_mode",
+     "kind": "option",
+     "flags": [
+      "--evidence-mode"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Evidence modes to include. Repeat for multiple. Defaults to plot, table, plot+table."
+    },
+    {
+     "name": "prompt_variant",
+     "kind": "option",
+     "flags": [
+      "--prompt-variant"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Prompt variants to include. Repeat for multiple. Defaults to none, role, insights, example, role+example, role+insights, insights+example, all_three."
+    },
+    {
+     "name": "repetition",
+     "kind": "option",
+     "flags": [
+      "--repetition"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Repetitions to include. Repeat for multiple. Defaults to 1, 2, 3."
+    },
+    {
+     "name": "max_tokens",
+     "kind": "option",
+     "flags": [
+      "--max-tokens"
+     ],
+     "type": "integer",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "32768",
+     "help": "Maximum output token budget for each call in the full-case suite smoke."
+    },
+    {
+     "name": "resume",
+     "kind": "option",
+     "flags": [
+      "--resume",
+      "--no-resume"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "True",
+     "help": "Reuse accepted cases and rerun only failed or missing ones."
+    },
+    {
+     "name": "allow_debug_model",
+     "kind": "option",
+     "flags": [
+      "--allow-debug-model",
+      "--no-allow-debug-model"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Allow a debug-only model id for this smoke."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "monitor-local-qwen",
+   "help": "Show a compact live dashboard for the local-Qwen smoke run.",
+   "parameters": [
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/local_qwen_smoke_latest",
+     "help": "Directory containing local-Qwen smoke artifacts."
+    },
+    {
+     "name": "watch",
+     "kind": "option",
+     "flags": [
+      "--watch",
+      "--no-watch"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Continuously refresh the dashboard until the run reaches a terminal state."
+    },
+    {
+     "name": "interval_seconds",
+     "kind": "option",
+     "flags": [
+      "--interval-seconds"
+     ],
+     "type": "float",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "2.0",
+     "help": "Polling interval for --watch mode."
+    },
+    {
+     "name": "exit_when_terminal",
+     "kind": "option",
+     "flags": [
+      "--exit-when-terminal",
+      "--stay-open"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "In --watch mode, exit automatically on terminal state or keep the dashboard open."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON instead of the dashboard."
+    }
+   ]
+  },
+  {
+   "name": "monitor-run",
+   "help": "Show a compact live dashboard for any case-based smoke run.",
+   "parameters": [
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/nemotron_abm_smoke_latest",
+     "help": "Directory containing a case-based smoke run or a latest_run.txt pointer."
+    },
+    {
+     "name": "watch",
+     "kind": "option",
+     "flags": [
+      "--watch",
+      "--no-watch"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Continuously refresh the dashboard until the run reaches a terminal state."
+    },
+    {
+     "name": "interval_seconds",
+     "kind": "option",
+     "flags": [
+      "--interval-seconds"
+     ],
+     "type": "float",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "2.0",
+     "help": "Polling interval for --watch mode."
+    },
+    {
+     "name": "exit_when_terminal",
+     "kind": "option",
+     "flags": [
+      "--exit-when-terminal",
+      "--stay-open"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "In --watch mode, exit automatically on terminal state or keep the dashboard open."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON instead of the dashboard."
+    }
+   ]
+  },
+  {
+   "name": "smoke-ingest-netlogo",
+   "help": "Run artifact-focused smoke checks for NetLogo ingestion across configured ABMs.",
+   "parameters": [
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to process. Repeat for multiple. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models. Supports per-ABM folders and root-level model files."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke",
+     "help": "Root directory for ingestion smoke artifacts."
+    },
+    {
+     "name": "stage",
+     "kind": "option",
+     "flags": [
+      "--stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional ingest stage filter. Repeat to focus the smoke report."
+    },
+    {
+     "name": "require_stage",
+     "kind": "option",
+     "flags": [
+      "--require-stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Assert that these stages were selected in the report."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "smoke-viz",
+   "help": "Run NetLogo simulations and generate the ordered plot PNGs used before LLM inference.",
+   "parameters": [
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to process. Repeat for multiple. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models. Supports per-ABM folders and root-level model files."
+    },
+    {
+     "name": "netlogo_home",
+     "kind": "option",
+     "flags": [
+      "--netlogo-home"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "",
+     "help": "NetLogo installation directory used by pynetlogo. Can also be provided via DISTILL_ABM_NETLOGO_HOME."
+    },
+    {
+     "name": "stage",
+     "kind": "option",
+     "flags": [
+      "--stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional viz smoke stage filter. Repeat to focus the smoke report."
+    },
+    {
+     "name": "require_stage",
+     "kind": "option",
+     "flags": [
+      "--require-stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Assert that these stages were selected in the report."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Root directory for visualization smoke artifacts."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print a structured JSON result to stdout."
+    }
+   ]
+  },
+  {
+   "name": "validate-workspace",
+   "help": "Run the canonical non-LLM validation suite for coding-agent verification.",
+   "parameters": [
+    {
+     "name": "checks",
+     "kind": "option",
+     "flags": [
+      "--check"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional validation check filter. Repeatable: pytest, ruff, mypy, build, smoke-ingest-netlogo."
+    },
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to process for the smoke-ingest-netlogo validation step. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models for the smoke-ingest-netlogo validation step."
+    },
+    {
+     "name": "ingest_stage",
+     "kind": "option",
+     "flags": [
+      "--ingest-stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional ingest stage filter for the smoke-ingest-netlogo check."
+    },
+    {
+     "name": "profile",
+     "kind": "option",
+     "flags": [
+      "--profile"
+     ],
+     "type": "choice",
+     "choices": [
+      "quick",
+      "default",
+      "full"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "default",
+     "help": "Validation profile: quick, default, or full."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/agent_validation/latest",
+     "help": "Directory for structured validation reports and nested artifacts."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print the full validation report JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "quality-gate",
+   "help": "Run the canonical validation command with a scope-oriented convenience wrapper.",
+   "parameters": [
+    {
+     "name": "scope",
+     "kind": "option",
+     "flags": [
+      "--scope"
+     ],
+     "type": "choice",
+     "choices": [
+      "static",
+      "pre-llm",
+      "full"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": "full",
+     "help": "Convenience validation scope: static, pre-llm, or full."
+    },
+    {
+     "name": "checks",
+     "kind": "option",
+     "flags": [
+      "--check"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional validation check filter. Overrides the scope default when provided."
+    },
+    {
+     "name": "abms",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "ABM names to process for the smoke-ingest-netlogo validation step. Defaults to all configured ABMs."
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models for the smoke-ingest-netlogo validation step."
+    },
+    {
+     "name": "ingest_stage",
+     "kind": "option",
+     "flags": [
+      "--ingest-stage"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": false,
+     "multiple": true,
+     "default": null,
+     "help": "Optional ingest stage filter for the smoke-ingest-netlogo check."
+    },
+    {
+     "name": "profile",
+     "kind": "option",
+     "flags": [
+      "--profile"
+     ],
+     "type": "choice",
+     "choices": [
+      "quick",
+      "default",
+      "full"
+     ],
+     "required": false,
+     "multiple": false,
+     "default": null,
+     "help": "Optional explicit validation profile override."
+    },
+    {
+     "name": "output_root",
+     "kind": "option",
+     "flags": [
+      "--output-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/agent_validation/latest",
+     "help": "Directory for structured validation reports and nested artifacts."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print the full validation report JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "describe-abm",
+   "help": "Describe the resolved configuration and local assets for one ABM without running the pipeline.",
+   "parameters": [
+    {
+     "name": "abm",
+     "kind": "option",
+     "flags": [
+      "--abm"
+     ],
+     "type": "text",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": "ABM config name in configs/abms/<name>.yaml"
+    },
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM models."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "describe-ingest-artifacts",
+   "help": "Describe an existing ingest artifact directory without rerunning ingestion.",
+   "parameters": [
+    {
+     "name": "root",
+     "kind": "option",
+     "flags": [
+      "--root"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "describe-run",
+   "help": "Describe an existing run output directory from its metadata without rerunning the pipeline.",
+   "parameters": [
+    {
+     "name": "output_dir",
+     "kind": "option",
+     "flags": [
+      "--output-dir"
+     ],
+     "type": "directory",
+     "choices": [],
+     "required": true,
+     "multiple": false,
+     "default": null,
+     "help": null
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON to stdout."
+    }
+   ]
+  },
+  {
+   "name": "health-check",
+   "help": "Run lightweight operator health checks without executing the pipeline.",
+   "parameters": [
+    {
+     "name": "models_root",
+     "kind": "option",
+     "flags": [
+      "--models-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "data",
+     "help": "Root directory containing ABM model files for asset discovery."
+    },
+    {
+     "name": "ingest_root",
+     "kind": "option",
+     "flags": [
+      "--ingest-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/ingest_smoke_latest",
+     "help": "Expected ingest smoke output root."
+    },
+    {
+     "name": "viz_root",
+     "kind": "option",
+     "flags": [
+      "--viz-root"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "results/archive/viz_smoke_latest",
+     "help": "Expected visualization smoke output root."
+    },
+    {
+     "name": "models_path",
+     "kind": "option",
+     "flags": [
+      "--models-path"
+     ],
+     "type": "path",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "configs/models.yaml",
+     "help": "Model registry YAML path."
+    },
+    {
+     "name": "json_output",
+     "kind": "option",
+     "flags": [
+      "--json"
+     ],
+     "type": "boolean",
+     "choices": [],
+     "required": false,
+     "multiple": false,
+     "default": "False",
+     "help": "Print structured JSON to stdout."
+    }
+   ]
+  }
+ ]
+}

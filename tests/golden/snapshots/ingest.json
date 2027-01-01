@@ -1,0 +1,144 @@
+{
+"latest_run.txt": [
+"<TMP>/out/runs/<RUN>"
+],
+"runs/<RUN>/ingest_smoke_report.json": [
+"{\n",
+"  \"started_at_utc\": \"<TIME>\",\n",
+"<sha256 444d8059c372102fbc6f4bd1cf6e179d7892e1b2a1a2bc4e30dbc4d6fcf0a64d>"
+],
+"runs/<RUN>/ingest_smoke_report.md": [
+"# Ingest Smoke Report\n",
+"\n",
+"- success: `True`\n",
+"- stages: `experiment-parameters, gui-parameters, updated-parameters, narrative, documentation, cleaned-documentation, final-documentation, code`\n",
+"- failed_abms: `none`\n",
+"\n",
+"## milk_consumption\n",
+"- status: `ok`\n",
+"- experiment-parameters: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/JSON/experiment_parameters.json`\n",
+"- gui-parameters: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/JSON/gui_parameters.json`\n",
+"- updated-parameters: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/JSON/updated_gui_parameters.json`\n",
+"- narrative: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/TXT/narrative_combined.txt`\n",
+"- documentation: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/JSON/documentation.json`\n",
+"- cleaned-documentation: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/JSON/cleaned_documentation.json`\n",
+"- final-documentation: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/TXT/final_documentation.txt`\n",
+"- code: `ok` -> `<TMP>/out/runs/<RUN>/milk_consumption/TXT/extracted_code.txt`\n"
+],
+"runs/<RUN>/milk_consumption/JSON/cleaned_documentation.json": [
+"{\n",
+"  \"documentation\": \"@#$#@#$#@\\n## WHAT IS IT?\\n\\nThe overall objective of the agent-based model is to reproduce adoption behaviours of milk consumption by the British public (1974-2005), by replicating individual preferences and decision factors. Specifically, the goal of the model is to explore the influence of perception, habits and social influence in an individual\\u2019s decision-making process of milk choice. The model looks to replicate the substitution of whole milk for skimmed and semi-skimmed milk from the 1970s onwards. The main outcome reported here is the average weekly consumption of each milk type per person. The simulation uses both a theoretical grounding and empirical data to inform the ABM, with calibration performed against observed macro level data. \\n\\nIn particular, the study conducts an experiment to compare the performance of two model variants in reproducing overserved milk consumption trends. These variants present different mechanisms for how agents become disposed to consider their choices, representing a threshold based, and a probability-based approach.\\n\\n\\n## HOW IT WORKS\\n\\nDecision-making follows a basic structure of: agent perception of choice characteristics, the triggering, or not, of disposition to consider alternatives, a set of scored choice functions made up of the perceived characteristics and modulated by habit and social influence, and finally, choice evaluation where agents consider the impact of their choices and may adjust their future decisions.\\n\\nThe agents in the model represent adult consumers who occupy a random position in an information environment. Each agent has a disposition to consider alternative milk choices. Two disposition mechanisms are tested in the model, a threshold-based approach, and a probability-based approach. Each agent makes a choice of milk selection based on a function for each alternative, made up of the perceived health and environmental characterises of each choice. These are computed at the initialisation of the simulation and then calculated at each time step. An agent\\u2019s milk choice function is modified by habit, social influence, and evaluation of previous choices. Agents ascribe different relative importance to each constituent part of the choice function (health factors and environmental factors). If the disposition requirement has been met, consumption of each milk type is split proportionately by the size of each choice function, modulated by the other influences. If not, agents keep their existing choice.\\n\\nAgents (n=1,000) start with an existing choice based on the dominant position of whole milk versus skimmed varieties in 1974 (start year of the data). All agents are part of a social network. Each agent in the network can sense and be influenced by the choice function of each milk alternative for other agents in their network. Links between agents are unidirectional, and influence occurs as a function of interaction probability, with the degree of influence characterised by agent susceptibility. Social norms are globally perceived by agents and impact the weightings of the choice function \\n\\n\\n## HOW TO USE IT\\n\\nSetup and Go.\\n\\nMonitors:\\n\\nTwo monitors track the number of turtles that have consume mostly whole-milk (incumbent initial choice) or skimmed/semi-skimmed milk (alternative initial choice).\\n\\nPlots:\\n\\nOne plot shows the percentage of majority whole milk or skimmed/semi-skimmed milk consumers.\\n\\nThe second plots the average consumption of each milk type over time. This is the data that the calibration exercise uses to try and replicate observed consmption data.\\n\\nParameters:\\n\\n12 paraemters that governs whether an agent will consider changing its milk type, and how much of each milk type an agent will consume. We refer viewers to the manuscript based on this model for further details.\\n\\n## THINGS TO NOTICE\\n\\nThe appearance of a crossover in the types of milk consumed and the shape of the curves over time. \\n\\n## THINGS TO TRY\\n\\n(suggested things for the user to try to do (move sliders, switches, etc.) with the model)\\n\\n## EXTENDING THE MODEL\\n\\n(suggested things to add or change in the Code tab to make the model more complicated, detailed, accurate, etc.)\\n\\n## NETLOGO FEATURES\\n\\n(interesting or unusual features of NetLogo that the model uses, particularly in the Code tab; or where workarounds were needed for missing features)\\n\\n## RELATED MODELS\\n\\n(models in the NetLogo Models Library and elsewhere which are of related interest)\\n\\n## CREDITS AND REFERENCES\\n\\n(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)\"\n",
+"}"
+],
+"runs/<RUN>/milk_consumption/JSON/documentation.json": [
+"{\n",
+"    \"documentation\": \"@#$#@#$#@\\n## WHAT IS IT?\\n\\nThe overall objective of the agent-based model is to reproduce adoption behaviours of milk consumption by the British public (1974-2005), by replicating individual preferences and decision factors. Specifically, the goal of the model is to explore the influence of perception, habits and social influence in an individual\\u2019s decision-making process of milk choice. The model looks to replicate the substitution of whole milk for skimmed and semi-skimmed milk from the 1970s onwards. The main outcome reported here is the average weekly consumption of each milk type per person. The simulation uses both a theoretical grounding and empirical data to inform the ABM, with calibration performed against observed macro level data. \\n\\nIn particular, the study conducts an experiment to compare the performance of two model variants in reproducing overserved milk consumption trends. These variants present different mechanisms for how agents become disposed to consider their choices, representing a threshold based, and a probability-based approach.\\n\\n\\n## HOW IT WORKS\\n\\nDecision-making follows a basic structure of: agent perception of choice characteristics, the triggering, or not, of disposition to consider alternatives, a set of scored choice functions made up of the perceived characteristics and modulated by habit and social influence, and finally, choice evaluation where agents consider the impact of their choices and may adjust their future decisions.\\n\\nThe agents in the model represent adult consumers who occupy a random position in an information environment. Each agent has a disposition to consider alternative milk choices. Two disposition mechanisms are tested in the model, a threshold-based approach, and a probability-based approach. Each agent makes a choice of milk selection based on a function for each alternative, made up of the perceived health and environmental characterises of each choice. These are computed at the initialisation of the simulation and then calculated at each time step. An agent\\u2019s milk choice function is modified by habit, social influence, and evaluation of previous choices. Agents ascribe different relative importance to each constituent part of the choice function (health factors and environmental factors). If the disposition requirement has been met, consumption of each milk type is split proportionately by the size of each choice function, modulated by the other influences. If not, agents keep their existing choice.\\n\\nAgents (n=1,000) start with an existing choice based on the dominant position of whole milk versus skimmed varieties in 1974 (start year of the data). All agents are part of a social network. Each agent in the network can sense and be influenced by the choice function of each milk alternative for other agents in their network. Links between agents are unidirectional, and influence occurs as a function of interaction probability, with the degree of influence characterised by agent susceptibility. Social norms are globally perceived by agents and impact the weightings of the choice function \\n\\n\\n## HOW TO USE IT\\n\\nSetup and Go.\\n\\nMonitors:\\n\\nTwo monitors track the number of turtles that have consume mostly whole-milk (incumbent initial choice) or skimmed/semi-skimmed milk (alternative initial choice).\\n\\nPlots:\\n\\nOne plot shows the percentage of majority whole milk or skimmed/semi-skimmed milk consumers.\\n\\nThe second plots the average consumption of each milk type over time. This is the data that the calibration exercise uses to try and replicate observed consmption data.\\n\\nParameters:\\n\\n12 paraemters that governs whether an agent will consider changing its milk type, and how much of each milk type an agent will consume. We refer viewers to the manuscript based on this model for further details.\\n\\n## THINGS TO NOTICE\\n\\nThe appearance of a crossover in the types of milk consumed and the shape of the curves over time. \\n\\n## THINGS TO TRY\\n\\n(suggested things for the user to try to do (move sliders, switches, etc.) with the model)\\n\\n## EXTENDING THE MODEL\\n\\n(suggested things to add or change in the Code tab to make the model more complicated, detailed, accurate, etc.)\\n\\n## NETLOGO FEATURES\\n\\n(interesting or unusual features of NetLogo that the model uses, particularly in the Code tab; or where workarounds were needed for missing features)\\n\\n## RELATED MODELS\\n\\n(models in the NetLogo Models Library and elsewhere which are of related interest)\\n\\n## CREDITS AND REFERENCES\\n\\n(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)\"\n",
+"}"
+],
+"runs/<RUN>/milk_consumption/JSON/documentation_without_default.json": [
+"{\n",
+"  \"documentation\": \"## @#$#@#$#@\\n\\n\\n## WHAT IS IT?\\n\\nThe overall objective of the agent-based model is to reproduce adoption behaviours of milk consumption by the British public (1974-2005), by replicating individual preferences and decision factors. Specifically, the goal of the model is to explore the influence of perception, habits and social influence in an individual\\u2019s decision-making process of milk choice. The model looks to replicate the substitution of whole milk for skimmed and semi-skimmed milk from the 1970s onwards. The main outcome reported here is the average weekly consumption of each milk type per person. The simulation uses both a theoretical grounding and empirical data to inform the ABM, with calibration performed against observed macro level data. \\n\\nIn particular, the study conducts an experiment to compare the performance of two model variants in reproducing overserved milk consumption trends. These variants present different mechanisms for how agents become disposed to consider their choices, representing a threshold based, and a probability-based approach.\\n## HOW IT WORKS\\n\\nDecision-making follows a basic structure of: agent perception of choice characteristics, the triggering, or not, of disposition to consider alternatives, a set of scored choice functions made up of the perceived characteristics and modulated by habit and social influence, and finally, choice evaluation where agents consider the impact of their choices and may adjust their future decisions.\\n\\nThe agents in the model represent adult consumers who occupy a random position in an information environment. Each agent has a disposition to consider alternative milk choices. Two disposition mechanisms are tested in the model, a threshold-based approach, and a probability-based approach. Each agent makes a choice of milk selection based on a function for each alternative, made up of the perceived health and environmental characterises of each choice. These are computed at the initialisation of the simulation and then calculated at each time step. An agent\\u2019s milk choice function is modified by habit, social influence, and evaluation of previous choices. Agents ascribe different relative importance to each constituent part of the choice function (health factors and environmental factors). If the disposition requirement has been met, consumption of each milk type is split proportionately by the size of each choice function, modulated by the other influences. If not, agents keep their existing choice.\\n\\nAgents (n=1,000) start with an existing choice based on the dominant position of whole milk versus skimmed varieties in 1974 (start year of the data). All agents are part of a social network. Each agent in the network can sense and be influenced by the choice function of each milk alternative for other agents in their network. Links between agents are unidirectional, and influence occurs as a function of interaction probability, with the degree of influence characterised by agent susceptibility. Social norms are globally perceived by agents and impact the weightings of the choice function\\n## HOW TO USE IT\\n\\nSetup and Go.\\n\\nMonitors:\\n\\nTwo monitors track the number of turtles that have consume mostly whole-milk (incumbent initial choice) or skimmed/semi-skimmed milk (alternative initial choice).\\n\\nPlots:\\n\\nOne plot shows the percentage of majority whole milk or skimmed/semi-skimmed milk consumers.\\n\\nThe second plots the average consumption of each milk type over time. This is the data that the calibration exercise uses to try and replicate observed consmption data.\\n\\nParameters:\\n\\n12 paraemters that governs whether an agent will consider changing its milk type, and how much of each milk type an agent will consume. We refer viewers to the manuscript based on this model for further details.\\n## THINGS TO NOTICE\\n\\nThe appearance of a crossover in the types of milk consumed and the shape of the curves over time.\\n## CREDITS AND REFERENCES\\n\\n(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)\"\n",
+"}"
+],
+"runs/<RUN>/milk_consumption/JSON/experiment_parameters.json": [
+"{\n",
+"    \"number-of-agents\": 1000,\n",
+"    \"habit-on?\": true,\n",
+"    \"network-type\": \"watts-strogatz\",\n",
+"    \"norms\": true,\n",
+"    \"network-parameter\": 8,\n",
+"    \"memory-lifetime\": 5,\n",
+"    \"habit-threshold\": 2,\n",
+"    \"cognitive-dissonance-threshold\": 0.15,\n",
+"    \"p-interact\": 0.3,\n",
+"    \"social-blindness\": 0.51,\n",
+"    \"social-conformity\": 0.28,\n",
+"    \"social-susceptibility\": 0.2,\n",
+"    \"alt-health-mean-initial\": 1.69,\n",
+"    \"alt-env-mean-initial\": 1.12,\n",
+"    \"incumbent-initial-habit\": 10,\n",
+"    \"justification\": 0.61\n",
+"}"
+],
+"runs/<RUN>/milk_consumption/JSON/gui_parameters.json": [
+"{}"
+],
+"runs/<RUN>/milk_consumption/JSON/updated_experiment_parameters.json": [
+"<same as runs/<RUN>/milk_consumption/JSON/experiment_parameters.json>"
+],
+"runs/<RUN>/milk_consumption/JSON/updated_gui_parameters.json": [
+"{\n",
+"}"
+],
+"runs/<RUN>/milk_consumption/TXT/extracted_code.txt": [
+"globals [\n",
+"  number-of-agents                  ;number of agents\n",
+"<sha256 720b4dc1122c980eda73789601b8308662e5ce962738e04b2048398fbb98c4f4>"
+],
+"runs/<RUN>/milk_consumption/TXT/final_documentation.txt": [
+"The overall objective of the agent-based model is to reproduce adoption behaviours of milk consumption by the British public (1974-2005), by replicating individual preferences and decision factors. Specifically, the goal of the model is to explore the influence of perception, habits and social influence in an individual’s decision-making process of milk choice. The model looks to replicate the substitution of whole milk for skimmed and semi-skimmed milk from the 1970s onwards. The main outcome reported here is the average weekly consumption of each milk type per person. The simulation uses both a theoretical grounding and empirical data to inform the ABM, with calibration performed against observed macro level data. \n",
+"\n",
+"In particular, the study conducts an experiment to compare the performance of two model variants in reproducing overserved milk consumption trends. These variants present different mechanisms for how agents become disposed to consider their choices, representing a threshold based, and a probability-based approach.\n",
+"Decision-making follows a basic structure of: agent perception of choice characteristics, the triggering, or not, of disposition to consider alternatives, a set of scored choice functions made up of the perceived characteristics and modulated by habit and social influence, and finally, choice evaluation where agents consider the impact of their choices and may adjust their future decisions.\n",
+"\n",
+"The agents in the model represent adult consumers who occupy a random position in an information environment. Each agent has a disposition to consider alternative milk choices. Two disposition mechanisms are tested in the model, a threshold-based approach, and a probability-based approach. Each agent makes a choice of milk selection based on a function for each alternative, made up of the perceived health and environmental characterises of each choice. These are computed at the initialisation of the simulation and then calculated at each time step. An agent’s milk choice function is modified by habit, social influence, and evaluation of previous choices. Agents ascribe different relative importance to each constituent part of the choice function (health factors and environmental factors). If the disposition requirement has been met, consumption of each milk type is split proportionately by the size of each choice function, modulated by the other influences. If not, agents keep their existing choice.\n",
+"\n",
+"Agents (n=1,000) start with an existing choice based on the dominant position of whole milk versus skimmed varieties in 1974 (start year of the data). All agents are part of a social network. Each agent in the network can sense and be influenced by the choice function of each milk alternative for other agents in their network. Links between agents are unidirectional, and influence occurs as a function of interaction probability, with the degree of influence characterised by agent susceptibility. Social norms are globally perceived by agents and impact the weightings of the choice function\n",
+"Setup and Go.\n",
+"\n",
+"Monitors:\n",
+"\n",
+"Two monitors track the number of turtles that have consume mostly whole-milk (incumbent initial choice) or skimmed/semi-skimmed milk (alternative initial choice).\n",
+"\n",
+"Plots:\n",
+"\n",
+"One plot shows the percentage of majority whole milk or skimmed/semi-skimmed milk consumers.\n",
+"\n",
+"The second plots the average consumption of each milk type over time. This is the data that the calibration exercise uses to try and replicate observed consmption data.\n",
+"\n",
+"Parameters:\n",
+"\n",
+"12 paraemters that governs whether an agent will consider changing its milk type, and how much of each milk type an agent will consume. We refer viewers to the manuscript based on this model for further details.\n",
+"The appearance of a crossover in the types of milk consumed and the shape of the curves over time.\n",
+"(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)"
+],
+"runs/<RUN>/milk_consumption/TXT/narrative_combined.txt": [
+"We have 16 parameters:\n",
+"  - memory-lifetime, from 1.0 to 10.0. We set it to 5.\n",
+"  - alt-health-mean-initial, from 1.0 to 3.0. We set it to 1.69.\n",
+"  - habit-threshold, from 1.0 to 10.0. We set it to 2.\n",
+"  - p-interact, from 0.0 to 1.0. We set it to 0.3.\n",
+"  - social-susceptibility, from 0.0 to 1.0. We set it to 0.2.\n",
+"  - incumbent-initial-habit, from 0.0 to 10.0. We set it to 10.\n",
+"  - alt-env-mean-initial, from 0.0 to 3.0. We set it to 1.12.\n",
+"  - social-blindness, from 0.0 to 1.0. We set it to 0.51.\n",
+"  - justification, from 0.0 to 1.0. We set it to 0.61.\n",
+"  - cognitive-dissonance-threshold, from 0.0 to 1.0. We set it to 0.15.\n",
+"  - network-parameter, from 2.0 to 10.0. We set it to 8.\n",
+"  - number-of-agents. We set it to 1000.\n",
+"  - habit-on?. We set it to True.\n",
+"  - network-type. We set it to \"watts-strogatz\".\n",
+"  - norms. We set it to True.\n",
+"  - social-conformity. We set it to 0.28.\n"
+],
+"runs/<RUN>/milk_consumption/ingest_artifact_index.json": [
+"{\n",
+"  \"cleaned_documentation_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/cleaned_documentation.json\",\n",
+"  \"documentation_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/documentation.json\",\n",
+"  \"documentation_without_default_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/documentation_without_default.json\",\n",
+"  \"experiment_parameters_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/experiment_parameters.json\",\n",
+"  \"extracted_code_txt\": \"<TMP>/out/runs/<RUN>/milk_consumption/TXT/extracted_code.txt\",\n",
+"  \"final_documentation_txt\": \"<TMP>/out/runs/<RUN>/milk_consumption/TXT/final_documentation.txt\",\n",
+"  \"gui_parameters_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/gui_parameters.json\",\n",
+"  \"narrative_txt\": \"<TMP>/out/runs/<RUN>/milk_consumption/TXT/narrative_combined.txt\",\n",
+"  \"updated_experiment_parameters_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/updated_experiment_parameters.json\",\n",
+"  \"updated_gui_parameters_json\": \"<TMP>/out/runs/<RUN>/milk_consumption/JSON/updated_gui_parameters.json\"\n",
+"}"
+],
+"runs/<RUN>/run.log.jsonl": [
+"{\"abm_count\": 1, \"event\": \"ingest_smoke_start\", \"level\": \"INFO\", \"logger\": \"distill_abm.ingest.ingest_smoke\", \"message\": \"ingest_smoke_start\", \"output_root\": \"<TMP>/out\", \"run_id\": \"<RUN>\", \"run_root\": \"<TMP>/out/runs/<RUN>\", \"selected_stage_ids\": [\"experiment-parameters\", \"gui-parameters\", \"updated-parameters\", \"narrative\", \"documentation\", \"cleaned-documentation\", \"final-documentation\", \"code\"]}\n",
+"{\"abm\": \"milk_consumption\", \"event\": \"ingest_smoke_abm_start\", \"level\": \"INFO\", \"logger\": \"distill_abm.ingest.ingest_smoke\", \"message\": \"ingest_smoke_abm_start\", \"model_path\": \"<REPO>/data/abms/milk_consumption/milk_consumption.nlogo\", \"run_id\": \"<RUN>\"}\n",
+"{\"abm\": \"milk_consumption\", \"event\": \"ingest_smoke_abm_complete\", \"failed_stage_ids\": [], \"level\": \"INFO\", \"logger\": \"distill_abm.ingest.ingest_smoke\", \"message\": \"ingest_smoke_abm_complete\", \"run_id\": \"<RUN>\", \"status\": \"ok\"}\n",
+"{\"event\": \"ingest_smoke_complete\", \"failed_abms\": [], \"level\": \"INFO\", \"logger\": \"distill_abm.ingest.ingest_smoke\", \"message\": \"ingest_smoke_complete\", \"report_json_path\": \"<TMP>/out/runs/<RUN>/ingest_smoke_report.json\", \"report_markdown_path\": \"<TMP>/out/runs/<RUN>/ingest_smoke_report.md\", \"run_id\": \"<RUN>\", \"success\": true}\n"
+]
+}

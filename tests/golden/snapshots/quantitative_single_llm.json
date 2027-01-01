@@ -1,0 +1,1716 @@
+{
+"latest_run.txt": [
+"<TMP>/out/runs/<RUN>"
+],
+"runs/<RUN>/author/README.md": [
+"# author quantitative results\n",
+"\n",
+"- reviewed_records: `24`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/author/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.20,0.62,0.32,0.32,0.09,0.21\r\n",
+"Simulation evidence,0.67,0.71,0.36,0.32,0.40,0.98\r\n",
+"LLM,—,—,—,—,—,—\r\n",
+"Use of roles,0.87,0.69,0.36,0.11,0.66,0.74\r\n",
+"Generating insights,0.51,0.85,0.71,0.62,0.26,0.74\r\n",
+"Providing examples,0.43,0.91,0.20,0.37,0.83,0.87\r\n"
+],
+"runs/<RUN>/author/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.20 | 0.62 | 0.32 | 0.32 | 0.09 | 0.21 |\n",
+"| Simulation evidence | 0.67 | 0.71 | 0.36 | 0.32 | 0.40 | 0.98 |\n",
+"| LLM | — | — | — | — | — | — |\n",
+"| Use of roles | 0.87 | 0.69 | 0.36 | 0.11 | 0.66 | 0.74 |\n",
+"| Generating insights | 0.51 | 0.85 | 0.71 | 0.62 | 0.26 | 0.74 |\n",
+"| Providing examples | 0.43 | 0.91 | 0.20 | 0.37 | 0.83 | 0.87 |\n"
+],
+"runs/<RUN>/author/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.20 & 0.62 & 0.32 & 0.32 & 0.09 & 0.21 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.67 & 0.71 & 0.36 & 0.32 & 0.40 & 0.98 \\\\\n",
+" \\hline\n",
+" LLM & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Use of roles & 0.87 & 0.69 & 0.36 & 0.11 & 0.66 & 0.74 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.51 & 0.85 & 0.71 & 0.62 & 0.26 & 0.74 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.43 & 0.91 & 0.20 & 0.37 & 0.83 & 0.87 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/author_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,2.45447194,2.41627264,4.82530714,4.70497761,4.22027595,0.12940699\n",
+"Evidence_AND_Example,3.72237239,9.65828704,8.07728653,6.22376497,5.25615621,0.96610133\n",
+"Evidence_AND_Insights,2.47862191,4.31254641,7.67320119,5.41206083,5.25580768,0.92354778\n",
+"Evidence_AND_Role,2.84086555,3.58167762,4.88395058,5.53026453,4.28860966,0.55432035\n",
+"Evidence_AND_Summarizer,20.55137948,20.75450013,17.08872655,14.95742959,16.69739430,38.36788331\n",
+"Example,1.87583546,0.04051187,3.86079739,1.72095881,0.11506483,0.08787448\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,14.63049362,22.24063647,9.40854077,13.24610212,10.86792007,9.98253833\n",
+"Insights,1.33592392,0.12834997,0.32759285,0.52401567,2.88277099,0.33778979\n",
+"Insights_AND_Example,3.22692636,5.86913940,4.55506027,4.08036501,4.33148838,0.42679903\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,17.70916500,9.02278094,10.87288971,7.95341148,18.54262661,19.75015312\n",
+"Role,0.07824201,0.54916474,2.01631707,5.06113242,0.46859530,0.34895689\n",
+"Role_AND_Example,2.20043562,7.65572335,5.87715264,6.85818860,0.86432848,1.18049723\n",
+"Role_AND_Insights,1.36455853,0.96198639,7.22582362,6.05420827,4.70915297,1.06958756\n",
+"Role_AND_Summarizer,16.49915167,9.51296043,7.99091654,12.89689799,11.26662566,16.68171559\n",
+"Summarizer,9.03155654,3.29546261,5.31643715,4.77622211,10.23318292,9.19282821\n"
+],
+"runs/<RUN>/author/author_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,Summarizer\n",
+"plot,off,off,off,0.556863,0.447059,0.705882,0.694118,0.439216,27.451,bart\n",
+"plot,off,off,off,0.803922,0.933333,0.933333,0.015686,0.901961,21.5686,bert\n",
+"plot,off,off,off,0.070588,0.831373,0.286275,0.894118,0.411765,96.0784,t5\n",
+"table,on,off,off,0.372549,0.815686,0.247059,0.47451,0.145098,70.1961,bart\n",
+"table,on,off,off,0.976471,0.262745,0.635294,0.992157,0.47451,94.902,bert\n",
+"table,on,off,off,0.384314,0.235294,0.070588,0.901961,0.729412,14.902,t5\n",
+"plot+table,off,on,off,0.682353,0.670588,0.843137,0.615686,0.886275,88.6275,bart\n",
+"plot+table,off,on,off,0.301961,0.407843,0.443137,0.094118,0.745098,30.1961,bert\n",
+"plot+table,off,on,off,0.423529,0.388235,0.047059,0.968627,0.584314,12.9412,t5\n",
+"plot,off,off,on,0.588235,0.066667,0.709804,0.396078,0.188235,59.2157,bart\n",
+"plot,off,off,on,0.321569,0.980392,0.67451,0.658824,0.603922,31.7647,bert\n",
+"plot,off,off,on,1.0,0.098039,0.870588,0.078431,0.968627,63.9216,t5\n",
+"plot+table,on,on,off,0.615686,0.223529,0.494118,0.654902,0.419608,91.7647,bart\n",
+"plot+table,on,on,off,0.431373,0.027451,0.101961,0.6,0.843137,3.5294,bert\n",
+"plot+table,on,on,off,0.094118,0.717647,0.862745,0.898039,0.843137,67.451,t5\n",
+"table,on,on,on,0.87451,0.176471,0.972549,0.647059,0.52549,83.5294,bart\n",
+"table,on,on,on,0.717647,0.968627,0.670588,0.533333,0.886275,50.9804,bert\n",
+"table,on,on,on,0.07451,0.803922,0.184314,0.74902,0.364706,3.1373,t5\n"
+],
+"runs/<RUN>/author/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"author,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.87,0.82,0.97,0.69,0.89,91.76\r\n",
+"author,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.98,0.98,0.93,0.99,0.90,94.90\r\n",
+"author,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,1.00,0.83,0.87,0.97,0.97,96.08\r\n"
+],
+"runs/<RUN>/author/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.87 | 0.82 | 0.97 | 0.69 | 0.89 | 91.76 |\n",
+"| author | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.98 | 0.98 | 0.93 | 0.99 | 0.90 | 94.90 |\n",
+"| author | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 1.00 | 0.83 | 0.87 | 0.97 | 0.97 | 96.08 |\n"
+],
+"runs/<RUN>/author/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" author & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.87 & 0.82 & 0.97 & 0.69 & 0.89 & 91.76 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.98 & 0.98 & 0.93 & 0.99 & 0.90 & 94.90 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 1.00 & 0.83 & 0.87 & 0.97 & 0.97 & 96.08 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,1.87583546,0.04051187,3.86079739,1.72095881,0.11506483,0.08787448\n",
+"Evidence,2.45447194,2.41627264,4.82530714,4.70497761,4.22027595,0.12940699\n",
+"Evidence_AND_Example,3.72237239,9.65828704,8.07728653,6.22376497,5.25615621,0.96610133\n",
+"Evidence_AND_Insights,2.47862191,4.31254641,7.67320119,5.41206083,5.25580768,0.92354778\n",
+"Evidence_AND_Role,2.84086555,3.58167762,4.88395058,5.53026453,4.28860966,0.55432035\n",
+"Insights,1.33592392,0.12834997,0.32759285,0.52401567,2.88277099,0.33778979\n",
+"Insights_AND_Example,3.22692636,5.86913940,4.55506027,4.08036501,4.33148838,0.42679903\n",
+"Role,0.07824201,0.54916474,2.01631707,5.06113242,0.46859530,0.34895689\n",
+"Role_AND_Example,2.20043562,7.65572335,5.87715264,6.85818860,0.86432848,1.18049723\n",
+"Role_AND_Insights,1.36455853,0.96198639,7.22582362,6.05420827,4.70915297,1.06958756\n",
+"Summarizer,9.03155654,3.29546261,5.31643715,4.77622211,10.23318292,9.19282821\n",
+"Summarizer_AND_Example,14.63049362,22.24063647,9.40854077,13.24610212,10.86792007,9.98253833\n",
+"Summarizer_AND_Evidence,20.55137948,20.75450013,17.08872655,14.95742959,16.69739430,38.36788331\n",
+"Summarizer_AND_Insights,17.70916500,9.02278094,10.87288971,7.95341148,18.54262661,19.75015312\n",
+"Summarizer_AND_Role,16.49915167,9.51296043,7.99091654,12.89689799,11.26662566,16.68171559\n"
+],
+"runs/<RUN>/author/factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/author/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 1.88 | 0.04 | 3.86 | 1.72 | 0.12 | 0.09 |\n",
+"| Evidence | 2.45 | 2.42 | 4.83 | 4.70 | 4.22 | 0.13 |\n",
+"| Evidence_AND_Example | 3.72 | **9.66** | **8.08** | **6.22** | **5.26** | 0.97 |\n",
+"| Evidence_AND_Insights | 2.48 | 4.31 | **7.67** | **5.41** | **5.26** | 0.92 |\n",
+"| Evidence_AND_Role | 2.84 | 3.58 | 4.88 | **5.53** | 4.29 | 0.55 |\n",
+"| Insights | 1.34 | 0.13 | 0.33 | 0.52 | 2.88 | 0.34 |\n",
+"| Insights_AND_Example | 3.23 | **5.87** | 4.56 | 4.08 | 4.33 | 0.43 |\n",
+"| Role | 0.08 | 0.55 | 2.02 | **5.06** | 0.47 | 0.35 |\n",
+"| Role_AND_Example | 2.20 | **7.66** | **5.88** | **6.86** | 0.86 | 1.18 |\n",
+"| Role_AND_Insights | 1.36 | 0.96 | **7.23** | **6.05** | 4.71 | 1.07 |\n",
+"| Summarizer | **9.03** | 3.30 | **5.32** | 4.78 | **10.23** | **9.19** |\n",
+"| Summarizer_AND_Example | **14.63** | **22.24** | **9.41** | **13.25** | **10.87** | **9.98** |\n",
+"| Summarizer_AND_Evidence | **20.55** | **20.75** | **17.09** | **14.96** | **16.70** | **38.37** |\n",
+"| Summarizer_AND_Insights | **17.71** | **9.02** | **10.87** | **7.95** | **18.54** | **19.75** |\n",
+"| Summarizer_AND_Role | **16.50** | **9.51** | **7.99** | **12.90** | **11.27** | **16.68** |\n"
+],
+"runs/<RUN>/author/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 1.88 & 0.04 & 3.86 & 1.72 & 0.12 & 0.09 \\\\\n",
+" \\hline\n",
+" Evidence & 2.45 & 2.42 & 4.83 & 4.70 & 4.22 & 0.13 \\\\\n",
+" \\hline\n",
+" Evidence and Example & 3.72 & \\textbf{9.66} & \\textbf{8.08} & \\textbf{6.22} & \\textbf{5.26} & 0.97 \\\\\n",
+" \\hline\n",
+" Evidence and Insights & 2.48 & 4.31 & \\textbf{7.67} & \\textbf{5.41} & \\textbf{5.26} & 0.92 \\\\\n",
+" \\hline\n",
+" Evidence and Role & 2.84 & 3.58 & 4.88 & \\textbf{5.53} & 4.29 & 0.55 \\\\\n",
+" \\hline\n",
+" Insights & 1.34 & 0.13 & 0.33 & 0.52 & 2.88 & 0.34 \\\\\n",
+" \\hline\n",
+" Insights and Example & 3.23 & \\textbf{5.87} & 4.56 & 4.08 & 4.33 & 0.43 \\\\\n",
+" \\hline\n",
+" Role & 0.08 & 0.55 & 2.02 & \\textbf{5.06} & 0.47 & 0.35 \\\\\n",
+" \\hline\n",
+" Role and Example & 2.20 & \\textbf{7.66} & \\textbf{5.88} & \\textbf{6.86} & 0.86 & 1.18 \\\\\n",
+" \\hline\n",
+" Role and Insights & 1.36 & 0.96 & \\textbf{7.23} & \\textbf{6.05} & 4.71 & 1.07 \\\\\n",
+" \\hline\n",
+" Summarizer & \\textbf{9.03} & 3.30 & \\textbf{5.32} & 4.78 & \\textbf{10.23} & \\textbf{9.19} \\\\\n",
+" \\hline\n",
+" Summarizer and Example & \\textbf{14.63} & \\textbf{22.24} & \\textbf{9.41} & \\textbf{13.25} & \\textbf{10.87} & \\textbf{9.98} \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{20.55} & \\textbf{20.75} & \\textbf{17.09} & \\textbf{14.96} & \\textbf{16.70} & \\textbf{38.37} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & \\textbf{17.71} & \\textbf{9.02} & \\textbf{10.87} & \\textbf{7.95} & \\textbf{18.54} & \\textbf{19.75} \\\\\n",
+" \\hline\n",
+" Summarizer and Role & \\textbf{16.50} & \\textbf{9.51} & \\textbf{7.99} & \\textbf{12.90} & \\textbf{11.27} & \\textbf{16.68} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/author/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,author,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 476bca11647676516d9b768c55144f961801dfc19904f7421f57b7f6dcd456fa>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__author\",\n",
+"<sha256 b616f26e81f570a8d168552efa88341374988c3a3e2838658463c4d9c3478003>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__author\",\n",
+"<sha256 be3e80559c7d8afc8336d25c140aec44aad0ec9c7d05e0f433e7e151f124b9ab>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__author\",\n",
+"<sha256 384a25d6a2adb4ed10184f50829801d2ea7427f61b0580e870e0a29ab7c008e1>"
+],
+"runs/<RUN>/author/records/01_grazing_none_plot_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__author\",\n",
+"<sha256 01149b4288949ec039c143670bb654825942ba50777c4904f98a4695c8bc6e5e>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__author\",\n",
+"<sha256 f2ace8241f84a70148c78ab5688400b019ac2f51d016e9968220481ce3d086cb>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__author\",\n",
+"<sha256 52473be6d1cf603c8dcafe883a42e8c323e386ce11fc3ca80229da53fe904cd3>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__author\",\n",
+"<sha256 b8a1e1c43b083fee10472d7068c5cb61f32322afc843e8b359c3e9af299dfbcb>"
+],
+"runs/<RUN>/author/records/02_grazing_role_table_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__author\",\n",
+"<sha256 02ba070eb0747b9bab2ac763785ef754ef251e00e344601a30c7eb9febc2f6b6>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__author\",\n",
+"<sha256 f2500345e94151ed53f2474aafcc129fc1f2b60ce9e2fa16615723f8f16ca635>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__author\",\n",
+"<sha256 5c971a0ba65f7925649c3aa1b6005af1e25b98df23e14e568bff49720aaa8f73>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__author\",\n",
+"<sha256 38f530ffe95e201e4bdad88b6991baa4ab8b2e1ac5ad48d3fbbe4d6b74b6c82e>"
+],
+"runs/<RUN>/author/records/03_grazing_insights_plot_plus_table_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__author\",\n",
+"<sha256 98918af5b67ea84900ec9d2f59f5da1b5d0f9235f6e757ebe158006a45fb90bf>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__author\",\n",
+"<sha256 90d6c5c602f090ce8f3edb36ffd557da599d6cae1ac153873f162091308f1067>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__author\",\n",
+"<sha256 7d805e92fc237712dffc36579f883b29fec6b5777ab4724643ff4646c9b24e39>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__author\",\n",
+"<sha256 663a405f18977e6e115085b618d6270b2b7b49ca27d8320191d474aa9ea9f8b3>"
+],
+"runs/<RUN>/author/records/04_grazing_example_plot_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__author\",\n",
+"<sha256 05a318febf4a0a10e120948f34da77bd8dd8510e7f853cc337e789f166c61452>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__author\",\n",
+"<sha256 8cf4a08f8b4fdc01f145cdf3e3e3b795ef95019671bccb8e06360014ba4c87e4>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__author\",\n",
+"<sha256 5a0a16bedc131f474ba29f21d33db78b0dc89fb20aefa6bdd100a8fb02eeabd8>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__author\",\n",
+"<sha256 6c9f8924540e53b87825f51f30b74060b4f7b24730e564c3e739b846df8aa648>"
+],
+"runs/<RUN>/author/records/05_grazing_role+insights_plot_plus_table_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__author\",\n",
+"<sha256 fd70bf5e2031ac34035ed8534e619fdd7f2bf7ac818e95c5be83c74e07e4de43>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bart__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__author\",\n",
+"<sha256 8416b5d26ba53a7873891920bce0673e575993b3d8280f3ad7700ea8c778bbc8>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__bert__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__author\",\n",
+"<sha256 8f799f71a758b5a5a457350c3dd4c60da32d4fc917fce545bd24acbd08fa5200>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__none__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__author\",\n",
+"<sha256 8f207e6b3a47b43c2814102bb7042fbbce9e46281cd21b5e3a0d5574d797aca3>"
+],
+"runs/<RUN>/author/records/06_grazing_all_three_table_rep1__t5__author/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__author\",\n",
+"<sha256 f5e1fd7223552ef5d5dbe2bdd15c6b8a45be0d8d804c9013edb189c5d18dc1c0>"
+],
+"runs/<RUN>/author/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,author,\r\n",
+"<sha256 3218722a8cc65b9293258c6538a98fe42c051291e39521ed00de678fb0864d57>"
+],
+"runs/<RUN>/author/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,author,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 93d4382d9a75430174654e245880c9dd2f309b3c4fa52d9cd2209c9c273a8d9d>"
+],
+"runs/<RUN>/combined/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.87,0.88,0.48,0.87,0.38,0.61\r\n",
+"Simulation evidence,0.26,0.85,0.88,0.91,0.34,0.33\r\n",
+"LLM,—,—,—,—,—,—\r\n",
+"Use of roles,0.07,0.61,0.65,0.98,0.56,0.77\r\n",
+"Generating insights,0.37,0.93,0.97,0.98,0.65,0.33\r\n",
+"Providing examples,0.04,0.77,0.34,0.56,0.90,0.86\r\n"
+],
+"runs/<RUN>/combined/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.87 | 0.88 | 0.48 | 0.87 | 0.38 | 0.61 |\n",
+"| Simulation evidence | 0.26 | 0.85 | 0.88 | 0.91 | 0.34 | 0.33 |\n",
+"| LLM | — | — | — | — | — | — |\n",
+"| Use of roles | 0.07 | 0.61 | 0.65 | 0.98 | 0.56 | 0.77 |\n",
+"| Generating insights | 0.37 | 0.93 | 0.97 | 0.98 | 0.65 | 0.33 |\n",
+"| Providing examples | 0.04 | 0.77 | 0.34 | 0.56 | 0.90 | 0.86 |\n"
+],
+"runs/<RUN>/combined/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.87 & 0.88 & 0.48 & 0.87 & 0.38 & 0.61 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.26 & 0.85 & 0.88 & 0.91 & 0.34 & 0.33 \\\\\n",
+" \\hline\n",
+" LLM & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Use of roles & 0.07 & 0.61 & 0.65 & 0.98 & 0.56 & 0.77 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.37 & 0.93 & 0.97 & 0.98 & 0.65 & 0.33 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.04 & 0.77 & 0.34 & 0.56 & 0.90 & 0.86 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/combined/author_factorial_contributions.csv": [
+"<same as runs/<RUN>/author/author_factorial_contributions.csv>"
+],
+"runs/<RUN>/combined/author_factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/combined/author_overview_factorial_contributions.csv": [
+"<same as runs/<RUN>/author/factorial_contributions.csv>"
+],
+"runs/<RUN>/combined/author_overview_factorial_input.csv": [
+"<same as runs/<RUN>/author/author_factorial_input.csv>"
+],
+"runs/<RUN>/combined/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"author,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.87,0.82,0.97,0.69,0.89,91.76\r\n",
+"author,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.98,0.98,0.93,0.99,0.90,94.90\r\n",
+"author,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,1.00,0.83,0.87,0.97,0.97,96.08\r\n",
+"gpt5.2_long,grazing,none,nvidia/nemotron-nano-12b-v2-vl:free,0.81,0.96,0.88,0.85,0.98,85.10\r\n",
+"gpt5.2_short,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.76,0.89,0.59,0.65,0.87,98.82\r\n",
+"gpt5.2_short,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.96,0.70,0.98,0.78,0.99,96.08\r\n",
+"gpt5.2_short,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.92,0.98,0.87,0.94,0.94,92.16\r\n",
+"modeler,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.65,0.74,0.98,0.85,0.84,71.76\r\n",
+"modeler,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.72,0.96,0.82,0.80,0.96,96.47\r\n",
+"modeler,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.82,0.85,0.89,1.00,0.93,80.39\r\n"
+],
+"runs/<RUN>/combined/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.87 | 0.82 | 0.97 | 0.69 | 0.89 | 91.76 |\n",
+"| author | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.98 | 0.98 | 0.93 | 0.99 | 0.90 | 94.90 |\n",
+"| author | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 1.00 | 0.83 | 0.87 | 0.97 | 0.97 | 96.08 |\n",
+"| gpt5.2_long | grazing | none | nvidia/nemotron-nano-12b-v2-vl:free | 0.81 | 0.96 | 0.88 | 0.85 | 0.98 | 85.10 |\n",
+"| gpt5.2_short | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.76 | 0.89 | 0.59 | 0.65 | 0.87 | 98.82 |\n",
+"| gpt5.2_short | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.96 | 0.70 | 0.98 | 0.78 | 0.99 | 96.08 |\n",
+"| gpt5.2_short | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.92 | 0.98 | 0.87 | 0.94 | 0.94 | 92.16 |\n",
+"| modeler | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.65 | 0.74 | 0.98 | 0.85 | 0.84 | 71.76 |\n",
+"| modeler | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.72 | 0.96 | 0.82 | 0.80 | 0.96 | 96.47 |\n",
+"| modeler | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.82 | 0.85 | 0.89 | 1.00 | 0.93 | 80.39 |\n"
+],
+"runs/<RUN>/combined/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" author & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.87 & 0.82 & 0.97 & 0.69 & 0.89 & 91.76 \\\\\n",
+" \\hline\n",
+" author & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.98 & 0.98 & 0.93 & 0.99 & 0.90 & 94.90 \\\\\n",
+" \\hline\n",
+" author & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 1.00 & 0.83 & 0.87 & 0.97 & 0.97 & 96.08 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & nvidia/nemotron-nano-12b-v2-vl:free & 0.81 & 0.96 & 0.88 & 0.85 & 0.98 & 85.10 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.76 & 0.89 & 0.59 & 0.65 & 0.87 & 98.82 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.96 & 0.70 & 0.98 & 0.78 & 0.99 & 96.08 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.92 & 0.98 & 0.87 & 0.94 & 0.94 & 92.16 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.65 & 0.74 & 0.98 & 0.85 & 0.84 & 71.76 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.72 & 0.96 & 0.82 & 0.80 & 0.96 & 96.47 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.82 & 0.85 & 0.89 & 1.00 & 0.93 & 80.39 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/combined/factorial_contributions.csv": [
+"Reference family,Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"author,Example,1.87583546,0.04051187,3.86079739,1.72095881,0.11506483,0.08787448\n",
+"<sha256 c1321b93b32470ab9e04564200440db8454ef8601e8e39a8214207dcc8673a6c>"
+],
+"runs/<RUN>/combined/factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,Summarizer\n",
+"plot,off,off,off,0.556863,0.447059,0.705882,0.694118,0.439216,27.451,bart\n",
+"plot,off,off,off,0.803922,0.933333,0.933333,0.015686,0.901961,21.5686,bert\n",
+"plot,off,off,off,0.070588,0.831373,0.286275,0.894118,0.411765,96.0784,t5\n",
+"table,on,off,off,0.372549,0.815686,0.247059,0.47451,0.145098,70.1961,bart\n",
+"table,on,off,off,0.976471,0.262745,0.635294,0.992157,0.47451,94.902,bert\n",
+"table,on,off,off,0.384314,0.235294,0.070588,0.901961,0.729412,14.902,t5\n",
+"plot+table,off,on,off,0.682353,0.670588,0.843137,0.615686,0.886275,88.6275,bart\n",
+"plot+table,off,on,off,0.301961,0.407843,0.443137,0.094118,0.745098,30.1961,bert\n",
+"plot+table,off,on,off,0.423529,0.388235,0.047059,0.968627,0.584314,12.9412,t5\n",
+"plot,off,off,on,0.588235,0.066667,0.709804,0.396078,0.188235,59.2157,bart\n",
+"plot,off,off,on,0.321569,0.980392,0.67451,0.658824,0.603922,31.7647,bert\n",
+"plot,off,off,on,1.0,0.098039,0.870588,0.078431,0.968627,63.9216,t5\n",
+"plot+table,on,on,off,0.615686,0.223529,0.494118,0.654902,0.419608,91.7647,bart\n",
+"plot+table,on,on,off,0.431373,0.027451,0.101961,0.6,0.843137,3.5294,bert\n",
+"plot+table,on,on,off,0.094118,0.717647,0.862745,0.898039,0.843137,67.451,t5\n",
+"table,on,on,on,0.87451,0.176471,0.972549,0.647059,0.52549,83.5294,bart\n",
+"table,on,on,on,0.717647,0.968627,0.670588,0.533333,0.886275,50.9804,bert\n",
+"table,on,on,on,0.07451,0.803922,0.184314,0.74902,0.364706,3.1373,t5\n",
+"plot,off,off,off,0.321569,0.72549,0.294118,0.854902,0.980392,58.4314,\n",
+"table,on,off,off,0.588235,0.588235,0.403922,0.231373,0.737255,13.3333,\n",
+"plot+table,off,on,off,0.423529,0.52549,0.576471,0.129412,0.764706,10.5882,\n",
+"plot,off,off,on,0.764706,0.011765,0.882353,0.784314,0.282353,0.0,\n",
+"plot+table,on,on,off,0.003922,0.823529,0.807843,0.788235,0.811765,85.098,\n",
+"table,on,on,on,0.807843,0.964706,0.647059,0.168627,0.729412,64.7059,\n",
+"plot,off,off,off,0.521569,0.847059,0.517647,0.133333,0.870588,40.7843,bart\n",
+"plot,off,off,off,0.886275,0.32549,0.341176,0.227451,0.992157,70.1961,bert\n",
+"plot,off,off,off,0.917647,0.011765,0.337255,0.643137,0.458824,10.1961,t5\n",
+"table,on,off,off,0.65098,0.784314,0.552941,0.34902,0.192157,7.8431,bart\n",
+"table,on,off,off,0.913725,0.698039,0.847059,0.047059,0.572549,10.9804,bert\n",
+"table,on,off,off,0.141176,0.321569,0.32549,0.941176,0.878431,88.2353,t5\n",
+"plot+table,off,on,off,0.760784,0.87451,0.592157,0.411765,0.396078,81.5686,bart\n",
+"plot+table,off,on,off,0.929412,0.023529,0.117647,0.776471,0.286275,72.1569,bert\n",
+"plot+table,off,on,off,0.470588,0.341176,0.866667,0.498039,0.454902,76.4706,t5\n",
+"plot,off,off,on,0.4,0.823529,0.494118,0.152941,0.835294,98.8235,bart\n",
+"plot,off,off,on,0.729412,0.341176,0.078431,0.686275,0.776471,96.0784,bert\n",
+"plot,off,off,on,0.866667,0.537255,0.047059,0.85098,0.164706,92.1569,t5\n",
+"plot+table,on,on,off,0.721569,0.47451,0.164706,0.05098,0.588235,88.6275,bart\n",
+"plot+table,on,on,off,0.313725,0.231373,0.792157,0.286275,0.756863,48.6275,bert\n",
+"plot+table,on,on,off,0.666667,0.980392,0.772549,0.192157,0.92549,58.4314,t5\n",
+"table,on,on,on,0.67451,0.890196,0.231373,0.65098,0.737255,47.0588,bart\n",
+"table,on,on,on,0.964706,0.203922,0.976471,0.27451,0.415686,88.6275,bert\n",
+"table,on,on,on,0.831373,0.231373,0.490196,0.113725,0.937255,65.098,t5\n",
+"plot,off,off,off,0.254902,0.211765,0.129412,0.780392,0.768627,8.2353,bart\n",
+"plot,off,off,off,0.070588,0.956863,0.705882,0.568627,0.792157,46.2745,bert\n",
+"plot,off,off,off,0.517647,0.847059,0.101961,0.031373,0.92549,20.3922,t5\n",
+"table,on,off,off,0.372549,0.172549,0.984314,0.2,0.188235,46.6667,bart\n",
+"table,on,off,off,0.070588,0.333333,0.466667,0.662745,0.305882,34.902,bert\n",
+"table,on,off,off,0.105882,0.796078,0.643137,0.262745,0.086275,65.8824,t5\n",
+"plot+table,off,on,off,0.341176,0.737255,0.062745,0.341176,0.74902,18.8235,bart\n",
+"plot+table,off,on,off,0.490196,0.494118,0.592157,0.8,0.403922,96.4706,bert\n",
+"plot+table,off,on,off,0.772549,0.047059,0.54902,0.368627,0.137255,41.9608,t5\n",
+"plot,off,off,on,0.65098,0.254902,0.203922,0.854902,0.619608,65.4902,bart\n",
+"plot,off,off,on,0.721569,0.631373,0.823529,0.121569,0.784314,63.5294,bert\n",
+"plot,off,off,on,0.823529,0.364706,0.894118,0.121569,0.513725,14.1176,t5\n",
+"plot+table,on,on,off,0.054902,0.298039,0.305882,0.717647,0.807843,71.7647,bart\n",
+"plot+table,on,on,off,0.003922,0.647059,0.67451,0.007843,0.384314,72.9412,bert\n",
+"plot+table,on,on,off,0.196078,0.745098,0.101961,0.996078,0.329412,80.3922,t5\n",
+"table,on,on,on,0.066667,0.188235,0.196078,0.447059,0.839216,37.2549,bart\n",
+"table,on,on,on,0.368627,0.811765,0.45098,0.67451,0.960784,25.098,bert\n",
+"table,on,on,on,0.196078,0.556863,0.694118,0.086275,0.039216,3.5294,t5\n"
+],
+"runs/<RUN>/combined/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"<sha256 d92d15e7c0a524afb22e25a96952a7eba23399d21a4e4259e388fa63caa078b7>"
+],
+"runs/<RUN>/combined/factorial_table.tex": [
+"\\begin{tabular}{llrrrrrr}\n",
+"\\toprule\n",
+"<sha256 ee9c095fab79238ec8a9fdc15a61ac4bb02e9c2bd5f1d8bee900d593272f5327>"
+],
+"runs/<RUN>/combined/gpt5.2_long_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,11.30765647,6.30618085,3.07957428,14.16406042,2.50087386,1.69916036\n",
+"Evidence_AND_Example,16.95887864,17.69972108,25.08944061,14.32712993,26.54437330,16.50716219\n",
+"Evidence_AND_Insights,12.42191422,8.78617989,6.29115365,14.23603735,2.50390878,8.15513997\n",
+"Evidence_AND_Role,15.37559889,7.86048015,5.98786725,22.09927606,2.61013579,15.27997597\n",
+"Example,12.58518259,1.46930394,8.63342483,0.02928711,13.27522003,0.58994058\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights,1.48567699,5.69623195,3.68306906,3.74870284,1.53876715,6.40492163\n",
+"Insights_AND_Example,15.31592753,17.37007737,24.43442316,7.21934068,23.62771477,11.53190487\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Role,0.09285481,7.23474353,0.20302035,2.05278897,1.03596222,7.22303120\n",
+"Role_AND_Example,12.89838835,17.58535378,14.80301705,6.97080072,24.08448602,11.89004655\n",
+"Role_AND_Insights,1.55792151,9.99172747,7.79500979,15.15257591,2.27855808,20.71871667\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"plot,off,off,off,0.321569,0.72549,0.294118,0.854902,0.980392,58.4314\n",
+"table,on,off,off,0.588235,0.588235,0.403922,0.231373,0.737255,13.3333\n",
+"plot+table,off,on,off,0.423529,0.52549,0.576471,0.129412,0.764706,10.5882\n",
+"plot,off,off,on,0.764706,0.011765,0.882353,0.784314,0.282353,0.0\n",
+"plot+table,on,on,off,0.003922,0.823529,0.807843,0.788235,0.811765,85.098\n",
+"table,on,on,on,0.807843,0.964706,0.647059,0.168627,0.729412,64.7059\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,12.58518259,1.46930394,8.63342483,0.02928711,13.27522003,0.58994058\n",
+"Evidence,11.30765647,6.30618085,3.07957428,14.16406042,2.50087386,1.69916036\n",
+"Evidence_AND_Example,16.95887864,17.69972108,25.08944061,14.32712993,26.54437330,16.50716219\n",
+"Evidence_AND_Insights,12.42191422,8.78617989,6.29115365,14.23603735,2.50390878,8.15513997\n",
+"Evidence_AND_Role,15.37559889,7.86048015,5.98786725,22.09927606,2.61013579,15.27997597\n",
+"Insights,1.48567699,5.69623195,3.68306906,3.74870284,1.53876715,6.40492163\n",
+"Insights_AND_Example,15.31592753,17.37007737,24.43442316,7.21934068,23.62771477,11.53190487\n",
+"Role,0.09285481,7.23474353,0.20302035,2.05278897,1.03596222,7.22303120\n",
+"Role_AND_Example,12.89838835,17.58535378,14.80301705,6.97080072,24.08448602,11.89004655\n",
+"Role_AND_Insights,1.55792151,9.99172747,7.79500979,15.15257591,2.27855808,20.71871667\n",
+"Summarizer,,,,,,\n",
+"Summarizer_AND_Example,,,,,,\n",
+"Summarizer_AND_Evidence,,,,,,\n",
+"Summarizer_AND_Insights,,,,,,\n",
+"Summarizer_AND_Role,,,,,,\n"
+],
+"runs/<RUN>/combined/gpt5.2_long_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/combined/gpt5.2_short_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,0.98972713,0.11485011,5.54338164,0.59243221,1.55141554,3.00510997\n",
+"Evidence_AND_Example,7.22766486,1.78926961,6.69263013,3.38996869,4.78508519,16.46006564\n",
+"Evidence_AND_Insights,6.25131704,0.88624091,5.54598157,1.03633822,2.85180834,6.26103463\n",
+"Evidence_AND_Role,2.88388463,0.78839641,5.62409116,7.28057879,9.90859912,3.44651897\n",
+"Evidence_AND_Summarizer,25.22043583,22.32951903,19.95344745,19.28771950,29.10217149,12.13977125\n",
+"Example,1.61952865,0.01119454,1.45779463,0.67758575,0.14115315,6.38784390\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,13.42522248,15.87241308,3.46556067,7.92505611,5.10168002,7.54786242\n",
+"Insights,0.28061776,0.21670498,2.46090067,1.00431518,0.12821218,1.53248086\n",
+"Insights_AND_Example,3.77334487,0.49546152,5.72554552,2.83470261,1.79035623,16.38619248\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,9.27898454,19.94403058,10.04651195,20.82891919,9.75540746,2.36636453\n",
+"Role,1.09387479,0.53513484,3.56589303,3.62173033,1.28130866,2.24840061\n",
+"Role_AND_Example,8.87759418,2.40601400,6.27400913,4.48996437,1.45474812,9.58488485\n",
+"Role_AND_Insights,2.82980308,1.12112485,5.62329514,6.42567161,10.99726338,6.69281108\n",
+"Role_AND_Summarizer,10.98814796,18.03702721,17.39944336,14.92814477,20.99262592,5.79640758\n",
+"Summarizer,5.25985219,15.45261832,0.62151395,5.67687267,0.15816521,0.14425124\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,Summarizer\n",
+"plot,off,off,off,0.521569,0.847059,0.517647,0.133333,0.870588,40.7843,bart\n",
+"plot,off,off,off,0.886275,0.32549,0.341176,0.227451,0.992157,70.1961,bert\n",
+"plot,off,off,off,0.917647,0.011765,0.337255,0.643137,0.458824,10.1961,t5\n",
+"table,on,off,off,0.65098,0.784314,0.552941,0.34902,0.192157,7.8431,bart\n",
+"table,on,off,off,0.913725,0.698039,0.847059,0.047059,0.572549,10.9804,bert\n",
+"table,on,off,off,0.141176,0.321569,0.32549,0.941176,0.878431,88.2353,t5\n",
+"plot+table,off,on,off,0.760784,0.87451,0.592157,0.411765,0.396078,81.5686,bart\n",
+"plot+table,off,on,off,0.929412,0.023529,0.117647,0.776471,0.286275,72.1569,bert\n",
+"plot+table,off,on,off,0.470588,0.341176,0.866667,0.498039,0.454902,76.4706,t5\n",
+"plot,off,off,on,0.4,0.823529,0.494118,0.152941,0.835294,98.8235,bart\n",
+"plot,off,off,on,0.729412,0.341176,0.078431,0.686275,0.776471,96.0784,bert\n",
+"plot,off,off,on,0.866667,0.537255,0.047059,0.85098,0.164706,92.1569,t5\n",
+"plot+table,on,on,off,0.721569,0.47451,0.164706,0.05098,0.588235,88.6275,bart\n",
+"plot+table,on,on,off,0.313725,0.231373,0.792157,0.286275,0.756863,48.6275,bert\n",
+"plot+table,on,on,off,0.666667,0.980392,0.772549,0.192157,0.92549,58.4314,t5\n",
+"table,on,on,on,0.67451,0.890196,0.231373,0.65098,0.737255,47.0588,bart\n",
+"table,on,on,on,0.964706,0.203922,0.976471,0.27451,0.415686,88.6275,bert\n",
+"table,on,on,on,0.831373,0.231373,0.490196,0.113725,0.937255,65.098,t5\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,1.61952865,0.01119454,1.45779463,0.67758575,0.14115315,6.38784390\n",
+"Evidence,0.98972713,0.11485011,5.54338164,0.59243221,1.55141554,3.00510997\n",
+"Evidence_AND_Example,7.22766486,1.78926961,6.69263013,3.38996869,4.78508519,16.46006564\n",
+"Evidence_AND_Insights,6.25131704,0.88624091,5.54598157,1.03633822,2.85180834,6.26103463\n",
+"Evidence_AND_Role,2.88388463,0.78839641,5.62409116,7.28057879,9.90859912,3.44651897\n",
+"Insights,0.28061776,0.21670498,2.46090067,1.00431518,0.12821218,1.53248086\n",
+"Insights_AND_Example,3.77334487,0.49546152,5.72554552,2.83470261,1.79035623,16.38619248\n",
+"Role,1.09387479,0.53513484,3.56589303,3.62173033,1.28130866,2.24840061\n",
+"Role_AND_Example,8.87759418,2.40601400,6.27400913,4.48996437,1.45474812,9.58488485\n",
+"Role_AND_Insights,2.82980308,1.12112485,5.62329514,6.42567161,10.99726338,6.69281108\n",
+"Summarizer,5.25985219,15.45261832,0.62151395,5.67687267,0.15816521,0.14425124\n",
+"Summarizer_AND_Example,13.42522248,15.87241308,3.46556067,7.92505611,5.10168002,7.54786242\n",
+"Summarizer_AND_Evidence,25.22043583,22.32951903,19.95344745,19.28771950,29.10217149,12.13977125\n",
+"Summarizer_AND_Insights,9.27898454,19.94403058,10.04651195,20.82891919,9.75540746,2.36636453\n",
+"Summarizer_AND_Role,10.98814796,18.03702721,17.39944336,14.92814477,20.99262592,5.79640758\n"
+],
+"runs/<RUN>/combined/gpt5.2_short_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/combined/modeler_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Evidence,4.63118994,0.52528168,2.75183215,2.72589145,5.59028624,7.12081359\n",
+"Evidence_AND_Example,9.43935693,4.35694444,9.15403277,3.23319750,10.41932265,11.46699118\n",
+"Evidence_AND_Insights,4.64893897,0.90845067,5.11513227,2.76566544,9.60096553,9.67770193\n",
+"Evidence_AND_Role,9.39387456,1.52513709,2.81344078,2.98888072,5.72577695,8.88960355\n",
+"Evidence_AND_Summarizer,7.52069204,22.87352158,18.13105835,34.32181939,15.99924717,14.35198785\n",
+"Example,2.52060517,0.44197679,1.01359587,1.23810602,1.12804998,2.23176224\n",
+"Example_AND_Insights,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Example_AND_Summarizer,4.95390489,15.35335864,14.68960594,12.63705873,9.07466864,10.25410506\n",
+"Insights,1.05179225,0.00365779,2.44133930,1.36391119,0.09373851,0.87705309\n",
+"Insights_AND_Example,9.21296606,1.35291141,3.57498998,2.85215260,1.22584289,9.44430888\n",
+"Insights_AND_Role,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000,0.00000000\n",
+"Insights_AND_Summarizer,3.29650610,17.44942376,10.13418914,13.60482749,9.81340997,3.98032285\n",
+"Role,8.97678132,0.00003019,0.28754668,0.00868821,2.59239545,0.51064108\n",
+"Role_AND_Example,12.46091104,1.26258923,4.65188381,1.31426992,4.69202588,8.31256877\n",
+"Role_AND_Insights,9.04070684,1.80346879,4.89748550,1.48094547,9.48108180,1.70476518\n",
+"Role_AND_Summarizer,11.50516152,19.27266990,13.25676330,12.88007901,9.12617644,8.42129530\n",
+"Summarizer,1.34661237,12.87057804,7.08710416,6.58450686,5.43701189,2.75607947\n"
+],
+"runs/<RUN>/combined/modeler_factorial_input.csv": [
+"Evidence,Role,Insights,Example,BLEU,METEOR,R-1,R-2,R-L,Reading ease,Summarizer\n",
+"plot,off,off,off,0.254902,0.211765,0.129412,0.780392,0.768627,8.2353,bart\n",
+"plot,off,off,off,0.070588,0.956863,0.705882,0.568627,0.792157,46.2745,bert\n",
+"plot,off,off,off,0.517647,0.847059,0.101961,0.031373,0.92549,20.3922,t5\n",
+"table,on,off,off,0.372549,0.172549,0.984314,0.2,0.188235,46.6667,bart\n",
+"table,on,off,off,0.070588,0.333333,0.466667,0.662745,0.305882,34.902,bert\n",
+"table,on,off,off,0.105882,0.796078,0.643137,0.262745,0.086275,65.8824,t5\n",
+"plot+table,off,on,off,0.341176,0.737255,0.062745,0.341176,0.74902,18.8235,bart\n",
+"plot+table,off,on,off,0.490196,0.494118,0.592157,0.8,0.403922,96.4706,bert\n",
+"plot+table,off,on,off,0.772549,0.047059,0.54902,0.368627,0.137255,41.9608,t5\n",
+"plot,off,off,on,0.65098,0.254902,0.203922,0.854902,0.619608,65.4902,bart\n",
+"plot,off,off,on,0.721569,0.631373,0.823529,0.121569,0.784314,63.5294,bert\n",
+"plot,off,off,on,0.823529,0.364706,0.894118,0.121569,0.513725,14.1176,t5\n",
+"plot+table,on,on,off,0.054902,0.298039,0.305882,0.717647,0.807843,71.7647,bart\n",
+"plot+table,on,on,off,0.003922,0.647059,0.67451,0.007843,0.384314,72.9412,bert\n",
+"plot+table,on,on,off,0.196078,0.745098,0.101961,0.996078,0.329412,80.3922,t5\n",
+"table,on,on,on,0.066667,0.188235,0.196078,0.447059,0.839216,37.2549,bart\n",
+"table,on,on,on,0.368627,0.811765,0.45098,0.67451,0.960784,25.098,bert\n",
+"table,on,on,on,0.196078,0.556863,0.694118,0.086275,0.039216,3.5294,t5\n"
+],
+"runs/<RUN>/combined/modeler_overview_factorial_contributions.csv": [
+"Feature,BLEU,METEOR,R-1,R-2,R-L,Reading ease\n",
+"Example,2.52060517,0.44197679,1.01359587,1.23810602,1.12804998,2.23176224\n",
+"Evidence,4.63118994,0.52528168,2.75183215,2.72589145,5.59028624,7.12081359\n",
+"Evidence_AND_Example,9.43935693,4.35694444,9.15403277,3.23319750,10.41932265,11.46699118\n",
+"Evidence_AND_Insights,4.64893897,0.90845067,5.11513227,2.76566544,9.60096553,9.67770193\n",
+"Evidence_AND_Role,9.39387456,1.52513709,2.81344078,2.98888072,5.72577695,8.88960355\n",
+"Insights,1.05179225,0.00365779,2.44133930,1.36391119,0.09373851,0.87705309\n",
+"Insights_AND_Example,9.21296606,1.35291141,3.57498998,2.85215260,1.22584289,9.44430888\n",
+"Role,8.97678132,0.00003019,0.28754668,0.00868821,2.59239545,0.51064108\n",
+"Role_AND_Example,12.46091104,1.26258923,4.65188381,1.31426992,4.69202588,8.31256877\n",
+"Role_AND_Insights,9.04070684,1.80346879,4.89748550,1.48094547,9.48108180,1.70476518\n",
+"Summarizer,1.34661237,12.87057804,7.08710416,6.58450686,5.43701189,2.75607947\n",
+"Summarizer_AND_Example,4.95390489,15.35335864,14.68960594,12.63705873,9.07466864,10.25410506\n",
+"Summarizer_AND_Evidence,7.52069204,22.87352158,18.13105835,34.32181939,15.99924717,14.35198785\n",
+"Summarizer_AND_Insights,3.29650610,17.44942376,10.13418914,13.60482749,9.81340997,3.98032285\n",
+"Summarizer_AND_Role,11.50516152,19.27266990,13.25676330,12.88007901,9.12617644,8.42129530\n"
+],
+"runs/<RUN>/combined/modeler_overview_factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/combined/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,author,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 f83791406062a2b215f3ad0ce4887a7cec870265425b56bc25144649a5466350>"
+],
+"runs/<RUN>/combined/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__author,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,author,\r\n",
+"<sha256 e2884c01fd4933a4f57b6d9747d95054b30151a977a43f0b9ba7611da9ba37fa>"
+],
+"runs/<RUN>/combined/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,author,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.917647,0.862745,0.760784,0.376471,0.823529,90.196100\r\n",
+"<sha256 660259537ad59ea1e302206909e4eddcbb21980061d0ae322cb6e00bf89f174d>"
+],
+"runs/<RUN>/gpt5.2_long/README.md": [
+"# gpt5.2_long quantitative results\n",
+"\n",
+"- reviewed_records: `24`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,—,—,—,—,—,—\r\n",
+"Simulation evidence,0.31,0.55,0.84,0.22,0.86,0.92\r\n",
+"LLM,—,—,—,—,—,—\r\n",
+"Use of roles,0.90,0.20,0.87,0.56,0.71,0.32\r\n",
+"Generating insights,0.61,0.26,0.48,0.42,0.65,0.36\r\n",
+"Providing examples,0.07,0.60,0.25,0.95,0.12,0.79\r\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | — | — | — | — | — | — |\n",
+"| Simulation evidence | 0.31 | 0.55 | 0.84 | 0.22 | 0.86 | 0.92 |\n",
+"| LLM | — | — | — | — | — | — |\n",
+"| Use of roles | 0.90 | 0.20 | 0.87 | 0.56 | 0.71 | 0.32 |\n",
+"| Generating insights | 0.61 | 0.26 | 0.48 | 0.42 | 0.65 | 0.36 |\n",
+"| Providing examples | 0.07 | 0.60 | 0.25 | 0.95 | 0.12 | 0.79 |\n"
+],
+"runs/<RUN>/gpt5.2_long/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.31 & 0.55 & 0.84 & 0.22 & 0.86 & 0.92 \\\\\n",
+" \\hline\n",
+" LLM & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Use of roles & 0.90 & 0.20 & 0.87 & 0.56 & 0.71 & 0.32 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.61 & 0.26 & 0.48 & 0.42 & 0.65 & 0.36 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.07 & 0.60 & 0.25 & 0.95 & 0.12 & 0.79 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"gpt5.2_long,grazing,none,nvidia/nemotron-nano-12b-v2-vl:free,0.81,0.96,0.88,0.85,0.98,85.10\r\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| gpt5.2_long | grazing | none | nvidia/nemotron-nano-12b-v2-vl:free | 0.81 | 0.96 | 0.88 | 0.85 | 0.98 | 85.10 |\n"
+],
+"runs/<RUN>/gpt5.2_long/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" gpt5.2\\_long & grazing & none & nvidia/nemotron-nano-12b-v2-vl:free & 0.81 & 0.96 & 0.88 & 0.85 & 0.98 & 85.10 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_long/factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_long/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | **12.59** | 1.47 | **8.63** | 0.03 | **13.28** | 0.59 |\n",
+"| Evidence | **11.31** | **6.31** | 3.08 | **14.16** | 2.50 | 1.70 |\n",
+"| Evidence_AND_Example | **16.96** | **17.70** | **25.09** | **14.33** | **26.54** | **16.51** |\n",
+"| Evidence_AND_Insights | **12.42** | **8.79** | **6.29** | **14.24** | 2.50 | **8.16** |\n",
+"| Evidence_AND_Role | **15.38** | **7.86** | **5.99** | **22.10** | 2.61 | **15.28** |\n",
+"| Insights | 1.49 | **5.70** | 3.68 | 3.75 | 1.54 | **6.40** |\n",
+"| Insights_AND_Example | **15.32** | **17.37** | **24.43** | **7.22** | **23.63** | **11.53** |\n",
+"| Role | 0.09 | **7.23** | 0.20 | 2.05 | 1.04 | **7.22** |\n",
+"| Role_AND_Example | **12.90** | **17.59** | **14.80** | **6.97** | **24.08** | **11.89** |\n",
+"| Role_AND_Insights | 1.56 | **9.99** | **7.80** | **15.15** | 2.28 | **20.72** |\n",
+"| Summarizer | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Example | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Evidence | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Insights | — | — | — | — | — | — |\n",
+"| Summarizer_AND_Role | — | — | — | — | — | — |\n"
+],
+"runs/<RUN>/gpt5.2_long/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & \\textbf{12.59} & 1.47 & \\textbf{8.63} & 0.03 & \\textbf{13.28} & 0.59 \\\\\n",
+" \\hline\n",
+" Evidence & \\textbf{11.31} & \\textbf{6.31} & 3.08 & \\textbf{14.16} & 2.50 & 1.70 \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{16.96} & \\textbf{17.70} & \\textbf{25.09} & \\textbf{14.33} & \\textbf{26.54} & \\textbf{16.51} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & \\textbf{12.42} & \\textbf{8.79} & \\textbf{6.29} & \\textbf{14.24} & 2.50 & \\textbf{8.16} \\\\\n",
+" \\hline\n",
+" Evidence and Role & \\textbf{15.38} & \\textbf{7.86} & \\textbf{5.99} & \\textbf{22.10} & 2.61 & \\textbf{15.28} \\\\\n",
+" \\hline\n",
+" Insights & 1.49 & \\textbf{5.70} & 3.68 & 3.75 & 1.54 & \\textbf{6.40} \\\\\n",
+" \\hline\n",
+" Insights and Example & \\textbf{15.32} & \\textbf{17.37} & \\textbf{24.43} & \\textbf{7.22} & \\textbf{23.63} & \\textbf{11.53} \\\\\n",
+" \\hline\n",
+" Role & 0.09 & \\textbf{7.23} & 0.20 & 2.05 & 1.04 & \\textbf{7.22} \\\\\n",
+" \\hline\n",
+" Role and Example & \\textbf{12.90} & \\textbf{17.59} & \\textbf{14.80} & \\textbf{6.97} & \\textbf{24.08} & \\textbf{11.89} \\\\\n",
+" \\hline\n",
+" Role and Insights & 1.56 & \\textbf{9.99} & \\textbf{7.80} & \\textbf{15.15} & 2.28 & \\textbf{20.72} \\\\\n",
+" \\hline\n",
+" Summarizer & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Example & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarizer and Role & — & — & — & — & — & — \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_long/gpt5.2_long_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_long/gpt5.2_long_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_long_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_long/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__gpt5_2_long,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,gpt5.2_long,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.321569,0.725490,0.294118,0.854902,0.980392,58.431400\r\n",
+"<sha256 1c47e4476f44d4a9b1ae83907894f7acdd4d5c6329be130c2f75e050318bb4b2>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__gpt5_2_long\",\n",
+"<sha256 d98373f799dfd2a5c1510cd8e9312181f3944bcd1a2d1a7c01cd474e45c923a5>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__gpt5_2_long\",\n",
+"<sha256 86cae45823810f39d965123a36a60cab8ae977f6236e943262fc4013ceb74262>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__gpt5_2_long\",\n",
+"<sha256 a8cd5581d013d94583311aeeadcbd64c5d6e54e3c823236f65379315b0e5fa4f>"
+],
+"runs/<RUN>/gpt5.2_long/records/01_grazing_none_plot_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__gpt5_2_long\",\n",
+"<sha256 8127780bb1e01dd11626a0e6d7ed606ad1528b2417d19d3a146221b55aac8d1a>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__gpt5_2_long\",\n",
+"<sha256 74b72f4e84f100d29e98d110e016f85267fd846f72426c174efb03e5d091d22f>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__gpt5_2_long\",\n",
+"<sha256 0dc11c700f0da9064ffeff2f512c160cd80af1bd14865aae6c21ecb2acf03cdb>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__gpt5_2_long\",\n",
+"<sha256 0a547f2736d477f2d8032f7047e82e6df2e36f4b977456a4a8e2329783f73ecc>"
+],
+"runs/<RUN>/gpt5.2_long/records/02_grazing_role_table_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__gpt5_2_long\",\n",
+"<sha256 d38e385cab9d0b48b5813ac1782e1f16bd84de2fa57edc9489a8f6522d67ed91>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__gpt5_2_long\",\n",
+"<sha256 f550796e0d0c9fc71896d323b984aae61067cdde58d9b2ba1646549d6f4a9f38>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__gpt5_2_long\",\n",
+"<sha256 02fd872524aaa549a05c1d20c430eb46b22d9ae67a28faebcf04a2a9b25ade5c>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__gpt5_2_long\",\n",
+"<sha256 6f56930ba4affeee72ecd433369b7717dfeeb447ab7218449bd4c4fd548f534f>"
+],
+"runs/<RUN>/gpt5.2_long/records/03_grazing_insights_plot_plus_table_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__gpt5_2_long\",\n",
+"<sha256 a20e163e36e1f2542cd9912e30399a15fbace62b8bc4f56b11d6958229aa7287>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__gpt5_2_long\",\n",
+"<sha256 80d1dbab3a033bd9da13b8da878181ed568256af7631388d39b3cbab6dd6280a>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__gpt5_2_long\",\n",
+"<sha256 0ade80015b763126ee5da537a5f3e56b9bdab5047b3c38ce99aa90e8e7d5edbd>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__gpt5_2_long\",\n",
+"<sha256 788064299d368329f89fd551f5eca35917085db777be9238df7b9b0ae3c9459c>"
+],
+"runs/<RUN>/gpt5.2_long/records/04_grazing_example_plot_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__gpt5_2_long\",\n",
+"<sha256 498301a776e9569d7cd9472d2c6699296643d4fd688911a952d79191315c021d>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__gpt5_2_long\",\n",
+"<sha256 c4b474fa9796170159937313d51a51525cd26273ac3fa3cb9d827e0cc8ebffeb>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__gpt5_2_long\",\n",
+"<sha256 50d4b2b1c4a1e7e005c47d349a9391bcdad527f4ba0cc1d536f1d9b82a56ffd5>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__gpt5_2_long\",\n",
+"<sha256 035d3cf14b90d226031eb8604976d39b7de78059ffb463e9709262d73bf5b8a5>"
+],
+"runs/<RUN>/gpt5.2_long/records/05_grazing_role+insights_plot_plus_table_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__gpt5_2_long\",\n",
+"<sha256 0b4aeec88919df4c666f56fd140e4aab028c1487f8df4de0c53f8b728a989011>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bart__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__gpt5_2_long\",\n",
+"<sha256 e4810f1a7d73c42c2580cad08579ad5ab947d818a1511c451ecaf54a8cd2a617>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__bert__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__gpt5_2_long\",\n",
+"<sha256 f322a2a1a451c328bffa250a162199772dca6d600d0ccb220e4e0aa3c5b7dad9>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__none__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__gpt5_2_long\",\n",
+"<sha256 b729b826b5a8b3b7c1f277cbb4c91f596460bba27e3d6bda30f931f820264abf>"
+],
+"runs/<RUN>/gpt5.2_long/records/06_grazing_all_three_table_rep1__t5__gpt5_2_long/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__gpt5_2_long\",\n",
+"<sha256 3484dc5ea53334e89d84c55fd21fcc5fde9427145cb4240ef8a139821cb6f554>"
+],
+"runs/<RUN>/gpt5.2_long/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__gpt5_2_long,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,gpt5.2_long,\r\n",
+"<sha256 dfcf515cedc2bb668533396242319a63dd15bb1bd9eed7103f736b59cbcada68>"
+],
+"runs/<RUN>/gpt5.2_long/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,gpt5.2_long,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.321569,0.725490,0.294118,0.854902,0.980392,58.431400\r\n",
+"<sha256 3f091e980a372059b15237ce5834166d4aa97292f537a3c71c7d8b7e7679740a>"
+],
+"runs/<RUN>/gpt5.2_short/README.md": [
+"# gpt5.2_short quantitative results\n",
+"\n",
+"- reviewed_records: `24`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.44,0.01,0.85,0.34,0.98,0.97\r\n",
+"Simulation evidence,0.86,0.97,0.21,0.90,0.78,0.50\r\n",
+"LLM,—,—,—,—,—,—\r\n",
+"Use of roles,0.56,0.62,0.16,0.24,0.51,0.30\r\n",
+"Generating insights,0.77,0.75,0.25,0.54,0.84,0.40\r\n",
+"Providing examples,0.48,0.94,0.38,0.62,0.83,0.07\r\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.44 | 0.01 | 0.85 | 0.34 | 0.98 | 0.97 |\n",
+"| Simulation evidence | 0.86 | 0.97 | 0.21 | 0.90 | 0.78 | 0.50 |\n",
+"| LLM | — | — | — | — | — | — |\n",
+"| Use of roles | 0.56 | 0.62 | 0.16 | 0.24 | 0.51 | 0.30 |\n",
+"| Generating insights | 0.77 | 0.75 | 0.25 | 0.54 | 0.84 | 0.40 |\n",
+"| Providing examples | 0.48 | 0.94 | 0.38 | 0.62 | 0.83 | 0.07 |\n"
+],
+"runs/<RUN>/gpt5.2_short/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.44 & 0.01 & 0.85 & 0.34 & 0.98 & 0.97 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.86 & 0.97 & 0.21 & 0.90 & 0.78 & 0.50 \\\\\n",
+" \\hline\n",
+" LLM & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Use of roles & 0.56 & 0.62 & 0.16 & 0.24 & 0.51 & 0.30 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.77 & 0.75 & 0.25 & 0.54 & 0.84 & 0.40 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.48 & 0.94 & 0.38 & 0.62 & 0.83 & 0.07 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"gpt5.2_short,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.76,0.89,0.59,0.65,0.87,98.82\r\n",
+"gpt5.2_short,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.96,0.70,0.98,0.78,0.99,96.08\r\n",
+"gpt5.2_short,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.92,0.98,0.87,0.94,0.94,92.16\r\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| gpt5.2_short | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.76 | 0.89 | 0.59 | 0.65 | 0.87 | 98.82 |\n",
+"| gpt5.2_short | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.96 | 0.70 | 0.98 | 0.78 | 0.99 | 96.08 |\n",
+"| gpt5.2_short | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.92 | 0.98 | 0.87 | 0.94 | 0.94 | 92.16 |\n"
+],
+"runs/<RUN>/gpt5.2_short/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.76 & 0.89 & 0.59 & 0.65 & 0.87 & 98.82 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.96 & 0.70 & 0.98 & 0.78 & 0.99 & 96.08 \\\\\n",
+" \\hline\n",
+" gpt5.2\\_short & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.92 & 0.98 & 0.87 & 0.94 & 0.94 & 92.16 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_short/factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_short/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 1.62 | 0.01 | 1.46 | 0.68 | 0.14 | **6.39** |\n",
+"| Evidence | 0.99 | 0.11 | **5.54** | 0.59 | 1.55 | 3.01 |\n",
+"| Evidence_AND_Example | **7.23** | 1.79 | **6.69** | 3.39 | 4.79 | **16.46** |\n",
+"| Evidence_AND_Insights | **6.25** | 0.89 | **5.55** | 1.04 | 2.85 | **6.26** |\n",
+"| Evidence_AND_Role | 2.88 | 0.79 | **5.62** | **7.28** | **9.91** | 3.45 |\n",
+"| Insights | 0.28 | 0.22 | 2.46 | 1.00 | 0.13 | 1.53 |\n",
+"| Insights_AND_Example | 3.77 | 0.50 | **5.73** | 2.83 | 1.79 | **16.39** |\n",
+"| Role | 1.09 | 0.54 | 3.57 | 3.62 | 1.28 | 2.25 |\n",
+"| Role_AND_Example | **8.88** | 2.41 | **6.27** | 4.49 | 1.45 | **9.58** |\n",
+"| Role_AND_Insights | 2.83 | 1.12 | **5.62** | **6.43** | **11.00** | **6.69** |\n",
+"| Summarizer | **5.26** | **15.45** | 0.62 | **5.68** | 0.16 | 0.14 |\n",
+"| Summarizer_AND_Example | **13.43** | **15.87** | 3.47 | **7.93** | **5.10** | **7.55** |\n",
+"| Summarizer_AND_Evidence | **25.22** | **22.33** | **19.95** | **19.29** | **29.10** | **12.14** |\n",
+"| Summarizer_AND_Insights | **9.28** | **19.94** | **10.05** | **20.83** | **9.76** | 2.37 |\n",
+"| Summarizer_AND_Role | **10.99** | **18.04** | **17.40** | **14.93** | **20.99** | **5.80** |\n"
+],
+"runs/<RUN>/gpt5.2_short/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 1.62 & 0.01 & 1.46 & 0.68 & 0.14 & \\textbf{6.39} \\\\\n",
+" \\hline\n",
+" Evidence & 0.99 & 0.11 & \\textbf{5.54} & 0.59 & 1.55 & 3.01 \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{7.23} & 1.79 & \\textbf{6.69} & 3.39 & 4.79 & \\textbf{16.46} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & \\textbf{6.25} & 0.89 & \\textbf{5.55} & 1.04 & 2.85 & \\textbf{6.26} \\\\\n",
+" \\hline\n",
+" Evidence and Role & 2.88 & 0.79 & \\textbf{5.62} & \\textbf{7.28} & \\textbf{9.91} & 3.45 \\\\\n",
+" \\hline\n",
+" Insights & 0.28 & 0.22 & 2.46 & 1.00 & 0.13 & 1.53 \\\\\n",
+" \\hline\n",
+" Insights and Example & 3.77 & 0.50 & \\textbf{5.73} & 2.83 & 1.79 & \\textbf{16.39} \\\\\n",
+" \\hline\n",
+" Role & 1.09 & 0.54 & 3.57 & 3.62 & 1.28 & 2.25 \\\\\n",
+" \\hline\n",
+" Role and Example & \\textbf{8.88} & 2.41 & \\textbf{6.27} & 4.49 & 1.45 & \\textbf{9.58} \\\\\n",
+" \\hline\n",
+" Role and Insights & 2.83 & 1.12 & \\textbf{5.62} & \\textbf{6.43} & \\textbf{11.00} & \\textbf{6.69} \\\\\n",
+" \\hline\n",
+" Summarizer & \\textbf{5.26} & \\textbf{15.45} & 0.62 & \\textbf{5.68} & 0.16 & 0.14 \\\\\n",
+" \\hline\n",
+" Summarizer and Example & \\textbf{13.43} & \\textbf{15.87} & 3.47 & \\textbf{7.93} & \\textbf{5.10} & \\textbf{7.55} \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{25.22} & \\textbf{22.33} & \\textbf{19.95} & \\textbf{19.29} & \\textbf{29.10} & \\textbf{12.14} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & \\textbf{9.28} & \\textbf{19.94} & \\textbf{10.05} & \\textbf{20.83} & \\textbf{9.76} & 2.37 \\\\\n",
+" \\hline\n",
+" Summarizer and Role & \\textbf{10.99} & \\textbf{18.04} & \\textbf{17.40} & \\textbf{14.93} & \\textbf{20.99} & \\textbf{5.80} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/gpt5.2_short/gpt5.2_short_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_contributions.csv>"
+],
+"runs/<RUN>/gpt5.2_short/gpt5.2_short_factorial_input.csv": [
+"<same as runs/<RUN>/combined/gpt5.2_short_factorial_input.csv>"
+],
+"runs/<RUN>/gpt5.2_short/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__gpt5_2_short,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,gpt5.2_short,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.364706,0.568627,0.964706,0.133333,0.800000,31.372500\r\n",
+"<sha256 db4b2e0360c31e9b3b1a927c670598118a3848da61001d48a53b9b38454f16cb>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__gpt5_2_short\",\n",
+"<sha256 07147a24aa1461d6431f0869b4c99364c0356aacc975515f150f8e9d19f7a2f9>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__gpt5_2_short\",\n",
+"<sha256 94fccb30c955db8b8ba2adbf999f4bc5dbc2f66ceed21f4c061dce585a821dcd>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__gpt5_2_short\",\n",
+"<sha256 388e435914421acd3431fd088eb299288e18c0a92be65c85dda729e0f203272d>"
+],
+"runs/<RUN>/gpt5.2_short/records/01_grazing_none_plot_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__gpt5_2_short\",\n",
+"<sha256 7c5a16af51ccb082f6a53ce55256a836952c9d5f92373c9655f4b69179eaa044>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__gpt5_2_short\",\n",
+"<sha256 0abdb4e0cfdfaa141cea1da879634292c21eae7541384a9e3336e5d2633ed43c>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__gpt5_2_short\",\n",
+"<sha256 9d5606ab35515dca29c01a32388041e4c9a769fbca929cd992caad7562744c14>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__gpt5_2_short\",\n",
+"<sha256 b4c8f58794178df77f7e7102ced71e5506a130751a0a4d45d1174f3db34b3fff>"
+],
+"runs/<RUN>/gpt5.2_short/records/02_grazing_role_table_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__gpt5_2_short\",\n",
+"<sha256 43db3bb6e9364cae33b842319a248ff081974bdc0b8c1900ab5b265b1e4ed005>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__gpt5_2_short\",\n",
+"<sha256 a3f56c9d783e3ea013334d2b209c7dc22cac22490fc12fa2578c42ab5d886b48>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__gpt5_2_short\",\n",
+"<sha256 3bb8d1476f6b5983e8c7f15ba392956c44915649a9c0e2996a193b24f23a2d19>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__gpt5_2_short\",\n",
+"<sha256 e3ad3224cadd18007bd1c70df84a83ba55c98b37094ea2305cd29638b0f2bf50>"
+],
+"runs/<RUN>/gpt5.2_short/records/03_grazing_insights_plot_plus_table_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__gpt5_2_short\",\n",
+"<sha256 04993fa50919532b2891c7ceb75d705ce1f33cd5c716aa7d17696f3c9b46a8b5>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__gpt5_2_short\",\n",
+"<sha256 74c209fc25c62734aee359b8e32101c04622804cb228e628f5cb27b99d6bc423>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__gpt5_2_short\",\n",
+"<sha256 d5407c49a242e424f9a6f23b556b63e9418c325903056bcae2542b3e7a719ac7>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__gpt5_2_short\",\n",
+"<sha256 b48b7238b4b5614bed1a05d5fe24325b30321f1749329e267e48f9ccfd3b5655>"
+],
+"runs/<RUN>/gpt5.2_short/records/04_grazing_example_plot_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__gpt5_2_short\",\n",
+"<sha256 b06418ae3cd9590248b4c40806bb318388c49eacf612a606f43ee29b365de924>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__gpt5_2_short\",\n",
+"<sha256 65176f0b9d987dc241f7ed6c6990c50099722251581cd1f375eb1e9fee2901cd>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__gpt5_2_short\",\n",
+"<sha256 efbd379c07c5dbfef5d8e92c1cd5e12d9f3c7570b2fe321744c306fd5e15a6f2>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__gpt5_2_short\",\n",
+"<sha256 dcb668d19f057a086c2870d7b07fef933c98479bd9262ef00db0ceb17c8e9a12>"
+],
+"runs/<RUN>/gpt5.2_short/records/05_grazing_role+insights_plot_plus_table_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__gpt5_2_short\",\n",
+"<sha256 dbaf2dbadf2838654561499e7ecc9ba6580981348d1f21acfc594ed156dede55>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bart__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__gpt5_2_short\",\n",
+"<sha256 d2681fb0e416d7e6004966d1035b7ff7661d106e2242e6ee2e5b7f4bc01a0a87>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__bert__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__gpt5_2_short\",\n",
+"<sha256 4d08255235c0e59d37025f35286cdec503fc88797abb0124603382f4a4ae7bed>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__none__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__gpt5_2_short\",\n",
+"<sha256 e5d4afd4174c044298e7d3ba98f447531ecf49a60092caba09e988e0d9139c77>"
+],
+"runs/<RUN>/gpt5.2_short/records/06_grazing_all_three_table_rep1__t5__gpt5_2_short/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__gpt5_2_short\",\n",
+"<sha256 8042e8137658d9d2fe33f94b699410f6f259add07fbc9837af279ae2e6350ad8>"
+],
+"runs/<RUN>/gpt5.2_short/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__gpt5_2_short,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,gpt5.2_short,\r\n",
+"<sha256 961c917419df68ee6cfca76ee224c9f4e0ef2c3ebadafe9238c8f916a34ec270>"
+],
+"runs/<RUN>/gpt5.2_short/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,gpt5.2_short,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.364706,0.568627,0.964706,0.133333,0.800000,31.372500\r\n",
+"<sha256 ff9cf013bd07da176ed987ca38ecc8439f04cde51b0d0b642f3dd5686826a307>"
+],
+"runs/<RUN>/modeler/README.md": [
+"# modeler quantitative results\n",
+"\n",
+"- reviewed_records: `24`\n",
+"- failed_records: `0`\n",
+"- artifacts:\n",
+"  - `review.csv`\n",
+"  - `quantitative_rows.csv`\n",
+"  - `structured_results.csv`\n",
+"  - `best_scores.csv`\n",
+"  - `anova_pvalues.csv`\n",
+"  - `factorial_contributions.csv`\n"
+],
+"runs/<RUN>/modeler/anova_pvalues.csv": [
+"Variable,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"Agent-Based Model,—,—,—,—,—,—\r\n",
+"Summarization algorithm,0.58,0.09,0.21,0.42,0.15,0.47\r\n",
+"Simulation evidence,0.13,0.92,0.56,0.71,0.14,0.12\r\n",
+"LLM,—,—,—,—,—,—\r\n",
+"Use of roles,<0.01,1.00,0.73,0.96,0.19,0.60\r\n",
+"Generating insights,0.35,0.97,0.31,0.55,0.81,0.49\r\n",
+"Providing examples,0.14,0.70,0.51,0.57,0.39,0.26\r\n"
+],
+"runs/<RUN>/modeler/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Agent-Based Model | — | — | — | — | — | — |\n",
+"| Summarization algorithm | 0.58 | 0.09 | 0.21 | 0.42 | 0.15 | 0.47 |\n",
+"| Simulation evidence | 0.13 | 0.92 | 0.56 | 0.71 | 0.14 | 0.12 |\n",
+"| LLM | — | — | — | — | — | — |\n",
+"| Use of roles | <0.01 | 1.00 | 0.73 | 0.96 | 0.19 | 0.60 |\n",
+"| Generating insights | 0.35 | 0.97 | 0.31 | 0.55 | 0.81 | 0.49 |\n",
+"| Providing examples | 0.14 | 0.70 | 0.51 | 0.57 | 0.39 | 0.26 |\n"
+],
+"runs/<RUN>/modeler/anova_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{$\\downarrow$Variable / metric $\\rightarrow$} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Agent-Based Model & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Summarization algorithm & 0.58 & 0.09 & 0.21 & 0.42 & 0.15 & 0.47 \\\\\n",
+" \\hline\n",
+" Simulation evidence & 0.13 & 0.92 & 0.56 & 0.71 & 0.14 & 0.12 \\\\\n",
+" \\hline\n",
+" LLM & — & — & — & — & — & — \\\\\n",
+" \\hline\n",
+" Use of roles & \\textless{}0.01 & 1.00 & 0.73 & 0.96 & 0.19 & 0.60 \\\\\n",
+" \\hline\n",
+" Generating insights & 0.35 & 0.97 & 0.31 & 0.55 & 0.81 & 0.49 \\\\\n",
+" \\hline\n",
+" Providing examples & 0.14 & 0.70 & 0.51 & 0.57 & 0.39 & 0.26 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/best_scores.csv": [
+"Reference family,ABM,Summary,LLM,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"modeler,grazing,bart,nvidia/nemotron-nano-12b-v2-vl:free,0.65,0.74,0.98,0.85,0.84,71.76\r\n",
+"modeler,grazing,bert,nvidia/nemotron-nano-12b-v2-vl:free,0.72,0.96,0.82,0.80,0.96,96.47\r\n",
+"modeler,grazing,t5,nvidia/nemotron-nano-12b-v2-vl:free,0.82,0.85,0.89,1.00,0.93,80.39\r\n"
+],
+"runs/<RUN>/modeler/best_scores_table.md": [
+"# Best Score Across Dynamic Prompt Elements\n",
+"\n",
+"| Reference family | ABM | Summary | LLM | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| modeler | grazing | bart | nvidia/nemotron-nano-12b-v2-vl:free | 0.65 | 0.74 | 0.98 | 0.85 | 0.84 | 71.76 |\n",
+"| modeler | grazing | bert | nvidia/nemotron-nano-12b-v2-vl:free | 0.72 | 0.96 | 0.82 | 0.80 | 0.96 | 96.47 |\n",
+"| modeler | grazing | t5 | nvidia/nemotron-nano-12b-v2-vl:free | 0.82 | 0.85 | 0.89 | 1.00 | 0.93 | 80.39 |\n"
+],
+"runs/<RUN>/modeler/best_scores_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textit{\\textbf{Reference family}} & \\textit{\\textbf{ABM}} & \\textit{\\textbf{Summary}} & \\textit{\\textbf{LLM}} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" modeler & grazing & bart & nvidia/nemotron-nano-12b-v2-vl:free & 0.65 & 0.74 & 0.98 & 0.85 & 0.84 & 71.76 \\\\\n",
+" \\hline\n",
+" modeler & grazing & bert & nvidia/nemotron-nano-12b-v2-vl:free & 0.72 & 0.96 & 0.82 & 0.80 & 0.96 & 96.47 \\\\\n",
+" \\hline\n",
+" modeler & grazing & t5 & nvidia/nemotron-nano-12b-v2-vl:free & 0.82 & 0.85 & 0.89 & 1.00 & 0.93 & 80.39 \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/modeler_overview_factorial_contributions.csv>"
+],
+"runs/<RUN>/modeler/factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/modeler/factorial_table.md": [
+"# Factorial Contributions\n",
+"\n",
+"| Feature | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- |\n",
+"| Example | 2.52 | 0.44 | 1.01 | 1.24 | 1.13 | 2.23 |\n",
+"| Evidence | 4.63 | 0.53 | 2.75 | 2.73 | **5.59** | **7.12** |\n",
+"| Evidence_AND_Example | **9.44** | 4.36 | **9.15** | 3.23 | **10.42** | **11.47** |\n",
+"| Evidence_AND_Insights | 4.65 | 0.91 | **5.12** | 2.77 | **9.60** | **9.68** |\n",
+"| Evidence_AND_Role | **9.39** | 1.53 | 2.81 | 2.99 | **5.73** | **8.89** |\n",
+"| Insights | 1.05 | <0.01 | 2.44 | 1.36 | 0.09 | 0.88 |\n",
+"| Insights_AND_Example | **9.21** | 1.35 | 3.57 | 2.85 | 1.23 | **9.44** |\n",
+"| Role | **8.98** | <0.01 | 0.29 | <0.01 | 2.59 | 0.51 |\n",
+"| Role_AND_Example | **12.46** | 1.26 | 4.65 | 1.31 | 4.69 | **8.31** |\n",
+"| Role_AND_Insights | **9.04** | 1.80 | 4.90 | 1.48 | **9.48** | 1.70 |\n",
+"| Summarizer | 1.35 | **12.87** | **7.09** | **6.58** | **5.44** | 2.76 |\n",
+"| Summarizer_AND_Example | 4.95 | **15.35** | **14.69** | **12.64** | **9.07** | **10.25** |\n",
+"| Summarizer_AND_Evidence | **7.52** | **22.87** | **18.13** | **34.32** | **16.00** | **14.35** |\n",
+"| Summarizer_AND_Insights | 3.30 | **17.45** | **10.13** | **13.60** | **9.81** | 3.98 |\n",
+"| Summarizer_AND_Role | **11.51** | **19.27** | **13.26** | **12.88** | **9.13** | **8.42** |\n"
+],
+"runs/<RUN>/modeler/factorial_table.tex": [
+"\\begin{tabular}{|l|l|l|l|l|l|l|}\n",
+"\\hline\n",
+"\\textbf{Feature} & BLEU & METEOR & R-1 & R-2 & R-L & Reading ease \\\\\n",
+" \\hline\n",
+" Example & 2.52 & 0.44 & 1.01 & 1.24 & 1.13 & 2.23 \\\\\n",
+" \\hline\n",
+" Evidence & 4.63 & 0.53 & 2.75 & 2.73 & \\textbf{5.59} & \\textbf{7.12} \\\\\n",
+" \\hline\n",
+" Evidence and Example & \\textbf{9.44} & 4.36 & \\textbf{9.15} & 3.23 & \\textbf{10.42} & \\textbf{11.47} \\\\\n",
+" \\hline\n",
+" Evidence and Insights & 4.65 & 0.91 & \\textbf{5.12} & 2.77 & \\textbf{9.60} & \\textbf{9.68} \\\\\n",
+" \\hline\n",
+" Evidence and Role & \\textbf{9.39} & 1.53 & 2.81 & 2.99 & \\textbf{5.73} & \\textbf{8.89} \\\\\n",
+" \\hline\n",
+" Insights & 1.05 & \\textless{}0.01 & 2.44 & 1.36 & 0.09 & 0.88 \\\\\n",
+" \\hline\n",
+" Insights and Example & \\textbf{9.21} & 1.35 & 3.57 & 2.85 & 1.23 & \\textbf{9.44} \\\\\n",
+" \\hline\n",
+" Role & \\textbf{8.98} & \\textless{}0.01 & 0.29 & \\textless{}0.01 & 2.59 & 0.51 \\\\\n",
+" \\hline\n",
+" Role and Example & \\textbf{12.46} & 1.26 & 4.65 & 1.31 & 4.69 & \\textbf{8.31} \\\\\n",
+" \\hline\n",
+" Role and Insights & \\textbf{9.04} & 1.80 & 4.90 & 1.48 & \\textbf{9.48} & 1.70 \\\\\n",
+" \\hline\n",
+" Summarizer & 1.35 & \\textbf{12.87} & \\textbf{7.09} & \\textbf{6.58} & \\textbf{5.44} & 2.76 \\\\\n",
+" \\hline\n",
+" Summarizer and Example & 4.95 & \\textbf{15.35} & \\textbf{14.69} & \\textbf{12.64} & \\textbf{9.07} & \\textbf{10.25} \\\\\n",
+" \\hline\n",
+" Summarizer and Evidence & \\textbf{7.52} & \\textbf{22.87} & \\textbf{18.13} & \\textbf{34.32} & \\textbf{16.00} & \\textbf{14.35} \\\\\n",
+" \\hline\n",
+" Summarizer and Insights & 3.30 & \\textbf{17.45} & \\textbf{10.13} & \\textbf{13.60} & \\textbf{9.81} & 3.98 \\\\\n",
+" \\hline\n",
+" Summarizer and Role & \\textbf{11.51} & \\textbf{19.27} & \\textbf{13.26} & \\textbf{12.88} & \\textbf{9.13} & \\textbf{8.42} \\\\\n",
+"\\hline\n",
+"\\end{tabular}\n"
+],
+"runs/<RUN>/modeler/modeler_factorial_contributions.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_contributions.csv>"
+],
+"runs/<RUN>/modeler/modeler_factorial_input.csv": [
+"<same as runs/<RUN>/combined/modeler_factorial_input.csv>"
+],
+"runs/<RUN>/modeler/quantitative_rows.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,role,insights,example,summarizer,repetition,reference_family,summary_output_path,BLEU,METEOR,R-1,R-2,R-L,Reading ease\r\n",
+"01_grazing_none_plot_rep1__none__modeler,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,False,False,False,none,1,modeler,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.701961,0.584314,0.294118,0.090196,0.839216,59.607800\r\n",
+"<sha256 83bf558914e6b13aa2c0d162fd54f1625d84d602ede859160191f48810c2fbd4>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bart__modeler\",\n",
+"<sha256 958b1033501d6fcac68e8c3fda6f0e9976de80202e38839eebf790908f862129>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__bert__modeler\",\n",
+"<sha256 b0dfc3662528ba79bd4daa5bf56c66aecb20c55b6ee8d41fe485984b02040263>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__none__modeler\",\n",
+"<sha256 60790c29303b34030e68f439f6b3242f34b6c44af2f66d2d4d4ce46ec4b3d2e4>"
+],
+"runs/<RUN>/modeler/records/01_grazing_none_plot_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"01_grazing_none_plot_rep1__t5__modeler\",\n",
+"<sha256 f1606ac97a641cacb9206756d3e7521de0f7bcc231fa5c9bd635ac7c2a8af1cb>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bart__modeler\",\n",
+"<sha256 121314347b93ae53a0614b3785544d9c474b6b6186648e4bd20aa6b0a235a8dd>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__bert__modeler\",\n",
+"<sha256 c9856b13c223bf08ed7b9d78559d76321188c6be07f1a05acb503e9cf5a26d07>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__none__modeler\",\n",
+"<sha256 3f5bc2ad931311d3a8806926ff29bd8ed9408d9a7521a9e5dbb3e55d336c472b>"
+],
+"runs/<RUN>/modeler/records/02_grazing_role_table_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"02_grazing_role_table_rep1__t5__modeler\",\n",
+"<sha256 fd250d099361be50b8ec12fb7bf93ab91fb81e1c48a252e23eaea95ba1fe91b1>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bart__modeler\",\n",
+"<sha256 f0600c1d43b488242afe6ac92b5027049ba155b1acdf5b4b106083c78670eb45>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__bert__modeler\",\n",
+"<sha256 9b00f0d9f75e8d4f176c10a1f77f071316f4aa2d4d7c29fc2ca4fc9aa1937034>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__none__modeler\",\n",
+"<sha256 ac0dae29dd2881e857810ffbf9b89d40e343af9ddf637cecf7a214c5ea83e57d>"
+],
+"runs/<RUN>/modeler/records/03_grazing_insights_plot_plus_table_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"03_grazing_insights_plot_plus_table_rep1__t5__modeler\",\n",
+"<sha256 f5a421685989b7ea54401495ad119974d868b3e287d6a23a3df86fd90cad3c79>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bart__modeler\",\n",
+"<sha256 f8c8bb88150b5d0a7d2769652e50ccbf7bfda65f429fa9561030b41942b2a941>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__bert__modeler\",\n",
+"<sha256 2ed4d7d152138cc2e05c84bdece590b5f7d83d9a43f2427d79284369939abe09>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__none__modeler\",\n",
+"<sha256 3b2d173039f27eda0d1009345348fe22c5957762a7774a5a7b969e1578b154f7>"
+],
+"runs/<RUN>/modeler/records/04_grazing_example_plot_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"04_grazing_example_plot_rep1__t5__modeler\",\n",
+"<sha256 57aa9199141fbb16b187f1f306fe1120384b52e5dd148b55469079c4246b2dc7>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bart__modeler\",\n",
+"<sha256 e981438274adfcf67c6ef04ffb1f734cdaffc63959f63570934175e5fbd8351c>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__bert__modeler\",\n",
+"<sha256 311686e63b10a6e73c563c0418e85cea2d78ae7438ccc45243c6e56708b470be>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__none__modeler\",\n",
+"<sha256 da2ceba8c79c0f515fa2fbb03ae41254d617cdb839c3e1f7fd6aee27586a19ca>"
+],
+"runs/<RUN>/modeler/records/05_grazing_role+insights_plot_plus_table_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"05_grazing_role+insights_plot_plus_table_rep1__t5__modeler\",\n",
+"<sha256 54d122fb94f34d16923747f9b44083c3a519750529191a29c734a1c69a05eef6>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bart__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bart__modeler\",\n",
+"<sha256 e93cadcde2d9e225ce88e217b6a4d1dd3680bcf237556d737f46e0dbe42ed8ff>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__bert__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__bert__modeler\",\n",
+"<sha256 38f6ba8d6dcc86c632cce0b8d710360ad4879e0af9a6893748d5c448b90b8904>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__none__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__none__modeler\",\n",
+"<sha256 0729e90722f2c2c5c403efdc8002f3522871b1b5f0dcb9606bff4b9da9f8e3aa>"
+],
+"runs/<RUN>/modeler/records/06_grazing_all_three_table_rep1__t5__modeler/record.json": [
+"{\n",
+"  \"record_id\": \"06_grazing_all_three_table_rep1__t5__modeler\",\n",
+"<sha256 6bb9a763412fc810ff50090afd66d56e806203dedc2198a34ae02d3eaa9d889b>"
+],
+"runs/<RUN>/modeler/review.csv": [
+"record_id,bundle_id,case_id,abm,llm,evidence,prompt,summarizer,repetition,summary_output_path,success,reference_family,error\r\n",
+"01_grazing_none_plot_rep1__none__modeler,01_grazing_none_plot_rep1,01_grazing_none_plot_rep1,grazing,nvidia/nemotron-nano-12b-v2-vl:free,plot,none,none,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,True,modeler,\r\n",
+"<sha256 d7c5b948e496080b2978df4949bdeca1d4fdff13431ecc90aa2ea21f2ac851cf>"
+],
+"runs/<RUN>/modeler/structured_results.csv": [
+"Case study,Reference family,Summary,LLM,Role,Example,Insight,Evidence,Repetition,Output,BLEU,METEOR,ROUGE-1,ROUGE-2,ROUGE-L,Flesch Reading Ease\r\n",
+"grazing,modeler,none,nvidia/nemotron-nano-12b-v2-vl:free,No,No,No,plot,1,<TMP>/first/summaries/runs/run_1/bundles/01_grazing_none_plot_rep1/02_summaries/none.txt,0.701961,0.584314,0.294118,0.090196,0.839216,59.607800\r\n",
+"<sha256 30d8dbd05582334352e39e2bae8167a2d3a485bc664dcc5063c24a96ced44a68>"
+],
+"runs/<RUN>/overview/anova_table.md": [
+"# ANOVA Table\n",
+"\n",
+"| Reference family | Variable / metric | BLEU | METEOR | R-1 | R-2 | R-L | Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| author | Agent-Based Model | — | — | — | — | — | — |\n",
+"| author | Summarization algorithm | 0.20 | 0.62 | 0.32 | 0.32 | 0.09 | 0.21 |\n",
+"| author | Simulation evidence | 0.67 | 0.71 | 0.36 | 0.32 | 0.40 | 0.98 |\n",
+"| author | LLM | — | — | — | — | — | — |\n",
+"| author | Use of roles | 0.87 | 0.69 | 0.36 | 0.11 | 0.66 | 0.74 |\n",
+"| author | Generating insights | 0.51 | 0.85 | 0.71 | 0.62 | 0.26 | 0.74 |\n",
+"| author | Providing examples | 0.43 | 0.91 | 0.20 | 0.37 | 0.83 | 0.87 |\n",
+"| gpt5.2_long | Agent-Based Model | — | — | — | — | — | — |\n",
+"| gpt5.2_long | Summarization algorithm | — | — | — | — | — | — |\n",
+"| gpt5.2_long | Simulation evidence | 0.31 | 0.55 | 0.84 | 0.22 | 0.86 | 0.92 |\n",
+"| gpt5.2_long | LLM | — | — | — | — | — | — |\n",
+"| gpt5.2_long | Use of roles | 0.90 | 0.20 | 0.87 | 0.56 | 0.71 | 0.32 |\n",
+"| gpt5.2_long | Generating insights | 0.61 | 0.26 | 0.48 | 0.42 | 0.65 | 0.36 |\n",
+"| gpt5.2_long | Providing examples | 0.07 | 0.60 | 0.25 | 0.95 | 0.12 | 0.79 |\n",
+"| gpt5.2_short | Agent-Based Model | — | — | — | — | — | — |\n",
+"| gpt5.2_short | Summarization algorithm | 0.44 | 0.01 | 0.85 | 0.34 | 0.98 | 0.97 |\n",
+"| gpt5.2_short | Simulation evidence | 0.86 | 0.97 | 0.21 | 0.90 | 0.78 | 0.50 |\n",
+"| gpt5.2_short | LLM | — | — | — | — | — | — |\n",
+"| gpt5.2_short | Use of roles | 0.56 | 0.62 | 0.16 | 0.24 | 0.51 | 0.30 |\n",
+"| gpt5.2_short | Generating insights | 0.77 | 0.75 | 0.25 | 0.54 | 0.84 | 0.40 |\n",
+"| gpt5.2_short | Providing examples | 0.48 | 0.94 | 0.38 | 0.62 | 0.83 | 0.07 |\n",
+"| modeler | Agent-Based Model | — | — | — | — | — | — |\n",
+"| modeler | Summarization algorithm | 0.58 | 0.09 | 0.21 | 0.42 | 0.15 | 0.47 |\n",
+"| modeler | Simulation evidence | 0.13 | 0.92 | 0.56 | 0.71 | 0.14 | 0.12 |\n",
+"| modeler | LLM | — | — | — | — | — | — |\n",
+"| modeler | Use of roles | <0.01 | 1.00 | 0.73 | 0.96 | 0.19 | 0.60 |\n",
+"| modeler | Generating insights | 0.35 | 0.97 | 0.31 | 0.55 | 0.81 | 0.49 |\n",
+"| modeler | Providing examples | 0.14 | 0.70 | 0.51 | 0.57 | 0.39 | 0.26 |\n"
+],
+"runs/<RUN>/overview/best_scores_table.md": [
+"<same as runs/<RUN>/combined/best_scores_table.md>"
+],
+"runs/<RUN>/overview/evidence_summary_table.md": [
+"# Evidence Mode Summary\n",
+"\n",
+"## author\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.56 | 0.56 | 0.70 | 0.46 | 0.59 | 50.00 | 1.00 | 0.98 | 0.93 | 0.89 | 0.97 | 96.08 |\n",
+"| table | grazing | 0.57 | 0.54 | 0.46 | 0.72 | 0.52 | 52.94 | 0.98 | 0.97 | 0.97 | 0.99 | 0.89 | 94.90 |\n",
+"| plot+table | grazing | 0.42 | 0.41 | 0.47 | 0.64 | 0.72 | 49.08 | 0.68 | 0.72 | 0.86 | 0.97 | 0.89 | 91.76 |\n",
+"\n",
+"## gpt5.2_long\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.54 | 0.37 | 0.59 | 0.82 | 0.63 | 29.22 | 0.76 | 0.73 | 0.88 | 0.85 | 0.98 | 58.43 |\n",
+"| table | grazing | 0.70 | 0.78 | 0.53 | 0.20 | 0.73 | 39.02 | 0.81 | 0.96 | 0.65 | 0.23 | 0.74 | 64.71 |\n",
+"| plot+table | grazing | 0.21 | 0.67 | 0.69 | 0.46 | 0.79 | 47.84 | 0.42 | 0.82 | 0.81 | 0.79 | 0.81 | 85.10 |\n",
+"\n",
+"## gpt5.2_short\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.72 | 0.48 | 0.30 | 0.45 | 0.68 | 68.04 | 0.92 | 0.85 | 0.52 | 0.85 | 0.99 | 98.82 |\n",
+"| table | grazing | 0.70 | 0.52 | 0.57 | 0.40 | 0.62 | 51.31 | 0.96 | 0.89 | 0.98 | 0.94 | 0.94 | 88.63 |\n",
+"| plot+table | grazing | 0.64 | 0.49 | 0.55 | 0.37 | 0.57 | 70.98 | 0.93 | 0.98 | 0.87 | 0.78 | 0.93 | 88.63 |\n",
+"\n",
+"## modeler\n",
+"\n",
+"| Evidence | ABM | Avg BLEU | Avg METEOR | Avg R-1 | Avg R-2 | Avg R-L | Avg Reading ease | Best BLEU | Best METEOR | Best R-1 | Best R-2 | Best R-L | Best Reading ease |\n",
+"| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n",
+"| plot | grazing | 0.51 | 0.54 | 0.48 | 0.41 | 0.73 | 36.34 | 0.82 | 0.96 | 0.89 | 0.85 | 0.93 | 65.49 |\n",
+"| table | grazing | 0.20 | 0.48 | 0.57 | 0.39 | 0.40 | 35.56 | 0.37 | 0.81 | 0.98 | 0.67 | 0.96 | 65.88 |\n",
+"| plot+table | grazing | 0.31 | 0.49 | 0.38 | 0.54 | 0.47 | 63.73 | 0.77 | 0.75 | 0.67 | 1.00 | 0.81 | 96.47 |\n"
+],
+"runs/<RUN>/overview/factorial_table.md": [
+"<same as runs/<RUN>/combined/factorial_table.md>"
+],
+"runs/<RUN>/run.log.jsonl": [
+"{\"case_id\": \"01_grazing_none_plot_rep1\", \"event\": \"quantitative_record_success\", \"level\": \"INFO\", \"logger\": \"distill_abm.pipeline.quantitative_smoke\", \"message\": \"quantitative_record_success\", \"record_id\": \"01_grazing_none_plot_rep1__none__author\", \"reference_family\": \"author\"}\n",
+"{\"case_id\": \"01_grazing_none_plot_rep1\", \"event\": \"quantitative_record_success\", \"level\": \"INFO\", \"logger\": \"distill_abm.pipeline.quantitative_smoke\", \"message\": \"quantitative_record_success\", \"record_id\": \"01_grazing_none_plot_rep1__none__modeler\", \"reference_family\": \"modeler\"}\n",
+"<sha256 b833ac5da6fc5432c3f5db0ce87ed3df804bad18355eedb21c63994df13a2373>"
+],
+"runs/<RUN>/smoke_quantitative_report.json": [
+"{\n",
+"  \"started_at_utc\": \"<TIME>\",\n",
+"  \"finished_at_utc\": \"<TIME>\",\n",
+"  \"output_root\": \"<TMP>/out\",\n",
+"  \"run_id\": \"<RUN>\",\n",
+"  \"run_root\": \"<TMP>/out/runs/<RUN>\",\n",
+"  \"overview_root\": \"<TMP>/out/runs/<RUN>/overview\",\n",
+"  \"report_json_path\": \"<TMP>/out/runs/<RUN>/smoke_quantitative_report.json\",\n",
+"  \"report_markdown_path\": \"<TMP>/out/runs/<RUN>/smoke_quantitative_report.md\",\n",
+"  \"review_csv_path\": \"<TMP>/out/runs/<RUN>/combined/review.csv\",\n",
+"  \"quantitative_rows_path\": \"<TMP>/out/runs/<RUN>/combined/quantitative_rows.csv\",\n",
+"  \"structured_results_path\": \"<TMP>/out/runs/<RUN>/combined/structured_results.csv\",\n",
+"  \"anova_csv_path\": \"<TMP>/out/runs/<RUN>/combined/anova_pvalues.csv\",\n",
+"  \"factorial_csv_path\": \"<TMP>/out/runs/<RUN>/combined/factorial_contributions.csv\",\n",
+"  \"optimal_csv_path\": \"<TMP>/out/runs/<RUN>/combined/best_scores.csv\",\n",
+"  \"anova_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/anova_table.md\",\n",
+"  \"anova_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/anova_table.tex\",\n",
+"  \"evidence_summary_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/evidence_summary_table.md\",\n",
+"  \"prompt_compression_summary_markdown_path\": null,\n",
+"  \"factorial_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/factorial_table.md\",\n",
+"  \"factorial_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/factorial_table.tex\",\n",
+"  \"optimal_table_markdown_path\": \"<TMP>/out/runs/<RUN>/overview/best_scores_table.md\",\n",
+"  \"optimal_table_latex_path\": \"<TMP>/out/runs/<RUN>/combined/best_scores_table.tex\",\n",
+"  \"run_log_path\": \"<TMP>/out/runs/<RUN>/run.log.jsonl\",\n",
+"  \"success\": true,\n",
+"  \"failed_record_ids\": [],\n",
+"  \"record_count\": 96,\n",
+"  \"reference_roots\": {\n",
+"    \"author\": \"<TMP>/out/runs/<RUN>/author\",\n",
+"    \"gpt5.2_long\": \"<TMP>/out/runs/<RUN>/gpt5.2_long\",\n",
+"    \"gpt5.2_short\": \"<TMP>/out/runs/<RUN>/gpt5.2_short\",\n",
+"    \"modeler\": \"<TMP>/out/runs/<RUN>/modeler\"\n",
+"  }\n",
+"}"
+],
+"runs/<RUN>/smoke_quantitative_report.md": [
+"# Quantitative Smoke Report\n",
+"\n",
+"- success: `true`\n",
+"- record_count: `96`\n",
+"- failed_record_count: `0`\n",
+"- overview_root: `<TMP>/out/runs/<RUN>/overview`\n",
+"- reference_families: `author, gpt5.2_long, gpt5.2_short, modeler`\n",
+"- quantitative_rows_path: `<TMP>/out/runs/<RUN>/combined/quantitative_rows.csv`\n",
+"- structured_results_path: `<TMP>/out/runs/<RUN>/combined/structured_results.csv`\n",
+"- anova_csv_path: `<TMP>/out/runs/<RUN>/combined/anova_pvalues.csv`\n",
+"- evidence_summary_table_markdown_path: `<TMP>/out/runs/<RUN>/overview/evidence_summary_table.md`\n",
+"- factorial_csv_path: `<TMP>/out/runs/<RUN>/combined/factorial_contributions.csv`\n",
+"- optimal_csv_path: `<TMP>/out/runs/<RUN>/combined/best_scores.csv`\n"
+]
+}
