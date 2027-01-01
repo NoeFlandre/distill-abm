@@ -11,7 +11,6 @@ from distill_abm.configs.models import SummarizerId
 from distill_abm.pipeline.run import EvidenceMode, TextSourceMode
 
 SmokeStatus = Literal["ok", "failed", "skipped"]
-SmokeResponseKind = Literal["context", "trend"]
 
 RESPONSE_BUNDLE_COLUMNS: tuple[str, ...] = (
     "run_output_dir",

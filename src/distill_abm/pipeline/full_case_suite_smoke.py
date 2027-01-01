@@ -58,7 +58,6 @@ SUITE_PROGRESS_FILENAME = "suite_progress.json"
 
 # Keep the existing import/test surface stable while delegating the progress
 # contract logic to the extracted helper module.
-_build_suite_progress = build_suite_progress
 _refresh_progress_abm_snapshot = refresh_progress_abm_snapshot
 
 

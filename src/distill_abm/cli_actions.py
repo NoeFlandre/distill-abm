@@ -71,7 +71,6 @@ from distill_abm.pipeline.smoke import SmokeSuiteInputs
 from distill_abm.run_viewer import render_run_viewer
 
 DEFAULT_LLM_TIMEOUT_SECONDS = 900.0
-DEFAULT_RESULTS_BUCKET_URI = "hf://buckets/NoeFlandre/distill-abms-results"
 DEFAULT_RESULTS_BUCKET_EXCLUDES = (
     ".DS_Store",
     "**/.DS_Store",

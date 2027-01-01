@@ -110,30 +110,6 @@ def _compute_bleu_score(
             bleu_module.Fraction = original_fraction
 
 
-def _compute_fallback_scores(ground_truth: str, summary: str) -> ReferenceScores:
-    gt_tokens = ground_truth.lower().split()
-    sum_tokens = summary.lower().split()
-    overlap = len(set(gt_tokens).intersection(sum_tokens))
-    precision = _safe_divide(overlap, len(sum_tokens))
-    recall = _safe_divide(overlap, len(gt_tokens))
-    f1 = _safe_divide(2 * precision * recall, precision + recall)
-    flesch = max(0.0, 100.0 - len(summary.split()) * 0.8)
-    return ReferenceScores(
-        bleu=f1,
-        meteor=f1,
-        rouge1=f1,
-        rouge2=f1 / 2,
-        rouge_l=f1,
-        flesch_reading_ease=flesch,
-    )
-
-
-def _safe_divide(numerator: float, denominator: float) -> float:
-    if denominator == 0:
-        return 0.0
-    return numerator / denominator
-
-
 def score_summaries_csv_batch(
     input_csv: Path,
     output_csv: Path,

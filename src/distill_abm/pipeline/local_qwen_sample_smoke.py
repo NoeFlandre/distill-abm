@@ -449,15 +449,6 @@ def run_local_qwen_sample_smoke(
     return result
 
 
-def _build_case_table(
-    *,
-    inputs_dir: Path,
-    case: LocalQwenSampleCase,
-    input_bundle: LocalQwenCaseInput,
-) -> str:
-    return _build_case_table_for_stride(inputs_dir=inputs_dir, case=case, input_bundle=input_bundle, stride=1)
-
-
 def _context_cache_key(*, prompt: str, model: str) -> str:
     return hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()
 

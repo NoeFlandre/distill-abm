@@ -58,8 +58,3 @@ class LLMAdapter(ABC):
     @abstractmethod
     def complete(self, request: LLMRequest) -> LLMResponse:
         """Runs one completion call and returns normalized output."""
-
-
-def to_chat_messages(messages: list[LLMMessage]) -> list[dict[str, str]]:
-    """Converts typed messages into the common role/content dictionary shape."""
-    return [{"role": message.role, "content": message.content} for message in messages]

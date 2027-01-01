@@ -19,7 +19,6 @@ from distill_abm.eval.metrics import SummaryScores
 from distill_abm.llm.adapters.base import LLMAdapter, LLMMessage, LLMProviderError, LLMRequest
 from distill_abm.llm.request_defaults import resolve_request_temperature
 from distill_abm.llm.resilience import ensure_circuit_closed, record_failure, record_success
-from distill_abm.pipeline.statistical_evidence import build_statistical_evidence
 from distill_abm.structured_logging import get_logger, log_event
 from distill_abm.summarize.models import (
     summarize_with_bart,
@@ -421,21 +420,6 @@ def summarize_report_text_pair(
     raise RuntimeError("No configured summarizer produced a valid summary for this text mode")
 
 
-def summarize_report_text_pair_for_ids(
-    text: str,
-    skip_summarization: bool,
-    summarizer_ids: tuple[SummarizerId, ...],
-    allow_fallback: bool = True,
-) -> tuple[str, str | None]:
-    """Return raw trend text plus optional summary for selected summarizer IDs."""
-    return summarize_report_text_pair(
-        text=text,
-        skip_summarization=skip_summarization,
-        summarizer_ids=summarizer_ids,
-        allow_fallback=allow_fallback,
-    )
-
-
 def summarize_report_text_pair_with_details_for_ids(
     text: str,
     skip_summarization: bool,
@@ -525,15 +509,6 @@ def build_stats_csv(stats_table: pd.DataFrame) -> str:
     columns = ["time_step", "mean", "std", "min", "max", "median"]
     table = stats_table[columns]
     return table.to_csv(index=False, lineterminator="\n")
-
-
-def build_statistical_table_evidence(*, frame: pd.DataFrame, reporter_pattern: str, compression_tier: int = 0) -> str:
-    """Render statistical evidence text from the plot-relevant simulation slice only."""
-    return build_statistical_evidence(
-        frame=frame,
-        reporter_pattern=reporter_pattern,
-        compression_tier=compression_tier,
-    ).summary_text
 
 
 def write_stats_image_if_needed(
