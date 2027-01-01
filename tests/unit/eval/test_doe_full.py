@@ -193,6 +193,12 @@ def test_fit_anova_handles_designs_where_statsmodels_table_is_undefined() -> Non
     assert sums.to_dict() == pytest.approx({"C(A)": 6.25, "C(B)": 12.25, "C(A):C(B)": 2.25, "Residual": 0.0})
 
 
+def test_zero_interaction_order_still_reports_main_effects() -> None:
+    frame = _crossed_design(lambda a, b, replicate: 10.0 if a == "high" else 0.0)
+
+    assert _fit_anova(frame, "y", ["A", "B"], 0).index.to_list() == ["C(A)", "C(B)", "Residual"]
+
+
 def test_inseparable_factors_get_no_contribution_instead_of_dropping_the_metric(tmp_path: Path) -> None:
     source = tmp_path / "confounded.csv"
     pd.DataFrame({"A": ["a", "b"], "B": ["x", "y"], "score": [0.25, 0.5]}).to_csv(source, index=False)

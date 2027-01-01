@@ -110,7 +110,8 @@ def _fit_anova(
     from statsmodels.regression.linear_model import OLS
 
     response = frame[metric].to_numpy(dtype=float)
-    effects = [combo for order in range(1, max_interaction_order + 1) for combo in combinations(factors, order)]
+    highest_order = max(1, max_interaction_order)
+    effects = [combo for order in range(1, highest_order + 1) for combo in combinations(factors, order)]
     main_columns = {factor: pd.get_dummies(frame[factor], drop_first=True).to_numpy(dtype=float) for factor in factors}
     columns = {effect: reduce(_interaction_columns, [main_columns[factor] for factor in effect]) for effect in effects}
     fitted: dict[frozenset[tuple[str, ...]], float] = {}
