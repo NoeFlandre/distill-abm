@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from functools import reduce
 from itertools import combinations
 from pathlib import Path
-from typing import cast
 
+import numpy as np
 import pandas as pd
 
 from distill_abm.eval.doe import (
@@ -78,7 +79,7 @@ def _analyze_metric(
 ) -> list[dict[str, float | str]]:
     frame[metric] = pd.to_numeric(frame[metric], errors="coerce")
     analysis = frame.dropna(subset=[metric, *factors]).copy()
-    if analysis.empty:
+    if analysis[metric].nunique() < 2:
         return []
     varying_factors: list[str] = []
     for factor in factors:
@@ -88,26 +89,10 @@ def _analyze_metric(
     if not varying_factors:
         return []
     anova = _fit_anova(analysis, metric, varying_factors, max_interaction_order)
-    if anova is None or anova.empty:
-        return []
-    total = float(anova["sum_sq"].sum())
-    if total <= 0:
-        return []
+    response = analysis[metric].astype(float)
+    total = float(((response - response.mean()) ** 2).sum())
     output_metric = reverse_map.get(metric, metric)
-    rows = _anova_rows(anova, total, output_metric)
-    if rows:
-        return rows
-
-    # Some minimal one-factor inputs can produce an ANOVA table that is valid but
-    # still yields no emitted rows through the primary path. Recompute using the
-    # deterministic fallback decomposition so smoke DOE artifacts remain available.
-    fallback = _fallback_anova(analysis, metric, varying_factors, max_interaction_order)
-    if fallback.empty:
-        return []
-    fallback_total = float(fallback["sum_sq"].sum())
-    if fallback_total <= 0:
-        return []
-    return _anova_rows(fallback, fallback_total, output_metric)
+    return _anova_rows(anova, total, output_metric)
 
 
 def _fit_anova(
@@ -115,50 +100,45 @@ def _fit_anova(
     metric: str,
     factors: list[str],
     max_interaction_order: int,
-) -> pd.DataFrame | None:
-    formula = _build_formula(metric, factors, max_interaction_order)
-    try:
-        import statsmodels.formula.api as smf
-        from statsmodels.stats.anova import anova_lm
-    except ImportError:
-        return _fallback_anova(frame, metric, factors, max_interaction_order)
-
-    model = smf.ols(formula, data=frame).fit()
-    return cast(pd.DataFrame, anova_lm(model, typ=2))
-
-
-def _build_formula(metric: str, factors: list[str], max_interaction_order: int) -> str:
-    main_effects = [f"C({factor})" for factor in factors]
-    terms = [*main_effects]
-    for order in range(2, max_interaction_order + 1):
-        terms.extend(":".join(combo) for combo in combinations(main_effects, order))
-    return f"{metric} ~ {' + '.join(terms)}"
-
-
-def _fallback_anova(
-    frame: pd.DataFrame,
-    metric: str,
-    factors: list[str],
-    max_interaction_order: int,
 ) -> pd.DataFrame:
-    rows: list[tuple[str, float]] = []
-    for factor in factors:
-        rows.append((f"C({factor})", _sum_squares_effect(frame, metric, [factor])))
-    for order in range(2, max_interaction_order + 1):
-        for combo in combinations(factors, order):
-            term = ":".join(f"C({factor})" for factor in combo)
-            rows.append((term, _sum_squares_effect(frame, metric, list(combo))))
-    total = float(((frame[metric] - frame[metric].mean()) ** 2).sum())
-    explained = sum(value for _, value in rows)
-    residual = max(total - explained, 0.0)
-    rows.append(("Residual", residual))
-    return pd.DataFrame({"sum_sq": [value for _, value in rows]}, index=[name for name, _ in rows])
+    """Return Type II sums of squares, one row per effect plus the residual.
+
+    Each effect is the drop in residual variance when it joins a model that already holds every
+    effect not containing it, so an interaction never absorbs its own main effects. Comparing fits
+    directly also covers saturated and partially crossed designs, where ``anova_lm`` yields NaN.
+    """
+    from statsmodels.regression.linear_model import OLS
+
+    response = frame[metric].to_numpy(dtype=float)
+    highest_order = max(1, max_interaction_order)
+    effects = [combo for order in range(1, highest_order + 1) for combo in combinations(factors, order)]
+    main_columns = {factor: pd.get_dummies(frame[factor], drop_first=True).to_numpy(dtype=float) for factor in factors}
+    columns = {effect: reduce(_interaction_columns, [main_columns[factor] for factor in effect]) for effect in effects}
+    fitted: dict[frozenset[tuple[str, ...]], float] = {}
+
+    def residual_sum_squares(included: list[tuple[str, ...]]) -> float:
+        key = frozenset(included)
+        if key not in fitted:
+            design = np.column_stack([np.ones(len(response)), *(columns[effect] for effect in included)])
+            fitted[key] = float(OLS(response, design).fit().ssr)
+        return fitted[key]
+
+    negligible = residual_sum_squares([]) * 1e-12
+    sums = {}
+    for effect in effects:
+        others = [other for other in effects if not set(effect) <= set(other)]
+        sums[effect] = residual_sum_squares(others) - residual_sum_squares([*others, effect])
+    values = [*sums.values(), residual_sum_squares(effects)]
+    names = [":".join(f"C({factor})" for factor in effect) for effect in sums]
+    return pd.DataFrame(
+        {"sum_sq": [value if value > negligible else 0.0 for value in values]},
+        index=[*names, "Residual"],
+    )
 
 
-def _sum_squares_effect(frame: pd.DataFrame, metric: str, groups: list[str]) -> float:
-    grouped = frame.groupby(groups, dropna=True)[metric].agg(["mean", "size"])
-    global_mean = float(frame[metric].mean())
-    return float((grouped["size"] * ((grouped["mean"] - global_mean) ** 2)).sum())
+def _interaction_columns(left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    """Multiply every column of one factor's design block with every column of another's."""
+    return np.column_stack([left[:, [index]] * right for index in range(left.shape[1])])
 
 
 def _anova_rows(anova: pd.DataFrame, total_sum: float, metric_name: str) -> list[dict[str, float | str]]:

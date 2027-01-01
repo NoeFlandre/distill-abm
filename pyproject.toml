@@ -18,6 +18,7 @@ dependencies = [
   "ruptures>=1.1.9",
   "PyWavelets>=1.8.0",
   "typer>=0.12.3",
+  "statsmodels>=0.14.4",
 ]
 
 [project.optional-dependencies]

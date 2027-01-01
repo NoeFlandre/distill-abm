@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-import builtins
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from types import ModuleType, SimpleNamespace
-from typing import Any, cast
 
 import pandas as pd
 import pytest
+import statsmodels.formula.api as smf
+from statsmodels.stats.anova import anova_lm
 
 from distill_abm.eval.doe_full import _fit_anova, analyze_factorial_anova
 
@@ -151,28 +151,76 @@ def test_analyze_factorial_anova_returns_none_for_zero_variance_metric(tmp_path:
     assert result is None or result.empty
 
 
-def test_fit_anova_falls_back_when_statsmodels_is_unavailable(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    frame = pd.DataFrame(
-        {
-            "Role": ["Yes", "No", "Yes", "No"],
-            "BLEU": [0.4, 0.3, 0.5, 0.45],
-        }
+def _crossed_design(response: Callable[[str, str, int], float]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {"A": a, "B": b, "y": response(a, b, replicate)}
+            for a in ("low", "high")
+            for b in ("x", "y", "z")
+            for replicate in range(3)
+        ]
     )
-    original_import = builtins.__import__
 
-    def fake_import(name: str, *args: object, **kwargs: object):  # type: ignore[no-untyped-def]
-        if name.startswith("statsmodels"):
-            raise ImportError("statsmodels unavailable")
-        return cast(Any, original_import)(name, *args, **kwargs)
 
-    monkeypatch.setattr(builtins, "__import__", fake_import)
+def test_main_effect_is_not_counted_again_inside_its_interactions(tmp_path: Path) -> None:
+    source = tmp_path / "main_effect_only.csv"
+    _crossed_design(lambda a, b, replicate: 10.0 if a == "high" else 0.0).to_csv(source, index=False)
 
-    result = _fit_anova(frame, "BLEU", ["Role"], 2)
+    result = analyze_factorial_anova(source, tmp_path / "out.csv", max_interaction_order=2)
 
     assert result is not None
-    assert "sum_sq" in result.columns
+    contributions = result.set_index("Feature")["y"]
+    assert contributions["A"] == pytest.approx(100.0)
+    assert contributions["B"] == pytest.approx(0.0)
+    assert contributions["A_AND_B"] == pytest.approx(0.0)
+
+
+def test_fit_anova_matches_statsmodels_type_two_table() -> None:
+    frame = _crossed_design(lambda a, b, replicate: len(a) * ord(b) % 7 + replicate**2 + (a == "high") * 2.5)
+    frame = frame.drop(index=[0, 7])  # unbalanced, so Type I, II and III differ
+
+    expected = anova_lm(smf.ols("y ~ C(A) + C(B) + C(A):C(B)", data=frame).fit(), typ=2)["sum_sq"]
+    actual = _fit_anova(frame, "y", ["A", "B"], 2)["sum_sq"]
+
+    assert actual.to_dict() == pytest.approx(expected.to_dict())
+
+
+def test_fit_anova_handles_designs_where_statsmodels_table_is_undefined() -> None:
+    saturated = pd.DataFrame({"A": list("aabb"), "B": list("xyxy"), "y": [1.0, 3.0, 2.0, 7.0]})
+
+    sums = _fit_anova(saturated, "y", ["A", "B"], 2)["sum_sq"]
+
+    assert sums.to_dict() == pytest.approx({"C(A)": 6.25, "C(B)": 12.25, "C(A):C(B)": 2.25, "Residual": 0.0})
+
+
+def test_zero_interaction_order_still_reports_main_effects() -> None:
+    frame = _crossed_design(lambda a, b, replicate: 10.0 if a == "high" else 0.0)
+
+    assert _fit_anova(frame, "y", ["A", "B"], 0).index.to_list() == ["C(A)", "C(B)", "Residual"]
+
+
+def test_inseparable_factors_get_no_contribution_instead_of_dropping_the_metric(tmp_path: Path) -> None:
+    source = tmp_path / "confounded.csv"
+    pd.DataFrame({"A": ["a", "b"], "B": ["x", "y"], "score": [0.25, 0.5]}).to_csv(source, index=False)
+
+    result = analyze_factorial_anova(source, tmp_path / "out.csv", max_interaction_order=2)
+
+    assert result is not None
+    assert result.set_index("Feature")["score"].to_dict() == {"A": 0.0, "B": 0.0, "A_AND_B": 0.0}
+
+
+def test_fit_anova_accepts_column_names_that_are_not_python_identifiers() -> None:
+    frame = pd.DataFrame({"class": ["a", "b", "a", "b"], "1st score %": [0.1, 0.9, 0.2, 0.8]})
+
+    assert _fit_anova(frame, "1st score %", ["class"], 2).loc["C(class)", "sum_sq"] == pytest.approx(0.49)
+
+
+def test_fit_anova_fails_loudly_without_statsmodels(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(sys.modules, "statsmodels.regression.linear_model", None)
+    frame = pd.DataFrame({"Role": ["Yes", "No", "Yes", "No"], "BLEU": [0.4, 0.3, 0.5, 0.45]})
+
+    with pytest.raises(ImportError):
+        _fit_anova(frame, "BLEU", ["Role"], 2)
 
 
 def test_fit_anova_does_not_hide_runtime_analysis_failures(
@@ -185,23 +233,10 @@ def test_fit_anova_does_not_hide_runtime_analysis_failures(
         }
     )
 
-    def fake_ols(*args: object, **kwargs: object) -> SimpleNamespace:
-        _ = args, kwargs
-        return SimpleNamespace(fit=lambda: (_ for _ in ()).throw(ValueError("anova failed")))
+    def failing_ols(*args: object, **kwargs: object) -> None:
+        raise ValueError("anova failed")
 
-    statsmodels_module = ModuleType("statsmodels")
-    formula_module = ModuleType("statsmodels.formula")
-    formula_api_module = ModuleType("statsmodels.formula.api")
-    formula_api_module.ols = fake_ols  # type: ignore[attr-defined]
-    stats_module = ModuleType("statsmodels.stats")
-    anova_module = ModuleType("statsmodels.stats.anova")
-    anova_module.anova_lm = lambda *args, **kwargs: None  # type: ignore[attr-defined]
-
-    monkeypatch.setitem(sys.modules, "statsmodels", statsmodels_module)
-    monkeypatch.setitem(sys.modules, "statsmodels.formula", formula_module)
-    monkeypatch.setitem(sys.modules, "statsmodels.formula.api", formula_api_module)
-    monkeypatch.setitem(sys.modules, "statsmodels.stats", stats_module)
-    monkeypatch.setitem(sys.modules, "statsmodels.stats.anova", anova_module)
+    monkeypatch.setattr("statsmodels.regression.linear_model.OLS", failing_ols)
 
     with pytest.raises(ValueError, match="anova failed"):
         _fit_anova(frame, "BLEU", ["Role"], 2)
